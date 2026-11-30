@@ -1,12 +1,12 @@
 ---
 title: "Why one scheduler isn't enough: placing IoT tasks across vehicular edge networks"
 dek: "Notes on multi-coordinator reinforcement learning, and where a single policy breaks down."
-lane: research
+section: tech
 date: 2026-10-09
 series: scheduling-at-the-edge
 part: 1
 featured: true
-topics: [Reinforcement learning, Edge computing, Distributed systems]
+topics: [Research, Reinforcement learning, Edge computing, Distributed systems]
 hops:
   - { place: "Nairobi", what: "Drafted" }
   - { place: "[City]", what: "Reviewed" }

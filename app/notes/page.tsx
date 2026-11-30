@@ -6,7 +6,7 @@ import { RssIcon } from "@/components/Icons";
 import { formatDate, getPosts, LANES } from "@/lib/posts";
 import { ISSUES, SERIES } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Notes" };
+export const metadata: Metadata = { title: "Everything" };
 
 type Props = { searchParams: Promise<{ lane?: string; topic?: string }> };
 
@@ -22,14 +22,14 @@ export default async function NotesPage({ searchParams }: Props) {
     <>
       <section className="wrap stack" style={{ padding: "72px 32px 40px", gap: 28 }}>
         <div className="between" style={{ alignItems: "flex-end" }}>
-          <h1 className="display">Notes</h1>
+          <h1 className="display">Everything</h1>
           <a href="/rss.xml" className="btn sm"><RssIcon />RSS</a>
         </div>
-        <p className="lede">Research, builds, guitar, health and the rest. One feed; pick the lane you came for.</p>
+        <p className="lede">Five sections, one feed. Pick the one you came for.</p>
         <nav aria-label="Lanes" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
           <Link href="/notes" className="btn sm" aria-pressed={!lane && !topic}>All</Link>
           {LANES.map((l) => (
-            <Link key={l.id} href={`/notes?lane=${l.id}`} className="btn sm" aria-pressed={lane === l.id}>{l.label}</Link>
+            <Link key={l.id} href={`/notes?lane=${l.id}`} className="sec-chip" style={{ "--sec": l.color, minHeight: 44 } as React.CSSProperties} aria-pressed={lane === l.id}>{l.label}</Link>
           ))}
         </nav>
         {topic && <p style={{ margin: 0 }}>Topic: <strong>{topic}</strong> · <Link href="/notes" className="link">clear</Link></p>}
@@ -55,7 +55,7 @@ export default async function NotesPage({ searchParams }: Props) {
         <section className="wrap stack" style={{ paddingBottom: 56 }}>
           <div className="between">
             <h2 className="h2" style={{ fontSize: 32 }}>Routes</h2>
-            <span className="dim" style={{ fontSize: 14 }}>Series, drawn as matatu routes. Filled stops are out; hollow ones are coming.</span>
+            <span className="dim" style={{ fontSize: 14 }}>Series in any section, drawn as matatu routes. Filled stops are out; hollow ones are coming.</span>
           </div>
           {SERIES.map((s) => {
             const out = new Map(all.filter((p) => p.series === s.id && p.part).map((p) => [p.part!, p]));
@@ -89,7 +89,7 @@ export default async function NotesPage({ searchParams }: Props) {
         <div style={{ flex: "999 1 560px", minWidth: 0 }}>
           <h2 className="h2" style={{ fontSize: 32, marginBottom: 8 }}>{lane || topic ? "Matching notes" : "Latest"}</h2>
           {posts.length ? posts.map((p) => <PostRow key={p.slug} post={p} />) : (
-            <p className="muted" style={{ padding: "24px 0", borderTop: "1px solid var(--rule)" }}>Nothing in this lane yet. It&apos;s coming.</p>
+            <p className="muted" style={{ padding: "24px 0", borderTop: "1px solid var(--rule)" }}>Nothing here yet. It&apos;s coming.</p>
           )}
         </div>
         <aside id="topics" style={{ flex: "1 1 260px", minWidth: 0, display: "flex", flexDirection: "column", gap: 32 }}>

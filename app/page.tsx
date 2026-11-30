@@ -1,42 +1,73 @@
 import Link from "next/link";
 import NetworkFigure from "@/components/NetworkFigure";
 import { PostCard } from "@/components/PostCard";
-import SubscribeBand from "@/components/SubscribeBand";
-import { MicIcon, PhoneIcon } from "@/components/Icons";
-import { getPosts } from "@/lib/posts";
-import { NOW, PAPERS, SHELF, SITE } from "@/lib/site";
+import SubscribeForm from "@/components/SubscribeForm";
+import HealthModule from "@/components/sections/Health";
+import { NowPractising } from "@/components/sections/Music";
+import { PhotoGrid } from "@/components/sections/Lifestyle";
+import { SignalRows } from "@/components/sections/Signals";
+import { getPosts, LANES } from "@/lib/posts";
+import { NOW, SECTION_META, SITE } from "@/lib/site";
 
 export default function Home() {
-  const posts = getPosts().slice(0, 3);
-  const [nowA, nowB] = NOW.items;
+  const posts = getPosts();
+  // One newest post per section first, so the feed shows the range; then fill with the rest.
+  const perSection = LANES.map((l) => posts.find((p) => p.lane === l.id)).filter((p) => p !== undefined);
+  const latest = [...perSection, ...posts.filter((p) => !perSection.includes(p))].slice(0, 4);
 
   return (
     <>
       <Link href="/now" className="now-strip">
         <div className="wrap">
           <span className="kicker sm" style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><span className="dot" />Now · {NOW.updated}</span>
-          <span>{nowA.text.split(":")[0]} · {nowB.text.split(",")[0]}</span>
+          <span>{NOW.strip}</span>
           <span className="link">What I&apos;m on</span>
         </div>
       </Link>
 
       <div className="wrap">
-        <section className="hero">
+        <section className="hero" style={{ paddingTop: 64 }}>
           <div>
             <div className="kicker">Dispatches from Nairobi</div>
-            <h1 className="display">Notes from the <em>edge</em> of the network.</h1>
+            <h1 className="display">Notes from the <em>edge</em> of everything I love.</h1>
             <p className="lede">{SITE.description}</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
-              <Link href="/notes" className="btn primary">Read the notes</Link>
-              <Link href="/lab" className="btn">Play in the Lab</Link>
-            </div>
+            <nav aria-label="Sections" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+              {LANES.map((l) => (
+                <Link key={l.id} href={`/${l.id}`} className="sec-chip" style={{ "--sec": l.color, minHeight: 44 } as React.CSSProperties}>
+                  <span className="dot" style={{ background: l.color, marginRight: 8 }} />{l.label}
+                </Link>
+              ))}
+            </nav>
             <div className="alt-ways">
-              <Link href="/ussd" style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><PhoneIcon />No data? Dial <strong>{SITE.ussdCode}</strong></Link>
+              <Link href="/notes" className="link">Read everything</Link>
+              <Link href="/ussd">No data? Dial <strong>{SITE.ussdCode}</strong></Link>
               <Link href="/notes/why-one-scheduler-isnt-enough?lang=sw">Soma kwa Kiswahili</Link>
-              <span>Works offline</span>
             </div>
           </div>
           <NetworkFigure />
+        </section>
+
+        <section className="stack" style={{ paddingBottom: 72, gap: 24 }}>
+          <div className="between">
+            <h2 className="h2">Five channels</h2>
+            <span className="dim" style={{ fontSize: 15 }}>Follow all of them, or only the ones you came for.</span>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16 }}>
+            {LANES.map((l) => {
+              const newest = posts.find((p) => p.lane === l.id);
+              return (
+                <Link key={l.id} href={`/${l.id}`} className="channel-card" style={{ "--sec": l.color } as React.CSSProperties}>
+                  <span className="serif" style={{ fontSize: 30, lineHeight: 1, color: l.color }}>{l.label}</span>
+                  <span className="muted" style={{ fontSize: 15 }}>{SECTION_META[l.id].about}</span>
+                  <span style={{ marginTop: "auto", borderTop: "1px solid var(--rule)", paddingTop: 12 }}>
+                    <span className="dim" style={{ display: "block", fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase" }}>Latest</span>
+                    <span className="serif" style={{ fontSize: 18, lineHeight: 1.3 }}>{newest ? newest.title.split(":")[0] : "First post coming soon"}</span>
+                  </span>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: l.color }}>{SECTION_META[l.id].feature}</span>
+                </Link>
+              );
+            })}
+          </div>
         </section>
 
         <section style={{ paddingBottom: 72 }}>
@@ -46,127 +77,72 @@ export default function Home() {
               <input id="ask" name="q" className="field" placeholder="How does PRISM decide where a task runs?" />
               <button className="btn ink" style={{ minHeight: 56, borderRadius: 10 }}>Ask</button>
             </div>
-            <div className="dim" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 10px", fontSize: 14 }}>
-              <span>Answers come only from what I&apos;ve written, with citations. Try:</span>
-              <Link className="chip" href="/ask?q=What+is+a+multi-coordinator+setup">What&apos;s a multi-coordinator setup?</Link>
-              <Link className="chip" href="/ask?q=How+does+the+Swahili+bot+handle+voice">How does the Swahili bot handle voice?</Link>
-            </div>
+            <div className="dim" style={{ fontSize: 14 }}>Answers come only from what I&apos;ve written, across every section, with citations.</div>
           </form>
         </section>
       </div>
 
       <section className="top-rule">
-        <div className="wrap section stack" style={{ gap: 40 }}>
+        <div className="wrap section stack" style={{ gap: 36 }}>
           <div className="between">
-            <h2 className="h2">Latest dispatches</h2>
-            <Link href="/notes" className="link">All notes</Link>
+            <h2 className="h2">Latest, from everywhere</h2>
+            <Link href="/notes" className="link">Everything</Link>
           </div>
-          <div className="row">{posts.map((p) => <PostCard key={p.slug} post={p} />)}</div>
-        </div>
-      </section>
-
-      <section className="night">
-        <div className="wrap section stack" style={{ gap: 40 }}>
-          <div className="row" style={{ alignItems: "center", gap: 56 }}>
-            <div className="grow stack" style={{ flexBasis: 440 }}>
-              <div className="kicker">The Lab · Experiment 01</div>
-              <h2 className="h2" style={{ fontSize: "clamp(36px, 5vw, 56px)" }}>Place the Task. Beat the baseline.</h2>
-              <p className="lede">You are the scheduler. Tasks arrive, edge nodes fill up, latency climbs. Put each task on a node, then see how a scheduling policy handled the exact same sequence.</p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
-                <Link href="/lab#place-the-task" className="btn glow">Play a round</Link>
-                <Link href="/notes/why-one-scheduler-isnt-enough" className="btn ghost">Read the theory</Link>
-              </div>
-            </div>
-            <div className="grow row" style={{ flexBasis: 420, gap: 20 }}>
-              <Link href="/lab#break-the-network" className="lab-card grow" style={{ flexBasis: 200 }}>
-                <span className="kicker sm">Experiment 02</span>
-                <span className="serif" style={{ fontSize: 28 }}>Break the Network</span>
-                <span className="muted">Knock out a node and watch traffic reroute.</span>
-              </Link>
-              <Link href="/lab#watch-it-learn" className="lab-card grow" style={{ flexBasis: 200 }}>
-                <span className="kicker sm">Experiment 03</span>
-                <span className="serif" style={{ fontSize: 28 }}>Watch it learn</span>
-                <span className="muted">Scrub through a training run, episode by episode.</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div className="wrap section stack" style={{ gap: 40 }}>
-          <div className="between">
-            <h2 className="h2">The work, explained and touchable</h2>
-            <Link href="/work" className="link">All papers and demos</Link>
-          </div>
-          <div className="row">
-            <div className="grow" style={{ flexBasis: 460 }}>
-              <div className="kicker sm" style={{ paddingBottom: 12 }}>Papers, explained</div>
-              {PAPERS.map((p, i) => (
-                <Link key={p.title} href="/work" style={{ borderTop: i ? "1px solid var(--rule)" : "2px solid var(--ink)", padding: "20px 0", display: "flex", flexDirection: "column", gap: 6 }}>
-                  <span className="serif" style={{ fontSize: 26, lineHeight: 1.2 }}>{p.title.split(":")[0]}</span>
-                  <span className="muted">In plain words: {p.plain}</span>
-                </Link>
-              ))}
-            </div>
-            <div className="grow stack" style={{ flexBasis: 460, gap: 16 }}>
-              <div className="kicker sm" style={{ color: "var(--green)" }}>Demos you can touch</div>
-              <Link href="/work#sauti" className="card" style={{ display: "flex", alignItems: "center", gap: 18 }}>
-                <span className="avatar" style={{ width: 52, height: 52, background: "var(--green)", color: "#F6F0E4" }}><MicIcon /></span>
-                <span><span className="serif" style={{ fontSize: 24, display: "block" }}>Sauti ya Sheria</span><span className="muted">Ask about Kenya&apos;s data law in Swahili. Hear the answer.</span></span>
-              </Link>
-              <Link href="/work#compliance" className="card" style={{ display: "flex", alignItems: "center", gap: 18 }}>
-                <span className="avatar" style={{ width: 52, height: 52, background: "var(--ink)", color: "var(--bg)" }}>§</span>
-                <span><span className="serif" style={{ fontSize: 24, display: "block" }}>Compliance RAG</span><span className="muted">Questions on Kenyan compliance law, answered with the clause it came from.</span></span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="office-hours" className="top-rule">
-        <div className="wrap section row" style={{ gap: 64 }}>
-          <div className="grow stack" style={{ flexBasis: 420 }}>
-            <div className="kicker">Office hours</div>
-            <h2 className="h2">Bring a hard problem. Get thirty honest minutes.</h2>
-            <p className="lede" style={{ fontSize: 18 }}>System design, a research idea, a side project that stalled. A short call, then written notes you can keep.</p>
-            <div>
-              {SITE.bookingUrl ? (
-                <a href={SITE.bookingUrl} className="btn ink" target="_blank" rel="noopener noreferrer">Book a slot</a>
-              ) : (
-                <span className="chip">Booking opens soon</span>
-              )}
-            </div>
-          </div>
-          <ol className="grow" style={{ flexBasis: 380, margin: 0, padding: 0, listStyle: "none" }}>
-            {[
-              ["Pick a time", "Choose from the weekly slots I publish."],
-              ["Share a brief", "A repo, a sketch or three sentences on what is stuck."],
-              ["Talk, then get notes", "Thirty minutes on a call, a written summary after."],
-            ].map(([t, d], i) => (
-              <li key={t} style={{ display: "flex", gap: 24, padding: "24px 0", borderTop: i ? "1px solid var(--rule)" : "2px solid var(--ink)", borderBottom: i === 2 ? "1px solid var(--rule)" : undefined }}>
-                <span className="serif" style={{ fontSize: 36, color: "var(--accent)", lineHeight: 1 }}>{i + 1}</span>
-                <div><div style={{ fontWeight: 600, fontSize: 18 }}>{t}</div><div className="muted">{d}</div></div>
-              </li>
-            ))}
-          </ol>
+          <div className="row" style={{ gap: 32 }}>{latest.map((p) => <PostCard key={p.slug} post={p} />)}</div>
         </div>
       </section>
 
       <section className="band">
-        <div className="wrap section row">
-          <div className="grow stack" style={{ flexBasis: 360, gap: 16 }}>
-            <h2 className="h2">What I&apos;m reading</h2>
-            <p className="lede" style={{ fontSize: 18 }}>Books and papers, each with the one line I&apos;d underline.</p>
+        <div className="wrap section row" style={{ gap: 28, alignItems: "stretch" }}>
+          <div className="stack" style={{ flex: "1 1 460px", minWidth: 0, gap: 12 }}>
+            <div className="between"><div className="kicker sm" style={{ color: "var(--green)" }}>Health · Training log</div><Link href="/health" className="link" style={{ color: "var(--green)", fontSize: 14 }}>Full log</Link></div>
+            <HealthModule compact />
           </div>
-          <div className="grow" style={{ flexBasis: 460 }}>
-            {SHELF.slice(0, 2).map((b, i) => (
-              <Link key={i} href="/now#shelf" style={{ borderTop: i ? "1px solid var(--rule)" : "2px solid var(--ink)", padding: "16px 0", display: "flex", flexDirection: "column", gap: 4 }}>
-                <span className="serif" style={{ fontSize: 22 }}>{b.title}</span>
-                <span className="serif muted" style={{ fontStyle: "italic" }}>&ldquo;{b.note}&rdquo;</span>
-              </Link>
-            ))}
-            <Link href="/now#shelf" className="link">Full shelf</Link>
+          <div className="stack" style={{ flex: "1 1 460px", minWidth: 0, gap: 12 }}>
+            <div className="between"><div className="kicker sm" style={{ color: "var(--plum)" }}>Music · Now practising</div><Link href="/music" className="link" style={{ color: "var(--plum)", fontSize: 14 }}>All music</Link></div>
+            <div className="row" style={{ flex: 1 }}><NowPractising /></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="top-rule">
+        <div className="wrap section stack" style={{ gap: 28 }}>
+          <div className="between">
+            <div className="stack" style={{ gap: 8 }}>
+              <div className="kicker sm" style={{ color: "var(--ochre)" }}>Lifestyle</div>
+              <h2 className="h2">How I live, in pictures and words</h2>
+            </div>
+            <Link href="/lifestyle" className="link" style={{ color: "var(--ochre)" }}>All lifestyle</Link>
+          </div>
+          <PhotoGrid />
+        </div>
+      </section>
+
+      <section className="signals-band">
+        <div className="wrap section row" style={{ gap: 48 }}>
+          <div className="stack" style={{ flex: "1 1 320px", minWidth: 0, gap: 16 }}>
+            <div className="kicker sm" style={{ color: "var(--teal)" }}>Signals · Emerging issues</div>
+            <h2 className="h2">What&apos;s changing, and what I make of it.</h2>
+            <p className="muted" style={{ margin: 0, fontSize: 17 }}>Short takes on AI, Kenya, work and the world. Each one says where I stand, and I come back to say if I was wrong.</p>
+            <Link href="/signals" className="btn" style={{ alignSelf: "flex-start", background: "var(--teal)", borderColor: "var(--teal)", color: "var(--bg)" }}>All signals</Link>
+          </div>
+          <div style={{ flex: "2 1 520px", minWidth: 0 }}><SignalRows limit={3} /></div>
+        </div>
+      </section>
+
+      <section className="night">
+        <div className="wrap section stack" style={{ gap: 28 }}>
+          <div className="between">
+            <div className="stack" style={{ gap: 8 }}>
+              <div className="kicker sm">Tech · Research you can play with</div>
+              <h2 className="h2">The Lab, the papers, the builds</h2>
+            </div>
+            <Link href="/tech" className="link">Tech hub</Link>
+          </div>
+          <div className="grid-auto" style={{ gap: 16 }}>
+            <Link href="/lab" className="lab-card" style={{ padding: 22, gap: 6 }}><span className="serif" style={{ fontSize: 26 }}>Place the Task</span><span className="muted" style={{ fontSize: 15 }}>Beat the scheduler on this week&apos;s round.</span></Link>
+            <Link href="/work" className="lab-card" style={{ padding: 22, gap: 6 }}><span className="serif" style={{ fontSize: 26 }}>Papers, explained</span><span className="muted" style={{ fontSize: 15 }}>PRISM and Cozaik in plain words.</span></Link>
+            <Link href="/fail-log" className="lab-card" style={{ padding: 22, gap: 6 }}><span className="serif" style={{ fontSize: 26 }}>Fail log</span><span className="muted" style={{ fontSize: 15 }}>Packets that dropped, and what I learned.</span></Link>
           </div>
         </div>
       </section>
@@ -176,7 +152,7 @@ export default function Home() {
           <h2 className="h2 grow" style={{ flexBasis: 280, fontSize: 36 }}>Who is writing this</h2>
           <div className="stack" style={{ flex: "2 1 460px", gap: 16 }}>
             <p className="serif" style={{ margin: 0, fontSize: 24, lineHeight: 1.5 }}>
-              I&apos;m Allan, a research analyst working on distributed systems, edge computing and reinforcement learning, based in Nairobi. This site is where the work gets written down in plain language, next to the guitar, the training and everything else I care about.
+              I&apos;m Allan. By day I research distributed systems and reinforcement learning. The rest of the time I&apos;m in the gym, learning songs on the guitar, finding my way around Nairobi and paying attention to what&apos;s changing. This is where all of it gets written down.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
               <Link href="/now" className="link">Now</Link>
@@ -187,7 +163,15 @@ export default function Home() {
         </div>
       </section>
 
-      <SubscribeBand />
+      <section id="subscribe" className="subscribe">
+        <div className="wrap">
+          <div style={{ flex: "1 1 380px", display: "flex", flexDirection: "column", gap: 12 }}>
+            <h2 className="h2">Get only the channels you want.</h2>
+            <p style={{ margin: 0, opacity: 0.9 }}>Gym people don&apos;t have to read about Kubernetes. Pick yours.</p>
+          </div>
+          <SubscribeForm />
+        </div>
+      </section>
     </>
   );
 }

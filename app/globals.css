@@ -81,7 +81,7 @@ button, input, textarea { font: inherit; }
 .h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; }
 .h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.18; letter-spacing: -0.01em; }
 .lede { margin: 0; font-size: 20px; color: var(--muted); max-width: 560px; }
-.section { padding: 72px 0; }
+.section { padding-top: 72px; padding-bottom: 72px; }
 .band { background: var(--panel); border-top: 1px solid var(--rule); }
 .top-rule { border-top: 1px solid var(--rule); }
 .row { display: flex; flex-wrap: wrap; gap: 40px; }
@@ -229,7 +229,7 @@ textarea.field { padding: 14px 16px; min-height: 100px; font-size: 16px; font-fa
 
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
-  .section { padding: 48px 0; }
+  .section { padding-top: 48px; padding-bottom: 48px; }
   .hero { padding: 40px 0; gap: 32px; }
   .nav { gap: 6px 14px; font-size: 14px; }
   .route { padding: 20px 16px; }
@@ -237,3 +237,31 @@ textarea.field { padding: 14px 16px; min-height: 100px; font-size: 16px; font-fa
   .stop { min-width: 90px; }
   .lab-card { padding: 20px; }
 }
+
+/* sections */
+.sec-hero { background: color-mix(in srgb, var(--sec) 14%, var(--bg)); border-bottom: 1px solid var(--rule); }
+.sec-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--sec); color: var(--sec); font-size: 14px; font-weight: 600; }
+.sec-chip[aria-pressed="true"] { background: var(--sec); color: var(--bg); }
+.sec-chip:hover { color: var(--sec); background: color-mix(in srgb, var(--sec) 10%, var(--bg)); }
+.sec-chip[aria-pressed="true"]:hover { color: var(--bg); background: var(--sec); }
+.channel-card { background: var(--card); border: 1px solid var(--rule); border-top: 6px solid var(--sec); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px; min-height: 250px; }
+.channel-picks { flex-basis: 100%; border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.channel-picks label { display: inline-flex; align-items: center; gap: 8px; background: #F6F0E4; color: #1F1A14; border-radius: 999px; padding: 0 14px; min-height: 40px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.subscribe form button:disabled { opacity: 0.6; cursor: default; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.week span.day { min-height: 88px; border-radius: 10px; padding: 10px 8px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.25; }
+.week .train { background: var(--green); color: #F6F0E4; }
+.week .rest { background: var(--panel); color: var(--muted2); }
+.music-card { background: #2A1A24; color: #F6F0E4; border-radius: 14px; padding: 30px; display: flex; flex-direction: column; gap: 20px; }
+.music-card .dim { color: #D9C3D1; }
+.chord { border: 1.5px solid #E3A9CC; border-radius: 10px; padding: 8px 14px; font-weight: 600; font-size: 18px; }
+.photo { border-radius: 14px; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; gap: 4px; color: #1F1A14; }
+.photo:hover { color: #1F1A14; filter: brightness(1.04); }
+.stance { font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+.stance.Watching { background: #D3E2E0; color: #2F5D62; }
+.stance.Optimistic { background: #DCE6DF; color: #2C4536; }
+.stance.Worried { background: #F3DCCF; color: #8C3A1F; }
+.signals-band { background: color-mix(in srgb, var(--teal) 12%, var(--bg)); border-top: 1px solid var(--rule); }
+.streak { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; }
+.streak span { aspect-ratio: 1; border-radius: 3px; }
+@media (max-width: 640px) { .channel-card { min-height: 0; } .week { gap: 4px; } .week span.day { min-height: 64px; padding: 6px 4px; font-size: 10px; } }

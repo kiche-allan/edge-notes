@@ -5,22 +5,25 @@ import ThemeToggle from "./ThemeToggle";
 import { SearchIcon } from "./Icons";
 
 const LINKS = [
-  { href: "/notes", label: "Notes" },
-  { href: "/lab", label: "Lab" },
-  { href: "/work", label: "Work" },
+  { href: "/tech", label: "Tech", also: ["/lab", "/work", "/fail-log", "/ussd"] },
+  { href: "/health", label: "Health" },
+  { href: "/music", label: "Music" },
+  { href: "/lifestyle", label: "Lifestyle" },
+  { href: "/signals", label: "Signals" },
   { href: "/now", label: "Now" },
 ];
 
 export default function Header() {
   const path = usePathname() ?? "/";
-  const current = (href: string) => (path === href || path.startsWith(href + "/") ? "page" : undefined);
+  const current = (href: string, also: string[] = []) =>
+    [href, ...also].some((h) => path === h || path.startsWith(h + "/")) ? "page" : undefined;
   return (
     <header className="site-header">
       <div className="wrap">
         <Link href="/" className="logo">Edge Notes<span>.</span></Link>
         <nav className="nav" aria-label="Main">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} aria-current={current(l.href)}>{l.label}</Link>
+            <Link key={l.href} href={l.href} aria-current={current(l.href, l.also)}>{l.label}</Link>
           ))}
           <Link href="/ask" className={current("/ask") ? "btn sm ink" : "btn sm"}><SearchIcon />Ask</Link>
           <ThemeToggle />

@@ -23,10 +23,10 @@ export default async function AskPage({ searchParams }: Props) {
       <section className="wrap narrow stack" style={{ padding: "64px 32px 32px" }}>
         <div className="kicker">Ask the Notes</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 6vw, 56px)" }}>Ask anything I&apos;ve written about.</h1>
-        <p className="lede" style={{ fontSize: 18 }}>Answers come only from the posts on this site. Every passage links back to where I wrote it. If I haven&apos;t written about it, it says so.</p>
+        <p className="lede" style={{ fontSize: 18 }}>Answers come only from the posts on this site, across every section. Every passage links back to where I wrote it. If I haven&apos;t written about it, it says so.</p>
         <form action="/ask" method="get" style={{ display: "flex", flexWrap: "wrap", gap: 12, paddingTop: 8 }}>
           <label htmlFor="q" className="sr-only">Your question</label>
-          <input id="q" name="q" defaultValue={q} required className="field" style={{ border: "2px solid var(--ink)", minHeight: 60 }} placeholder="How does PRISM decide where a task runs?" />
+          <input id="q" name="q" defaultValue={q} required className="field" style={{ border: "2px solid var(--ink)", minHeight: 60 }} placeholder="Ask about the research, the gym, the guitar…" />
           <button className="btn ink" style={{ minHeight: 60, borderRadius: 10 }}>Ask</button>
         </form>
       </section>

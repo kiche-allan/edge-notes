@@ -3,17 +3,19 @@ import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
 
-export type Lane = "research" | "build" | "guitar" | "health" | "off-grid";
+export type Lane = "tech" | "health" | "music" | "lifestyle" | "signals";
 
-export const LANES: { id: Lane; label: string; color: string }[] = [
-  { id: "research", label: "Research", color: "var(--accent)" },
-  { id: "build", label: "Build log", color: "var(--green)" },
-  { id: "guitar", label: "Guitar", color: "var(--plum)" },
-  { id: "health", label: "Health", color: "var(--teal)" },
-  { id: "off-grid", label: "Off-grid", color: "var(--ochre)" },
+/** The five sections of the site. Order here is the order in the nav. */
+export const LANES: { id: Lane; label: string; color: string; sw: string }[] = [
+  { id: "tech", label: "Tech", color: "var(--accent)", sw: "Teknolojia" },
+  { id: "health", label: "Health", color: "var(--green)", sw: "Afya" },
+  { id: "music", label: "Music", color: "var(--plum)", sw: "Muziki" },
+  { id: "lifestyle", label: "Lifestyle", color: "var(--ochre)", sw: "Maisha" },
+  { id: "signals", label: "Signals", color: "var(--teal)", sw: "Ishara" },
 ];
 
 export const laneOf = (id: string) => LANES.find((l) => l.id === id) ?? LANES[0];
+export const isLane = (id: string): id is Lane => LANES.some((l) => l.id === id);
 
 export type Hop = { place: string; what: string };
 
@@ -69,7 +71,7 @@ function load(): Post[] {
       slug,
       title: String(data.title ?? slug),
       dek: String(data.dek ?? ""),
-      lane: (data.lane ?? "research") as Lane,
+      lane: (isLane(String(data.section ?? data.lane)) ? String(data.section ?? data.lane) : "tech") as Lane,
       date,
       series: data.series ? String(data.series) : undefined,
       part: data.part ? Number(data.part) : undefined,

@@ -1,0 +1,57 @@
+name: Uptime check
+
+# An outside view of the site, independent of the VPS: every 15 minutes GitHub checks the health
+# endpoints. If one fails twice in a row it opens a "Site down" issue (GitHub's phone app notifies you),
+# and closes it with the outage length when the site is back.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe the sites
+        id: probe
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          EXTRA_URLS: ${{ vars.UPTIME_URLS }}
+        run: |
+          urls="https://edge-notes-kicheallans-projects.vercel.app/api/health $EXTRA_URLS"
+          if [ -n "$VPS_HOST" ]; then urls="$urls http://$VPS_HOST:8080/api/health"; fi
+          down=""
+          for u in $urls; do
+            ok=""
+            for attempt in 1 2; do
+              if curl -fsS --max-time 15 -o /dev/null "$u"; then ok=1; break; fi
+              sleep 20
+            done
+            if [ -n "$ok" ]; then echo "UP   $u"; else echo "DOWN $u"; down="$down $u"; fi
+          done
+          echo "down=${down# }" >> "$GITHUB_OUTPUT"
+
+      - name: Open, update or close the outage issue
+        uses: actions/github-script@v7
+        env:
+          DOWN: ${{ steps.probe.outputs.down }}
+        with:
+          script: |
+            const down = process.env.DOWN.trim();
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: "open", labels: "downtime" });
+            const issue = open[0];
+            const now = new Date().toISOString();
+            if (down && !issue) {
+              await github.rest.issues.create({ ...context.repo, title: "🔴 Site down", labels: ["downtime"],
+                body: `Detected ${now}\n\nFailing:\n${down.split(" ").map((u) => "- " + u).join("\n")}\n\nOn the VPS: \`cd /opt/edge-notes && docker compose ps && docker compose logs --tail 100 web\`` });
+            } else if (down && issue) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: `Still down at ${now}: ${down}` });
+            } else if (!down && issue) {
+              const mins = Math.round((Date.now() - new Date(issue.created_at).getTime()) / 60000);
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: `✅ Back up at ${now}. Outage lasted about ${mins} minutes.` });
+              await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: "closed" });
+            }

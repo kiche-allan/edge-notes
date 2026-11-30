@@ -1,0 +1,63 @@
+groups:
+  - name: edge-notes-availability
+    rules:
+      - alert: SiteDown
+        expr: probe_success == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "{{ $labels.instance }} is not answering"
+          description: "The blackbox probe has failed for 2 minutes."
+      - alert: SiteSlow
+        expr: avg_over_time(probe_duration_seconds[5m]) > 1.5
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.instance }} is slow"
+          description: "Average response time {{ $value | humanizeDuration }} over 5 minutes."
+      - alert: DatabaseDown
+        expr: edge_notes_db_up == 0 or pg_up == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "The site can't reach Postgres"
+          description: "Subscriptions, margin notes and Lab scores are failing."
+      - alert: AppMetricsMissing
+        expr: up{job="edge-notes"} == 0
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: "Prometheus can't scrape the site"
+          description: "The web container may be down or restarting."
+      - alert: ErrorBudgetBurn
+        # 99.5% monthly SLO. Burning faster than 14x means the month's budget goes in ~2 days.
+        expr: (1 - avg_over_time(probe_success{instance=~".*/api/health"}[1h])) > (14 * 0.005)
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: "Error budget burning fast"
+          description: "Availability over the last hour is {{ $value | humanizePercentage }} below target pace."
+
+  - name: edge-notes-host
+    rules:
+      - alert: HighCPU
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 85
+        for: 15m
+        labels: { severity: warning }
+        annotations:
+          summary: "VPS CPU above 85% for 15 minutes"
+          description: "CPU is at {{ $value | printf \"%.0f\" }}%."
+      - alert: HighMemory
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 90
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "VPS memory above 90%"
+          description: "Memory use is {{ $value | printf \"%.0f\" }}%."
+      - alert: DiskFillingUp
+        expr: (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay"}) * 100 < 10
+        for: 10m
+        labels: { severity: critical }
+        annotations:
+          summary: "Less than 10% disk left on {{ $labels.mountpoint }}"
+          description: "Clean up with: docker system prune -f"

@@ -62,12 +62,22 @@ else
   say "Keeping the existing $APP_DIR/.env"
 fi
 
+# Settings added after the first release: append any that an older .env is missing.
+add_env() { grep -q "^$1=" "$APP_DIR/.env" || echo "$1=$2" >> "$APP_DIR/.env"; }
+add_env COMPOSE_PROFILES monitoring
+add_env METRICS_TOKEN "$(openssl rand -hex 24)"
+add_env GRAFANA_ADMIN_PASSWORD "$(openssl rand -base64 18 | tr -d '/+=')"
+add_env GRAFANA_PORT 3001
+add_env TELEGRAM_BOT_TOKEN ""
+add_env TELEGRAM_CHAT_ID ""
+
 if command -v ufw >/dev/null && ufw status | grep -q "Status: active"; then
-  say "Opening port $WEB_PORT in the firewall"
+  say "Opening ports $WEB_PORT (site) and 3001 (Grafana) in the firewall"
   ufw allow "$WEB_PORT"/tcp >/dev/null
+  ufw allow 3001/tcp >/dev/null
 fi
 
-say "Building and starting the site (first build takes a few minutes)"
+say "Building and starting the site and monitoring (first build takes a few minutes)"
 su - "$DEPLOY_USER" -c "cd '$APP_DIR' && docker compose up -d --build"
 
 say "Setting up the SSH key GitHub Actions will use to deploy"
@@ -91,8 +101,11 @@ done
 SITE_URL="$(grep '^SITE_URL=' "$APP_DIR/.env" | cut -d= -f2-)"
 SSH_PORT="$( (ss -tlnp 2>/dev/null || true) | awk '/sshd/ {split($4,a,":"); print a[length(a)]; exit}')"
 echo
+GRAFANA_PASSWORD="$(grep '^GRAFANA_ADMIN_PASSWORD=' "$APP_DIR/.env" | cut -d= -f2-)"
+SITE_HOST="$(echo "$SITE_URL" | sed -E 's#https?://([^:/]+).*#\1#')"
 if [ "${OK:-0}" = 1 ]; then
   printf '\033[1;32mEdge Notes is live at %s\033[0m\n' "$SITE_URL"
+  printf 'Monitoring (Grafana): http://%s:3001   user: admin   password: %s\n' "$SITE_HOST" "$GRAFANA_PASSWORD"
 else
   echo "The site has not reported healthy yet. Check: cd $APP_DIR && docker compose logs web"
 fi

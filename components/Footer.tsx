@@ -6,12 +6,14 @@ export default function Footer() {
       <div className="wrap">
         <span>Edge Notes · Nairobi, Kenya</span>
         <nav aria-label="Footer">
-          <Link href="/notes">Notes</Link>
-          <Link href="/notes#topics">Topics</Link>
+          <Link href="/notes">Everything</Link>
+          <Link href="/tech">Tech</Link>
+          <Link href="/health">Health</Link>
+          <Link href="/music">Music</Link>
+          <Link href="/lifestyle">Lifestyle</Link>
+          <Link href="/signals">Signals</Link>
           <Link href="/fail-log">Fail log</Link>
           <Link href="/ussd">USSD</Link>
-          <Link href="/lab">Lab</Link>
-          <Link href="/work">Work</Link>
           <Link href="/now#uses">Uses</Link>
           <a href="/rss.xml">RSS</a>
         </nav>
