@@ -11,4 +11,4 @@ Fikiria jiji lililojaa magari yaliyounganishwa, kila moja likizalisha kazi inayo
 
 PRISM hugawa uamuzi kati ya waratibu kadhaa. Kila mmoja anasimamia sehemu ya mtandao na hujifunza sera yake ya kuweka kazi kwa kutumia ujifunzaji wa kuimarisha.
 
-[Aya: jinsi waratibu wanavyoshirikiana, kwa maneno rahisi.]
+Waratibu hawashiriki kila kitu. Kila mmoja hutuma kwa jirani zake muhtasari mfupi: nodi zake zina shughuli kiasi gani, na kazi zinasubiri kwa muda gani. Hilo linatosha kwa mratibu kuona eneo jirani likizidiwa na kupunguza kasi, au kuchukua kazi zaidi likiwa na nafasi.

@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/tech", label: "Tech", also: ["/lab", "/work", "/fail-log", "/ussd"] },
   { href: "/health", label: "Health" },
   { href: "/music", label: "Music" },
+  { href: "/lens", label: "Lens" },
   { href: "/lifestyle", label: "Lifestyle" },
   { href: "/signals", label: "Signals" },
   { href: "/now", label: "Now" },

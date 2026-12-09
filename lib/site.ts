@@ -1,4 +1,4 @@
-// Everything on the site that is not a post lives here. Edit freely; [brackets] are placeholders.
+// Everything on the site that is not a post lives here. Edit freely; everything here is dummy content to swap for your own over time.
 
 export const SITE = {
   name: "Edge Notes",
@@ -6,9 +6,9 @@ export const SITE = {
   city: "Nairobi",
   tagline: "Notes from the edge of everything I love.",
   description:
-    "Code and research, the gym, the guitar, how I live and what's changing around us. One person, five channels, written in Nairobi.",
-  ussdCode: "*384*[code]#",
-  smsShortcode: "[shortcode]",
+    "Code and research, the gym, the guitar, the camera, how I live and what's changing around us. One person, six channels, written in Nairobi.",
+  ussdCode: "*384*123#",
+  smsShortcode: "22384",
   // Paste a Calendly / Cal.com link here to switch on the "Book a slot" button.
   bookingUrl: "",
 };
@@ -16,43 +16,43 @@ export const SITE = {
 export type Series = { id: string; num: string; title: string; dek: string; stops: string[] };
 
 export const SERIES: Series[] = [
-  { id: "scheduling-at-the-edge", num: "01", title: "Scheduling at the edge", dek: "From one scheduler to many: the ideas behind PRISM.", stops: ["Why one scheduler isn't enough", "[Part 2]", "[Part 3]", "[Part 4]"] },
-  { id: "kubernetes-from-zero", num: "02", title: "Kubernetes from zero", dek: "Three months, one cluster, every mistake written down.", stops: ["The plan", "[Part 2]", "[Part 3]", "[Part 4]", "[Part 5]", "[Part 6]"] },
-  { id: "building-sauti-ya-sheria", num: "03", title: "Building Sauti ya Sheria", dek: "A Swahili voice assistant for Kenyan data law, end to end.", stops: ["[Part 1]", "Answering out loud on WhatsApp", "[Part 3]"] },
+  { id: "scheduling-at-the-edge", num: "01", title: "Scheduling at the edge", dek: "From one scheduler to many: the ideas behind PRISM.", stops: ["Why one scheduler isn't enough", "How the coordinators talk", "Training on a moving map", "What PRISM got wrong"] },
+  { id: "kubernetes-from-zero", num: "02", title: "Kubernetes from zero", dek: "Three months, one cluster, every mistake written down.", stops: ["The plan", "Pods, by hand", "Networking without tears", "Storage that survives", "Helm and GitOps", "What month three taught me"] },
+  { id: "building-sauti-ya-sheria", num: "03", title: "Building Sauti ya Sheria", dek: "A Swahili voice assistant for Kenyan data law, end to end.", stops: ["Chunking the Data Protection Act", "Answering out loud on WhatsApp", "Testing with real voice notes"] },
 ];
 
 export const NOW = {
   updated: "Nov 2026",
-  strip: "Learning Kubernetes · practising [song] on guitar · [current training block] at the gym",
+  strip: "Learning Kubernetes · practising Malaika on guitar · a push-pull-legs block at the gym",
   items: [
     { kind: "Learning", text: "Kubernetes from scratch: a three-month plan, written up as I go." },
     { kind: "Building", text: "Sauti ya Sheria, a Swahili voice-note bot on WhatsApp for questions about Kenyan data law." },
     { kind: "Researching", text: "Multi-coordinator RL for task placement at the vehicular edge." },
     { kind: "Studying", text: "MSc in Data Science." },
-    { kind: "Playing", text: "[What you're learning on guitar right now.]" },
-    { kind: "Training", text: "[Your current health or fitness focus.]" },
+    { kind: "Playing", text: "Malaika by Fadhili William, capo 2, slowly." },
+    { kind: "Training", text: "Building muscle on a push-pull-legs split, five days a week." },
   ],
 };
 
 export const USES = [
-  { group: "Hardware", items: [{ name: "Windows PC", note: "Main development machine" }, { name: "[Guitar]", note: "[note]" }] },
-  { group: "Editor & terminal", items: [{ name: "[Editor]", note: "[note]" }, { name: "[Terminal]", note: "[note]" }] },
+  { group: "Hardware", items: [{ name: "Windows PC", note: "Main development machine" }, { name: "Canon EOS R50", note: "Photos and video for Lens" }, { name: "Yamaha F310", note: "First acoustic guitar" }] },
+  { group: "Editor & terminal", items: [{ name: "VS Code", note: "With the Claude Code extension" }, { name: "Windows Terminal + WSL", note: "Ubuntu for everything server-side" }] },
   { group: "Research stack", items: [{ name: "SUMO", note: "Vehicular traffic simulation" }, { name: "Lightning AI", note: "Experiment runs" }] },
   { group: "Build stack", items: [{ name: "FastAPI · FAISS · Ollama", note: "RAG services" }, { name: "Next.js · PostgreSQL", note: "Web apps, including this one" }, { name: "Docker · Kubernetes · Terraform", note: "Infrastructure" }] },
 ];
 
 export const SHELF = [
-  { kind: "Paper", status: "Reading", title: "[Paper title]", note: "[The line you would underline.]", spine: "#B4472B" },
-  { kind: "Book", status: "Finished", title: "[Book title]", note: "[The line you would underline.]", spine: "#3F5A4A" },
-  { kind: "Book", status: "Up next", title: "[Book title]", note: "[Why it is next.]", spine: "#7A5C1F" },
-  { kind: "Paper", status: "Finished", title: "[Paper title]", note: "[The line you would underline.]", spine: "#1F1A14" },
+  { kind: "Paper", status: "Reading", title: "Attention Is All You Need", note: "The dominant sequence models are based on complex recurrent or convolutional networks. We propose a new simple network architecture.", spine: "#B4472B" },
+  { kind: "Book", status: "Finished", title: "Designing Data-Intensive Applications", note: "Reliability means continuing to work correctly, even when things go wrong.", spine: "#3F5A4A" },
+  { kind: "Book", status: "Up next", title: "The Pragmatic Programmer", note: "Recommended by three people in one month. That is a sign.", spine: "#7A5C1F" },
+  { kind: "Paper", status: "Finished", title: "Borg, Omega, and Kubernetes", note: "Lessons learned from three container-management systems over a decade.", spine: "#1F1A14" },
 ];
 
 export const PAPERS = [
   {
     tag: "Research report · Carnegie Mellon",
     title: "PRISM: multi-coordinator reinforcement learning for IoT task placement",
-    meta: "With [co-authors] · [year] · GNN-based RL, SUMO vehicular simulations",
+    meta: "With the CMU edge computing group · 2026 · GNN-based RL, SUMO vehicular simulations",
     lab: { label: "Play Place the Task", href: "/lab#place-the-task" },
     plain: "When cars keep moving, one central scheduler is always a step behind. PRISM splits the job across several coordinators that each learn where to send tasks, and they work together.",
     why: "Faster, steadier placement for connected vehicles and IoT devices at the network edge.",
@@ -61,7 +61,7 @@ export const PAPERS = [
   {
     tag: "Research · Carnegie Mellon",
     title: "Cozaik: a distributed dataflow compiler",
-    meta: "[Authors] · [year] · QPF evaluation, contention detection",
+    meta: "CMU research team · 2026 · QPF evaluation, contention detection",
     lab: { label: "Play Break the Network", href: "/lab#break-the-network" },
     plain: "A compiler that takes one program and splits it across many machines. The work here is measuring it honestly, and spotting when the pieces start fighting over the same resources.",
     why: "Distributed programs that are easier to write and easier to trust.",
@@ -72,7 +72,9 @@ export const PAPERS = [
 export type FailStatus = "post" | "stuck" | "abandoned";
 
 export const FAILS: { num: string; project: string; date: string; title: string; tried: string; happened: string; learned: string; status: FailStatus }[] = [
-  { num: "001", project: "[Project]", date: "[Month Year]", title: "[What you expected to work]", tried: "[The approach, in one or two sentences.]", happened: "[What actually happened, with the number or error if you have it.]", learned: "[What you would do differently.]", status: "post" },
+  { num: "003", project: "Compliance RAG", date: "Oct 2026", title: "Caching embeddings in Redis", tried: "Cached every chunk embedding in Redis so repeat questions would be instant.", happened: "Memory hit 3 GB within a day and the free tier evicted half the cache. Answers got slower, not faster.", learned: "Cache the answers to common questions, not the embeddings. FAISS on disk was already fast enough.", status: "post" },
+  { num: "002", project: "PRISM", date: "Aug 2026", title: "Training PRISM overnight on a CPU studio", tried: "Left a 500-episode training run on a CPU-only Lightning AI studio overnight.", happened: "Twelve hours later it had finished 61 episodes. The SUMO simulation, not the model, was the bottleneck.", learned: "Profile first. Run SUMO headless with fewer vehicles while tuning, then scale up on a GPU.", status: "stuck" },
+  { num: "001", project: "Kubernetes", date: "Oct 2026", title: "One-click Kubernetes from a tutorial", tried: "Ran a copy-paste script that promised a full cluster in five minutes.", happened: "It worked, and I understood none of it. When a pod crashed I could not tell why.", learned: "Build it by hand first. Kubernetes the Hard Way, then the shortcuts.", status: "abandoned" },
 ];
 
 export const ISSUES: { title: string; date: string; href: string }[] = [];
@@ -81,7 +83,7 @@ export const ISSUES: { title: string; date: string; href: string }[] = [];
 // The five sections. Copy for each section page lives here.
 export type SectionMeta = { kicker: string; headline: string; lede: string; about: string; feature: string; topics: string[] };
 
-export const SECTION_META: Record<"tech" | "health" | "music" | "lifestyle" | "signals", SectionMeta> = {
+export const SECTION_META: Record<"tech" | "health" | "music" | "lens" | "lifestyle" | "signals", SectionMeta> = {
   tech: {
     kicker: "Tech · code and research",
     headline: "Notes from the edge of the network.",
@@ -93,9 +95,9 @@ export const SECTION_META: Record<"tech" | "health" | "music" | "lifestyle" | "s
   health: {
     kicker: "Health · the gym and everything around it",
     headline: "Lifting, running and eating like I mean it.",
-    lede: "Training logs, what I eat, what's working and what isn't. Written by someone who also sits at a desk all day.",
+    lede: "Blogs on training, food, recovery and staying well. Written by someone who also sits at a desk all day.",
     about: "The gym, food, runs and recovery.",
-    feature: "Training log",
+    feature: "Blogs",
     topics: ["Strength", "Running", "Food", "Recovery"],
   },
   music: {
@@ -105,6 +107,14 @@ export const SECTION_META: Record<"tech" | "health" | "music" | "lifestyle" | "s
     about: "Guitar: songs I'm learning, covers, gear.",
     feature: "Now practising",
     topics: ["Learning", "Covers", "Technique", "Gear"],
+  },
+  lens: {
+    kicker: "Lens · photography and video",
+    headline: "Nairobi, through my lens.",
+    lede: "Nature, streets and whatever catches my eye. Photos and short films, shot on a Canon EOS R50 and posted as I go.",
+    about: "Photos and short films: nature and Nairobi.",
+    feature: "Gallery · Films",
+    topics: ["Nature", "Wildlife", "City", "Landscape"],
   },
   lifestyle: {
     kicker: "Lifestyle · how I live",
@@ -124,76 +134,48 @@ export const SECTION_META: Record<"tech" | "health" | "music" | "lifestyle" | "s
   },
 };
 
-// Health: the training log. Update weekly.
-export const HEALTH = {
-  weekOf: "[date]",
-  block: "[programme], week [n] of [n]",
-  week: [
-    { day: "Mon", label: "[Push]", detail: "[Bench, OHP, dips]", train: true },
-    { day: "Tue", label: "Rest", detail: "Walk", train: false },
-    { day: "Wed", label: "[Pull]", detail: "[Rows, pull-ups]", train: true },
-    { day: "Thu", label: "Rest", detail: "", train: false },
-    { day: "Fri", label: "[Legs]", detail: "[Squat, RDL]", train: true },
-    { day: "Sat", label: "[Run]", detail: "[5 km easy]", train: true },
-    { day: "Sun", label: "Rest", detail: "", train: false },
-  ],
-  stats: [
-    { value: "[n]", label: "week streak" },
-    { value: "[n]/4", label: "sessions this week" },
-    { value: "[n] km", label: "run this month" },
-  ],
-  prs: [
-    { lift: "Squat", when: "[date]", value: "[kg]" },
-    { lift: "Bench press", when: "[date]", value: "[kg]" },
-    { lift: "Deadlift", when: "[date]", value: "[kg]" },
-    { lift: "5 km run", when: "[date]", value: "[mm:ss]" },
-  ],
-  plate: "[What I'm eating this block, in one line]",
-  goal: { text: "[Your goal for this block]", progress: 45, note: "[Progress line]" },
-};
-
 // Music: what's on the stand right now. `recording` is a URL to an mp3/m4a (e.g. in /public/audio).
 export const MUSIC = {
-  week: "[n]",
-  song: "[Song title]",
-  artist: "[Artist]",
-  details: "capo [n] · [tempo] bpm · [strumming pattern]",
-  chords: ["[Am]", "[F]", "[C]", "[G]"],
+  week: "6",
+  song: "Malaika",
+  artist: "Fadhili William",
+  details: "capo 2 · 92 bpm · D DU UDU",
+  chords: ["Am", "F", "C", "G"],
   recording: "",
-  streakDays: "[n]",
+  streakDays: "12",
   // Last 28 days, 0 (none) to 3 (long session), oldest first.
   streak: [0, 2, 3, 1, 0, 2, 3, 3, 1, 0, 2, 2, 3, 1, 0, 1, 3, 2, 2, 0, 1, 3, 3, 2, 1, 0, 2, 3],
   songs: [
-    { title: "[Song]", artist: "[Artist]", when: "[Month]", level: "Learning" },
-    { title: "[Song]", artist: "[Artist]", when: "[Month]", level: "Comfortable" },
-    { title: "[Song]", artist: "[Artist]", when: "[Month]", level: "Performed" },
+    { title: "Malaika", artist: "Fadhili William", when: "Nov 2026", level: "Learning" },
+    { title: "Knockin' on Heaven's Door", artist: "Bob Dylan", when: "Oct 2026", level: "Comfortable" },
+    { title: "Amazing Grace", artist: "Traditional", when: "Sep 2026", level: "Performed" },
   ],
   gear: [
-    { k: "Guitar", v: "[make and model]" },
-    { k: "Strings", v: "[brand, gauge]" },
-    { k: "Learning from", v: "[teacher, app or channel]" },
+    { k: "Guitar", v: "Yamaha F310" },
+    { k: "Strings", v: "Elixir Nanoweb, 12–53" },
+    { k: "Learning from", v: "Justin Guitar and YouTube" },
   ],
 };
 
 // Lifestyle
 export const LIFESTYLE = {
   essays: [
-    { kind: "Photo essay", title: "[A weekend in ...]", dek: "[One line on the essay.]", href: "", tone: "#C9B48A" },
-    { kind: "Food", title: "[What I eat in a week]", dek: "", href: "", tone: "#D8C9A8" },
-    { kind: "Travel", title: "[A trip outside Nairobi]", dek: "", href: "", tone: "#B7A07A" },
+    { kind: "Photo essay", title: "A weekend in Naivasha", dek: "Two days, one boat ride, and far too many hippos to count.", href: "/notes/a-weekend-in-naivasha", tone: "#C9B48A" },
+    { kind: "Food", title: "What I eat in a week", dek: "", href: "/notes/what-i-eat-in-a-week", tone: "#D8C9A8" },
+    { kind: "Nairobi", title: "Where I work from in Nairobi", dek: "", href: "/notes/where-i-work-from-in-nairobi", tone: "#B7A07A" },
   ],
   places: [
-    { kind: "Coffee", name: "[Café name]", why: "[Why you go there]" },
-    { kind: "Food", name: "[Restaurant]", why: "[What to order]" },
-    { kind: "Outdoors", name: "[Park or trail]", why: "[When to go]" },
-    { kind: "Work", name: "[Where you work from]", why: "[Why it works]" },
+    { kind: "Coffee", name: "Spring Valley Coffee", why: "Quiet mornings and a proper flat white" },
+    { kind: "Food", name: "Mama Oliech", why: "The fried tilapia with ugali, every time" },
+    { kind: "Outdoors", name: "Karura Forest", why: "Early, before 8am, for the light and the quiet" },
+    { kind: "Work", name: "Nairobi Garage, Westlands", why: "Fast Wi-Fi and the power never goes" },
   ],
   day: [
-    { t: "[6:00]", what: "[Morning routine]" },
-    { t: "[7:00]", what: "[Gym]" },
-    { t: "[9:00]", what: "[Research and deep work]" },
-    { t: "[18:00]", what: "[Guitar practice]" },
-    { t: "[21:00]", what: "[Wind down]" },
+    { t: "5:30", what: "Up, water, ten minutes of reading" },
+    { t: "6:00", what: "Gym" },
+    { t: "8:30", what: "Research and deep work" },
+    { t: "18:30", what: "Guitar practice" },
+    { t: "21:30", what: "Wind down, phone away" },
   ],
 };
 
@@ -201,7 +183,55 @@ export const LIFESTYLE = {
 export type Stance = "Watching" | "Optimistic" | "Worried";
 export type Verdict = "open" | "right" | "wrong";
 export const SIGNALS: { topic: string; date: string; stance: Stance; revisit: string; verdict: Verdict; title: string; take: string; mind: string; slug?: string }[] = [
-  { topic: "AI", date: "[Date]", stance: "Watching", revisit: "[Date]", verdict: "open", title: "[Emerging issue headline]", take: "[Where you stand.]", mind: "[The evidence that would change it.]" },
-  { topic: "Kenya", date: "[Date]", stance: "Optimistic", revisit: "[Date]", verdict: "open", title: "[Emerging issue headline]", take: "[Where you stand.]", mind: "[The evidence that would change it.]" },
-  { topic: "Work", date: "[Date]", stance: "Worried", revisit: "[Date]", verdict: "open", title: "[Emerging issue headline]", take: "[Where you stand.]", mind: "[The evidence that would change it.]" },
+  { topic: "AI", date: "Nov 2026", stance: "Watching", revisit: "Nov 2027", verdict: "open", title: "What AI agents mean for junior devs in Kenya", take: "Entry-level coding work will shrink, but people who can check and steer agents will be in demand.", mind: "If Nairobi firms keep hiring juniors at the same rate through 2027.", slug: "ai-agents-junior-devs-kenya" },
+  { topic: "Money", date: "Oct 2026", stance: "Optimistic", revisit: "Oct 2027", verdict: "open", title: "Mobile money's next ten years", take: "The next wave is credit and savings built on M-Pesa data, not more ways to send money.", mind: "If digital lenders keep their current default rates and regulators tighten further.", slug: "mobile-moneys-next-ten-years" },
+  { topic: "Kenya", date: "Sep 2026", stance: "Worried", revisit: "Sep 2027", verdict: "open", title: "Data protection is still mostly paperwork", take: "Most Kenyan firms register with the ODPC and stop there. Enforcement has to bite before habits change.", mind: "A run of public penalties that change how mid-sized firms handle data.", slug: "data-protection-still-paperwork" },
 ];
+
+// Lens: photography and video.
+// Photos: put the file in public/photos/ and set src: "/photos/karura-mist.jpg". Until then the tone gradient stands in.
+// Videos: upload to YouTube and paste the video id (the part after watch?v=) into youtube.
+export type Photo = { title: string; place: string; tag: "Nature" | "Wildlife" | "City" | "Landscape" | "Everyday"; ratio: string; tone: string; src?: string; exif: string; date: string };
+export type Video = { title: string; place: string; date: string; length: string; tone: string; youtube?: string };
+
+const R50 = "Canon EOS R50 · RF-S 18–45mm";
+
+export const LENS = {
+  camera: "Canon EOS R50",
+  featured: { title: "Morning mist over Karura", place: "Karura Forest, Nairobi", date: "29 Nov 2026", ratio: "16 / 8", tone: "linear-gradient(180deg, #8FA3A8 0%, #A8B49A 45%, #4F6B47 70%, #2F4230 100%)", tag: "Nature", exif: `${R50} · f/5.6 · 1/250s · ISO 200` } as Photo,
+  photos: [
+    { title: "Morning mist", place: "Karura Forest, Nairobi", tag: "Nature", ratio: "4 / 5", tone: "linear-gradient(180deg, #9AA89A, #5F7A5C)", exif: `${R50} · f/4.5 · 1/160s · ISO 400`, date: "29 Nov 2026" },
+    { title: "Golden hour", place: "Ngong Hills", tag: "Landscape", ratio: "3 / 2", tone: "linear-gradient(180deg, #D9B77E, #8C6A3E 60%, #4B3A25)", exif: `${R50} · f/8 · 1/320s · ISO 100`, date: "22 Nov 2026" },
+    { title: "Sunbird", place: "Arboretum, Nairobi", tag: "Wildlife", ratio: "1 / 1", tone: "linear-gradient(135deg, #4F6B47, #2F4230)", exif: "Canon EOS R50 · RF 50mm f/1.8 · f/2.8 · 1/1000s · ISO 800", date: "16 Nov 2026" },
+    { title: "City lights", place: "CBD, Nairobi", tag: "City", ratio: "2 / 3", tone: "linear-gradient(180deg, #1E2530, #3A4558 70%, #D9B77E)", exif: `${R50} · f/4 · 1/30s · ISO 3200`, date: "14 Nov 2026" },
+    { title: "Rain on leaves", place: "Karura Forest, Nairobi", tag: "Nature", ratio: "3 / 2", tone: "linear-gradient(180deg, #6F8A6A, #3E5A3B)", exif: "Canon EOS R50 · RF 50mm f/1.8 · f/2 · 1/500s · ISO 400", date: "9 Nov 2026" },
+    { title: "Giraffes at dusk", place: "Nairobi National Park", tag: "Wildlife", ratio: "4 / 5", tone: "linear-gradient(180deg, #C9A46E, #7A5C3A 70%, #3A2E22)", exif: `${R50} · f/5.6 · 1/500s · ISO 1600`, date: "2 Nov 2026" },
+    { title: "Matatu blur", place: "Moi Avenue, Nairobi", tag: "City", ratio: "3 / 2", tone: "linear-gradient(90deg, #8C3A2B, #D9B77E 50%, #2E3A4A)", exif: `${R50} · f/11 · 1/8s · ISO 100`, date: "28 Oct 2026" },
+    { title: "Jacaranda season", place: "Upper Hill, Nairobi", tag: "Nature", ratio: "2 / 3", tone: "linear-gradient(180deg, #8E7BB5, #5A4A7A 70%, #3A3245)", exif: `${R50} · f/4 · 1/400s · ISO 200`, date: "20 Oct 2026" },
+    { title: "Morning light", place: "Kilimani, Nairobi", tag: "Everyday", ratio: "1 / 1", tone: "linear-gradient(135deg, #E2D6BC, #A89878)", exif: "Canon EOS R50 · RF 50mm f/1.8 · f/2.8 · 1/250s · ISO 200", date: "12 Oct 2026" },
+  ] as Photo[],
+  collections: [
+    { title: "Karura mornings", meta: "24 photos · 2026", tones: ["linear-gradient(180deg, #9AA89A, #5F7A5C)", "#6F8A6A", "#3E5A3B"] },
+    { title: "Rainy season", meta: "18 photos · 2026", tones: ["linear-gradient(180deg, #7D8A8E, #4A5558)", "#5F6B6E", "#9AA5A8"] },
+    { title: "Nairobi after dark", meta: "15 photos · 2026", tones: ["linear-gradient(180deg, #1E2530, #3A4558)", "#D9B77E", "#2E3A4A"] },
+  ],
+  film: { title: "A morning in Karura", place: "Karura Forest", date: "30 Nov 2026", length: "4:12", tone: "linear-gradient(160deg, #3E4C3A, #6F7F5E 55%, #2A2E25)" } as Video,
+  videos: [
+    { title: "Rain on the Arboretum", place: "Arboretum", date: "18 Nov 2026", length: "1:20", tone: "linear-gradient(160deg, #6F7F5E, #2A2E25)" },
+    { title: "Night drive, Mombasa Road", place: "Mombasa Road", date: "6 Nov 2026", length: "0:58", tone: "linear-gradient(160deg, #3A4558, #12110F)" },
+    { title: "Birdsong in Karura", place: "Karura Forest", date: "25 Oct 2026", length: "2:05", tone: "linear-gradient(160deg, #C9A46E, #4B3A25)" },
+  ] as Video[],
+  shorts: [
+    { title: "Rain in Karura", place: "Karura", date: "Nov 2026", length: "0:15", tone: "linear-gradient(180deg, #9AA89A, #3E5A3B)" },
+    { title: "Matatu lights", place: "CBD", date: "Nov 2026", length: "0:22", tone: "linear-gradient(180deg, #D9B77E, #4B3A25)" },
+    { title: "Sunbird, slow-mo", place: "Arboretum", date: "Nov 2026", length: "0:18", tone: "linear-gradient(180deg, #8E7BB5, #3A3245)" },
+    { title: "Ngong at dusk", place: "Ngong Hills", date: "Oct 2026", length: "0:30", tone: "linear-gradient(180deg, #3A4558, #1E2530)" },
+    { title: "Morning traffic", place: "Thika Road", date: "Oct 2026", length: "0:12", tone: "linear-gradient(180deg, #6F8A6A, #2F4230)" },
+  ] as Video[],
+  gear: [
+    { k: "Camera", v: "Canon EOS R50" },
+    { k: "Lenses", v: "RF-S 18–45mm, RF 50mm f/1.8" },
+    { k: "Editing", v: "Lightroom Mobile and DaVinci Resolve" },
+  ],
+  spots: ["Karura Forest", "Nairobi National Park", "Arboretum", "Ngong Hills", "CBD", "Kilimani"],
+};

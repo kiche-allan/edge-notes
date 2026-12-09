@@ -1,20 +1,20 @@
 # Edge Notes
 
-Allan's corner of the internet, in five channels: **Tech** (research and builds), **Health** (the gym and food), **Music** (guitar), **Lifestyle** (Nairobi, routines, places) and **Signals** (emerging issues). Written in Nairobi.
+Allan's corner of the internet, in six channels: **Tech** (research and builds), **Health** (blogs on training, food and recovery), **Music** (guitar), **Lens** (photography and video), **Lifestyle** (Nairobi, routines, places) and **Signals** (emerging issues). Written in Nairobi.
 
 It's a Next.js site with its own Postgres. It runs in two places:
 
 | Environment | Where | Updated | Use it for |
 | --- | --- | --- | --- |
-| **Review** | Vercel (`*.vercel.app`) | Every push and every pull request gets its own link | Checking changes on your phone before and after merging |
+| **Review** | Vercel (`*.vercel.app`) | Every push and every pull request gets its own link | Checking changes on your phone before and after merging. Database: Neon Postgres via Vercel Storage; migrations run on every Vercel build (`vercel-build`) |
 | **Production** | Your VPS, port 8080, with monitoring | Every push to `main`, only after all tests pass | The real site, with its database and Grafana |
 
 ## What's in it
 
 | Page | What it does |
 | --- | --- |
-| `/` | Home: the five-channel network, channel cards, Ask box, latest from everywhere, training log, now practising, photo grid, signals, Lab |
-| `/tech` `/health` `/music` `/lifestyle` `/signals` | One page per section, each with its own feature (Tech hub, training log + PR board, now practising + songbook, photo essays + My Nairobi, signals scorecard) and a subscribe box for that channel only |
+| `/` | Home: the six-channel network, channel cards, Ask box, latest from everywhere, now practising, Lens gallery strip, photo grid, signals, Lab |
+| `/tech` `/health` `/music` `/lens` `/lifestyle` `/signals` | One page per section, each with its own feature (Tech hub, health blogs, now practising + songbook, photo and video gallery with lightbox, photo essays + My Nairobi, signals scorecard) and a subscribe box for that channel only |
 | `/notes` | Everything: all posts, filtered by section or topic; series drawn as matatu routes |
 | `/notes/<slug>` | A post: English/Kiswahili switch, save for offline, reader margin notes, packet trace with the reader's own ping |
 | `/ask` | Ask the Notes: answers quoted only from the posts, every passage cited |
@@ -33,7 +33,7 @@ Add a markdown file to `content/posts/`, commit and push. That's it.
 ---
 title: "My post title"
 dek: "One line that sells it."
-section: music        # tech | health | music | lifestyle | signals
+section: music        # tech | health | music | lens | lifestyle | signals
 date: 2026-11-20
 topics: [Guitar]
 series: kubernetes-from-zero   # optional: puts it on a matatu route
@@ -47,7 +47,9 @@ Write here. ==Double equals== highlights a line.
 
 For a Kiswahili version, add `my-post.sw.md` next to it with its own `title`, `dek` and body. The post then gets an EN/SW switch.
 
-Everything that isn't a post lives in `lib/site.ts`: the training log and PRs (`HEALTH`), the song on your stand, chords and recording (`MUSIC`), photo essays, places and your day (`LIFESTYLE`), signals with their stance and verdict (`SIGNALS`), plus Now, Uses, Shelf, papers, fail log, series and the USSD code. Text in `[brackets]` is a placeholder waiting for you. Commit, push, and both environments update.
+Everything that isn't a post lives in `lib/site.ts`: photos and films (`LENS`), the song on your stand, chords and recording (`MUSIC`), photo essays, places and your day (`LIFESTYLE`), signals with their stance and verdict (`SIGNALS`), plus Now, Uses, Shelf, papers, fail log, series and the USSD code. All of it is dummy content for now; swap it for your own over time.
+
+**Photos:** put the file in `public/photos/` and set `src: "/photos/name.jpg"` on the photo in `LENS`. **Videos:** upload to YouTube and paste the video id into `youtube`; it plays right on the page. Commit, push, and both environments update.
 
 ## Running it on your computer
 

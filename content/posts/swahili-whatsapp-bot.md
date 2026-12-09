@@ -12,8 +12,8 @@ Sauti ya Sheria answers questions about Kenya's Data Protection Act 2019, in Swa
 
 ## The pipeline
 
-[Body paragraph: voice note in, transcript, retrieval, answer, audio out.]
+A voice note arrives through the WhatsApp Business API. Whisper turns it into Swahili text. A multilingual embedding model searches the Act, which is chunked by section so every answer can point to its clause. A small language model writes a short answer in plain Swahili, and text-to-speech reads it back as a voice note. End to end it takes about eight seconds on a modest server.
 
 ## What didn't work
 
-[Body paragraph: the first attempt, and why it broke.]
+The first version translated everything to English, searched, then translated back. It was slow, and it lost meaning both ways: "data controller" came back as something closer to "the boss of the files". Searching in Swahili directly, with a multilingual model, fixed most of it. Sheng in voice notes is still hard, and that is the next problem.

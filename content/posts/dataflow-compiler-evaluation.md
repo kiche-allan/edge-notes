@@ -10,8 +10,8 @@ Cozaik takes one program and splits it across many machines. Most of the work is
 
 ## What gets measured
 
-[Body paragraph: the QPF experiments, in plain words.]
+Each experiment runs the same program on one machine, then split across two, four and eight. I measure total run time, how much data moves between machines and how evenly the work is spread. The surprise so far: the split itself is cheap. Moving data between the pieces is where the time goes.
 
 ## Contention
 
-[Body paragraph: how contention shows up and how the demo detects it.]
+Contention looks like one machine waiting on another that is busy serving someone else. In the numbers it shows up as long, uneven waits on the same link or disk. The demo watches those waits live and flags a stage when its wait time jumps well above the rest, so you can see which pieces are fighting before the whole job slows down.

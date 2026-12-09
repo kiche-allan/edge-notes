@@ -847,7 +847,36 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('200', () => pm.response.to.have.status(200));"
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('no training log', () => pm.expect(pm.response.text()).to.not.include('Training log'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Section /lens",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lens",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lens"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('shows the gallery', () => pm.expect(pm.response.text()).to.include('Photo of the week'));"
                 ]
               }
             }

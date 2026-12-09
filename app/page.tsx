@@ -2,12 +2,11 @@ import Link from "next/link";
 import NetworkFigure from "@/components/NetworkFigure";
 import { PostCard } from "@/components/PostCard";
 import SubscribeForm from "@/components/SubscribeForm";
-import HealthModule from "@/components/sections/Health";
 import { NowPractising } from "@/components/sections/Music";
 import { PhotoGrid } from "@/components/sections/Lifestyle";
 import { SignalRows } from "@/components/sections/Signals";
 import { getPosts, LANES } from "@/lib/posts";
-import { NOW, SECTION_META, SITE } from "@/lib/site";
+import { LENS, NOW, SECTION_META, SITE } from "@/lib/site";
 
 export default function Home() {
   const posts = getPosts();
@@ -49,10 +48,10 @@ export default function Home() {
 
         <section className="stack" style={{ paddingBottom: 72, gap: 24 }}>
           <div className="between">
-            <h2 className="h2">Five channels</h2>
+            <h2 className="h2">Six channels</h2>
             <span className="dim" style={{ fontSize: 15 }}>Follow all of them, or only the ones you came for.</span>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 14 }}>
             {LANES.map((l) => {
               const newest = posts.find((p) => p.lane === l.id);
               return (
@@ -93,14 +92,36 @@ export default function Home() {
       </section>
 
       <section className="band">
-        <div className="wrap section row" style={{ gap: 28, alignItems: "stretch" }}>
-          <div className="stack" style={{ flex: "1 1 460px", minWidth: 0, gap: 12 }}>
-            <div className="between"><div className="kicker sm" style={{ color: "var(--green)" }}>Health · Training log</div><Link href="/health" className="link" style={{ color: "var(--green)", fontSize: 14 }}>Full log</Link></div>
-            <HealthModule compact />
+        <div className="wrap section stack" style={{ gap: 12 }}>
+          <div className="between"><div className="kicker sm" style={{ color: "var(--plum)" }}>Music · Now practising</div><Link href="/music" className="link" style={{ color: "var(--plum)", fontSize: 14 }}>All music</Link></div>
+          <div className="row"><NowPractising /></div>
+        </div>
+      </section>
+
+      <section className="lens-strip">
+        <div className="wrap section stack" style={{ gap: 24 }}>
+          <div className="between">
+            <div className="stack" style={{ gap: 8 }}>
+              <div className="kicker sm" style={{ color: "#9DB4D4" }}>Lens · photography and video</div>
+              <h2 className="h2" style={{ color: "#F2EDE3" }}>Nairobi, through my lens</h2>
+            </div>
+            <Link href="/lens" className="link" style={{ color: "#F2EDE3" }}>Full gallery</Link>
           </div>
-          <div className="stack" style={{ flex: "1 1 460px", minWidth: 0, gap: 12 }}>
-            <div className="between"><div className="kicker sm" style={{ color: "var(--plum)" }}>Music · Now practising</div><Link href="/music" className="link" style={{ color: "var(--plum)", fontSize: 14 }}>All music</Link></div>
-            <div className="row" style={{ flex: 1 }}><NowPractising /></div>
+          <div className="row" style={{ gap: 12 }}>
+            <Link href="/lens" className="photo" style={{ flex: "2 1 420px", minHeight: 340, background: LENS.featured.src ? `center/cover url(${LENS.featured.src})` : LENS.featured.tone, color: "#F2EDE3", borderRadius: 4 }}>
+              <span className="kicker sm" style={{ color: "#F2EDE3", fontSize: 11 }}>Photo of the week</span>
+              <span className="serif" style={{ fontSize: 26 }}>{LENS.featured.title}</span>
+              <span style={{ fontSize: 13, opacity: 0.85 }}>{LENS.featured.place}</span>
+            </Link>
+            <div style={{ flex: "1 1 280px", minWidth: 0, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+              {LENS.photos.slice(1, 4).map((p) => (
+                <Link key={p.title} href="/lens" aria-label={`${p.title}, ${p.place}`} style={{ borderRadius: 4, minHeight: 160, background: p.src ? `center/cover url(${p.src})` : p.tone }} />
+              ))}
+              <Link href="/lens" style={{ position: "relative", borderRadius: 4, minHeight: 160, background: LENS.film.tone, display: "flex", alignItems: "center", justifyContent: "center", color: "#12110F" }}>
+                <span className="lens-playbtn" style={{ width: 48, height: 48 }} aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span>
+                <span style={{ position: "absolute", left: 10, bottom: 8, fontSize: 12, fontWeight: 600, color: "#F2EDE3" }}>Latest film</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -152,7 +173,7 @@ export default function Home() {
           <h2 className="h2 grow" style={{ flexBasis: 280, fontSize: 36 }}>Who is writing this</h2>
           <div className="stack" style={{ flex: "2 1 460px", gap: 16 }}>
             <p className="serif" style={{ margin: 0, fontSize: 24, lineHeight: 1.5 }}>
-              I&apos;m Allan. By day I research distributed systems and reinforcement learning. The rest of the time I&apos;m in the gym, learning songs on the guitar, finding my way around Nairobi and paying attention to what&apos;s changing. This is where all of it gets written down.
+              I&apos;m Allan. By day I research distributed systems and reinforcement learning. The rest of the time I&apos;m in the gym, learning songs on the guitar, out with the camera around Nairobi and paying attention to what&apos;s changing. This is where all of it gets written down.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
               <Link href="/now" className="link">Now</Link>
@@ -167,7 +188,7 @@ export default function Home() {
         <div className="wrap">
           <div style={{ flex: "1 1 380px", display: "flex", flexDirection: "column", gap: 12 }}>
             <h2 className="h2">Get only the channels you want.</h2>
-            <p style={{ margin: 0, opacity: 0.9 }}>Gym people don&apos;t have to read about Kubernetes. Pick yours.</p>
+            <p style={{ margin: 0, opacity: 0.9 }}>Here for the photos? You don&apos;t have to read about Kubernetes. Pick yours.</p>
           </div>
           <SubscribeForm />
         </div>
