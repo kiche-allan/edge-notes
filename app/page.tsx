@@ -5,13 +5,24 @@ import SubscribeForm from "@/components/SubscribeForm";
 import { NowPractising } from "@/components/sections/Music";
 import { PhotoGrid } from "@/components/sections/Lifestyle";
 import { SignalRows } from "@/components/sections/Signals";
+import ChannelTuner, { type TunerData } from "@/components/ChannelTuner";
 import { getPosts, LANES } from "@/lib/posts";
-import { LENS, NOW, SECTION_META, SITE } from "@/lib/site";
+import { FAILS, LENS, LIFESTYLE, MUSIC, NOW, PAPERS, SECTION_META, SIGNALS, SITE } from "@/lib/site";
 
 export default function Home() {
   const posts = getPosts();
   // One newest post per section first, so the feed shows the range; then fill with the rest.
   const perSection = LANES.map((l) => posts.find((p) => p.lane === l.id)).filter((p) => p !== undefined);
+  const byLane = Object.fromEntries(LANES.map((l) => [l.id, posts.filter((p) => p.lane === l.id).slice(0, 3).map((p) => ({ slug: p.slug, title: p.title, date: p.date }))])) as TunerData["posts"];
+  const tuner: TunerData = {
+    posts: byLane,
+    tech: { papers: PAPERS.length, fails: FAILS.length },
+    health: { topics: SECTION_META.health.topics },
+    music: { song: MUSIC.song, artist: MUSIC.artist, also: MUSIC.also.song, chords: MUSIC.chords, week: MUSIC.week, streak: MUSIC.streakDays },
+    lens: { title: LENS.featured.title, meta: `${LENS.camera} · ${LENS.photos.length} photos, ${LENS.videos.length + 1} films`, tone: LENS.featured.tone, src: LENS.featured.src, thumbs: LENS.photos.slice(1, 4).map((p) => p.tone) },
+    lifestyle: { day: LIFESTYLE.day, tones: LIFESTYLE.essays.map((e) => e.tone) },
+    signals: { title: SIGNALS[0].title, stance: SIGNALS[0].stance, revisit: SIGNALS[0].revisit, open: SIGNALS.filter((g) => g.verdict === "open").length },
+  };
   const latest = [...perSection, ...posts.filter((p) => !perSection.includes(p))].slice(0, 4);
 
   return (
@@ -49,24 +60,9 @@ export default function Home() {
         <section className="stack" style={{ paddingBottom: 72, gap: 24 }}>
           <div className="between">
             <h2 className="h2">Six channels</h2>
-            <span className="dim" style={{ fontSize: 15 }}>Follow all of them, or only the ones you came for.</span>
+            <span className="dim" style={{ fontSize: 15 }}>Tune in to one, or follow them all.</span>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 14 }}>
-            {LANES.map((l) => {
-              const newest = posts.find((p) => p.lane === l.id);
-              return (
-                <Link key={l.id} href={`/${l.id}`} className="channel-card" style={{ "--sec": l.color } as React.CSSProperties}>
-                  <span className="serif" style={{ fontSize: 30, lineHeight: 1, color: l.color }}>{l.label}</span>
-                  <span className="muted" style={{ fontSize: 15 }}>{SECTION_META[l.id].about}</span>
-                  <span style={{ marginTop: "auto", borderTop: "1px solid var(--rule)", paddingTop: 12 }}>
-                    <span className="dim" style={{ display: "block", fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase" }}>Latest</span>
-                    <span className="serif" style={{ fontSize: 18, lineHeight: 1.3 }}>{newest ? newest.title.split(":")[0] : "First post coming soon"}</span>
-                  </span>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: l.color }}>{SECTION_META[l.id].feature}</span>
-                </Link>
-              );
-            })}
-          </div>
+          <ChannelTuner data={tuner} />
         </section>
 
         <section style={{ paddingBottom: 72 }}>

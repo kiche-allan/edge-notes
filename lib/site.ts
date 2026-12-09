@@ -23,13 +23,13 @@ export const SERIES: Series[] = [
 
 export const NOW = {
   updated: "Nov 2026",
-  strip: "Learning Kubernetes · practising Malaika on guitar · a push-pull-legs block at the gym",
+  strip: "Learning Kubernetes · practising Come to the Altar on guitar · a push-pull-legs block at the gym",
   items: [
     { kind: "Learning", text: "Kubernetes from scratch: a three-month plan, written up as I go." },
     { kind: "Building", text: "Sauti ya Sheria, a Swahili voice-note bot on WhatsApp for questions about Kenyan data law." },
     { kind: "Researching", text: "Multi-coordinator RL for task placement at the vehicular edge." },
     { kind: "Studying", text: "MSc in Data Science." },
-    { kind: "Playing", text: "Malaika by Fadhili William, capo 2, slowly." },
+    { kind: "Playing", text: "Come to the Altar by Elevation Worship, and Hear My Song, Lord by the Gaithers." },
     { kind: "Training", text: "Building muscle on a push-pull-legs split, five days a week." },
   ],
 };
@@ -101,12 +101,12 @@ export const SECTION_META: Record<"tech" | "health" | "music" | "lens" | "lifest
     topics: ["Strength", "Running", "Food", "Recovery"],
   },
   music: {
-    kicker: "Music · guitar",
-    headline: "Learning the guitar, one song at a time.",
-    lede: "The songs I'm working on, recordings week by week, the chords that fought back and the gear that helped.",
-    about: "Guitar: songs I'm learning, covers, gear.",
+    kicker: "Music · worship guitar",
+    headline: "Learning the guitar, one worship song at a time.",
+    lede: "Worship songs from Elevation, Hillsong and the Gaithers, a few Kenyan classics, recordings week by week and the chords that fought back.",
+    about: "Worship guitar: songs I'm learning, covers, gear.",
     feature: "Now practising",
-    topics: ["Learning", "Covers", "Technique", "Gear"],
+    topics: ["Learning", "Worship", "Covers", "Technique", "Gear"],
   },
   lens: {
     kicker: "Lens · photography and video",
@@ -136,24 +136,34 @@ export const SECTION_META: Record<"tech" | "health" | "music" | "lens" | "lifest
 
 // Music: what's on the stand right now. `recording` is a URL to an mp3/m4a (e.g. in /public/audio).
 export const MUSIC = {
-  week: "6",
-  song: "Malaika",
-  artist: "Fadhili William",
-  details: "capo 2 · 92 bpm · D DU UDU",
-  chords: ["Am", "F", "C", "G"],
+  week: "2",
+  song: "Come to the Altar",
+  artist: "Elevation Worship",
+  // Key, tempo and chords are placeholders: swap in the ones from your chart.
+  details: "key of G · 68 bpm · D DU UDU",
+  chords: ["G", "D", "Em", "C"],
+  also: { song: "Hear My Song, Lord", artist: "Gaither" },
   recording: "",
   streakDays: "12",
   // Last 28 days, 0 (none) to 3 (long session), oldest first.
   streak: [0, 2, 3, 1, 0, 2, 3, 3, 1, 0, 2, 2, 3, 1, 0, 1, 3, 2, 2, 0, 1, 3, 3, 2, 1, 0, 2, 3],
   songs: [
-    { title: "Malaika", artist: "Fadhili William", when: "Nov 2026", level: "Learning" },
-    { title: "Knockin' on Heaven's Door", artist: "Bob Dylan", when: "Oct 2026", level: "Comfortable" },
+    { title: "Come to the Altar", artist: "Elevation Worship", when: "Dec 2026", level: "Learning" },
+    { title: "Hear My Song, Lord", artist: "Gaither", when: "Dec 2026", level: "Learning" },
+    { title: "Malaika", artist: "Fadhili William", when: "Nov 2026", level: "Comfortable" },
     { title: "Amazing Grace", artist: "Traditional", when: "Sep 2026", level: "Performed" },
+  ],
+  // Readers vote for the next song. The id is what gets stored in the database, so don't change it once votes exist.
+  upNext: [
+    { id: "what-a-beautiful-name", title: "What a Beautiful Name", artist: "Hillsong Worship", why: "Big chorus, gentle verses. A good test of dynamics." },
+    { id: "because-he-lives", title: "Because He Lives", artist: "Bill & Gloria Gaither", why: "A hymn every Kenyan church knows. Three chords to start." },
+    { id: "cornerstone", title: "Cornerstone", artist: "Hillsong Worship", why: "Hymn verses and a modern chorus. Good for steady strumming." },
+    { id: "he-touched-me", title: "He Touched Me", artist: "Bill Gaither", why: "Slow and simple, for learning to sing and play at once." },
   ],
   gear: [
     { k: "Guitar", v: "Yamaha F310" },
     { k: "Strings", v: "Elixir Nanoweb, 12–53" },
-    { k: "Learning from", v: "Justin Guitar and YouTube" },
+    { k: "Learning from", v: "Justin Guitar, chord charts and Sunday practice with the worship team" },
   ],
 };
 

@@ -300,3 +300,64 @@ textarea.field { padding: 14px 16px; min-height: 100px; font-size: 16px; font-fa
 .lens-round { flex: none; width: 44px; height: 44px; border-radius: 99px; border: 1px solid #3A352D; background: transparent; color: #F2EDE3; font-size: 22px; line-height: 1; cursor: pointer; }
 .lens-strip { background: #12110F; color: #F2EDE3; }
 .lens-strip a:hover { color: #9DB4D4; }
+
+/* Music: vote for the next song */
+.upnext { border: 1px solid var(--rule); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
+.vote { margin-top: auto; align-self: flex-start; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--plum); background: transparent; color: var(--plum); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.vote[aria-pressed="true"] { background: var(--plum); color: #FBF7EE; }
+.vote:disabled { opacity: 0.55; cursor: default; }
+
+/* Home: Six channels tuner. Station cards ride a looping track; the ON AIR one feeds the panel. */
+@keyframes tuner-spin { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.tuner-viewport { overflow: hidden; margin: 0 -32px; padding: 12px 0 16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.tuner-track { display: flex; gap: 16px; width: max-content; padding: 0 32px; animation: tuner-spin 40s linear infinite; }
+.tuner-viewport:hover .tuner-track, .tuner-viewport:focus-within .tuner-track { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .tuner-track { animation: none; } }
+.station { position: relative; flex: none; width: 260px; min-height: 200px; box-sizing: border-box; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px; text-align: left; font: inherit; cursor: pointer; border: 1px solid transparent; outline: 3px solid transparent; outline-offset: 3px; transition: transform .15s ease, box-shadow .15s ease, outline-color .2s ease; }
+.station:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(31,26,20,.12); }
+.station.on { outline-color: var(--sec); }
+.station .freq { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; opacity: .75; }
+.station .name { font-family: 'Newsreader', serif; font-size: 40px; line-height: 1; }
+.station .line { font-size: 14px; opacity: .85; line-height: 1.4; }
+.station .peek { margin-top: auto; align-self: flex-start; font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 999px; }
+.station .onair { position: absolute; top: 18px; right: 18px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; padding: 3px 8px; border-radius: 999px; background: var(--accent); color: #FBF7EE; }
+.station.cream { background: var(--card); color: var(--ink); border-color: var(--rule); }
+.station.cream .name { color: var(--sec); }
+.station.cream .peek { background: color-mix(in srgb, var(--sec) 14%, transparent); color: var(--sec); }
+.station.solid { background: #3F5A4A; color: #F2EDE3; }
+.station.solid .peek { background: rgba(242,237,227,.18); color: #F2EDE3; }
+.station.photo { color: #F2EDE3; background: linear-gradient(180deg, rgba(18,17,15,0) 30%, rgba(18,17,15,.6)), linear-gradient(180deg, #8FA3A8, #A8B49A 45%, #4F6B47 70%, #2F4230); }
+.station.photo .peek { background: rgba(18,17,15,.55); color: #F2EDE3; }
+.station.ink { background: #1F1A14; color: #F2EDE3; }
+.station.ink .name { color: #8FC1C4; }
+.station.ink .peek { background: #D3E2E0; color: #2F5D62; }
+.tuner-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
+.feature { border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 340px; box-sizing: border-box; }
+.feature .fname { font-family: 'Newsreader', serif; font-size: 52px; line-height: 1; }
+.feature.cream { background: var(--card); border: 1px solid var(--rule); color: var(--ink); }
+.feature.cream .fname { color: var(--sec); }
+.feature.solid, .feature.photo, .feature.ink { color: #F2EDE3; }
+.feature.solid:hover, .feature.photo:hover, .feature.ink:hover { color: #F2EDE3; }
+.feature.ink { background: #1F1A14; }
+.feature-tiles { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.feature-tiles > span { background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; }
+.feature-tiles b { font-family: 'Newsreader', serif; font-weight: 500; font-size: 22px; color: var(--accent); }
+.feature-tiles small { font-size: 13px; color: var(--muted2); }
+.fchip { font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(242,237,227,.4); }
+.fchord { flex: 1; text-align: center; font-family: 'Newsreader', serif; font-size: 26px; padding: 12px 0; border-radius: 10px; background: color-mix(in srgb, var(--plum) 14%, transparent); color: var(--plum); }
+.fday { font-size: 14px; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--ochre) 14%, transparent); }
+.fbadge { font-size: 13px; background: rgba(18,17,15,.55); padding: 4px 10px; border-radius: 999px; }
+.tuner-posts { background: color-mix(in srgb, var(--sec) 10%, var(--bg)); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; min-width: 0; }
+.tuner-post { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.tuner-go, .tuner-sub { min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; display: inline-flex; align-items: center; }
+.tuner-go { background: var(--sec); color: var(--bg); }
+.tuner-go:hover { color: var(--bg); opacity: .9; }
+.tuner-sub { border: 1.5px solid var(--sec); color: var(--sec); }
+@media (max-width: 760px) {
+  .tuner-panel { grid-template-columns: minmax(0, 1fr); }
+  .station { width: 210px; min-height: 170px; padding: 18px; }
+  .station .name { font-size: 32px; }
+  .feature { min-height: 280px; padding: 24px; }
+  .feature .fname { font-size: 42px; }
+  .tuner-viewport { margin: 0 -20px; }
+}

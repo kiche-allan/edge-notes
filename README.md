@@ -13,8 +13,8 @@ It's a Next.js site with its own Postgres. It runs in two places:
 
 | Page | What it does |
 | --- | --- |
-| `/` | Home: the six-channel network, channel cards, Ask box, latest from everywhere, now practising, Lens gallery strip, photo grid, signals, Lab |
-| `/tech` `/health` `/music` `/lens` `/lifestyle` `/signals` | One page per section, each with its own feature (Tech hub, health blogs, now practising + songbook, photo and video gallery with lightbox, photo essays + My Nairobi, signals scorecard) and a subscribe box for that channel only |
+| `/` | Home: the six-channel network, a rotating channel tuner (station cards loop, the ON AIR channel changes every 4 seconds and shows its card and latest posts), Ask box, latest from everywhere, now practising, Lens gallery strip, photo grid, signals, Lab |
+| `/tech` `/health` `/music` `/lens` `/lifestyle` `/signals` | One page per section, each with its own feature (Tech hub, health blogs, now practising + songbook + a reader vote on the next song, photo and video gallery with lightbox, photo essays + My Nairobi, signals scorecard) and a subscribe box for that channel only |
 | `/notes` | Everything: all posts, filtered by section or topic; series drawn as matatu routes |
 | `/notes/<slug>` | A post: English/Kiswahili switch, save for offline, reader margin notes, packet trace with the reader's own ping |
 | `/ask` | Ask the Notes: answers quoted only from the posts, every passage cited |

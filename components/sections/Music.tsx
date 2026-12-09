@@ -1,3 +1,4 @@
+import UpNext from "@/components/UpNext";
 import { MUSIC } from "@/lib/site";
 
 const SHADES = ["var(--panel)", "#D3AEC5", "#A86D93", "#6B3A5B"];
@@ -9,6 +10,7 @@ export function NowPractising() {
       <div>
         <div className="serif" style={{ fontSize: 36, lineHeight: 1.1 }}>{MUSIC.song}</div>
         <div className="dim" style={{ fontSize: 15 }}>{MUSIC.artist} · {MUSIC.details}</div>
+        <div className="dim" style={{ fontSize: 14, paddingTop: 4 }}>Also learning: <strong style={{ color: "#F6F0E4" }}>{MUSIC.also.song}</strong> · {MUSIC.also.artist}</div>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{MUSIC.chords.map((c, i) => <span key={i} className="chord">{c}</span>)}</div>
       <div style={{ background: "#3A2532", borderRadius: 12, padding: 12 }}>
@@ -37,6 +39,7 @@ export default function MusicModule() {
           </div>
         ))}
       </div>
+      <UpNext songs={MUSIC.upNext} />
       <div className="row" style={{ flexBasis: "100%", gap: 24 }}>
         <div className="card stack grow" style={{ gap: 8, background: "transparent" }}>
           <div className="kicker sm" style={{ color: "var(--plum)" }}>Practice streak</div>
