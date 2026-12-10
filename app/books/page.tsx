@@ -30,6 +30,7 @@ export default function BooksPage() {
               <span className="dim" style={{ fontSize: 14 }}>{now.author} · chapter {BOOKS.nowReading.chapter} of {BOOKS.nowReading.chapters}</span>
               <span className="progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Reading progress"><span style={{ width: `${pct}%` }} /></span>
               <span className="muted" style={{ fontSize: 14 }}>{BOOKS.nowReading.note}</span>
+              {BOOKS.nowReading.notes && <Link href={`/notes/${BOOKS.nowReading.notes}`} className="link" style={{ fontSize: 14, color: "var(--books)" }}>Read my chapter 4 notes</Link>}
             </div>
           </div>
         </div>

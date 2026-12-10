@@ -270,7 +270,7 @@ export type Book = {
 };
 
 export const BOOKS = {
-  nowReading: { id: "laws-of-human-nature", chapter: 9, chapters: 18, note: "So far: the chapter on envy is uncomfortably accurate. Full review when I finish." },
+  nowReading: { id: "laws-of-human-nature", chapter: 9, chapters: 18, note: "So far: chapter 4 on character changed how I choose who to work with. Notes as I go.", notes: "people-never-do-something-just-once" },
   featured: "12-rules",
   yearCount: 5,
   shelf: [
