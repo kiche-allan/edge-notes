@@ -233,6 +233,7 @@ textarea.field { padding: 14px 16px; min-height: 100px; font-size: 16px; font-fa
 
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
+  .article-head { padding-left: 16px; padding-right: 16px; }
   .section { padding-top: 48px; padding-bottom: 48px; }
   .hero { padding: 40px 0; gap: 32px; }
   .nav { gap: 6px 14px; font-size: 14px; }
