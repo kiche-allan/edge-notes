@@ -1,8 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChatIcon, DownloadIcon, MicIcon } from "./Icons";
-import MarginNotes from "./MarginNotes";
+import { DownloadIcon, MicIcon } from "./Icons";
 
 type Body = { title: string; dek: string; html: string };
 type Props = {
@@ -26,9 +25,7 @@ const T = {
 export default function PostReader({ slug, kicker, date, readMinutes, en, sw, startLang, hops, cover, source }: Props) {
   const [lang, setLang] = useState<"en" | "sw">(startLang);
   const [saved, setSaved] = useState(false);
-  const [showNotes, setShowNotes] = useState(true);
   const [ping, setPing] = useState<number | null>(null);
-  const [quote, setQuote] = useState("");
   const articleRef = useRef<HTMLDivElement>(null);
   const t = T[lang];
   const body = lang === "sw" && sw ? sw : en;
@@ -45,11 +42,6 @@ export default function PostReader({ slug, kicker, date, readMinutes, en, sw, st
     const cache = await caches.open("edge-notes-pages");
     await cache.add(location.pathname);
     setSaved(true);
-  }
-
-  function captureSelection() {
-    const sel = window.getSelection()?.toString().trim() ?? "";
-    if (sel && articleRef.current?.contains(window.getSelection()?.anchorNode ?? null)) setQuote(sel.slice(0, 300));
   }
 
   return (
@@ -69,11 +61,11 @@ export default function PostReader({ slug, kicker, date, readMinutes, en, sw, st
           <span style={{ marginRight: 8 }}>Allan · {date} · {readMinutes} {t.read}</span>
           <button type="button" className="btn sm soft" onClick={saveOffline} disabled={saved}><DownloadIcon />{saved ? t.saved : t.save}</button>
           <Link href={`/ask?q=${encodeURIComponent(en.title.split(":")[0])}`} className="btn sm soft"><MicIcon />{t.ask}</Link>
-          <button type="button" className="btn sm soft" onClick={() => setShowNotes(!showNotes)}><ChatIcon />{showNotes ? t.hide : t.show}</button>
         </div>
       </section>
 
       <section className="wrap article-grid">
+        <div className="article-col">
         {cover && (
           <figure className="post-cover">
             <img src={cover.src} alt={cover.alt} />
@@ -87,8 +79,8 @@ export default function PostReader({ slug, kicker, date, readMinutes, en, sw, st
             <span className="dim">{source.author}. My summary in my own words; read the original for the full detail.</span>
           </aside>
         )}
-        <div ref={articleRef} className="prose" lang={lang} onMouseUp={captureSelection} onTouchEnd={captureSelection} dangerouslySetInnerHTML={{ __html: body.html }} />
-        {showNotes && <MarginNotes slug={slug} quote={quote} onClearQuote={() => setQuote("")} />}
+        <div ref={articleRef} className="prose" lang={lang} dangerouslySetInnerHTML={{ __html: body.html }} />
+        </div>
       </section>
 
       <section className="wrap" style={{ paddingBottom: 64 }}>

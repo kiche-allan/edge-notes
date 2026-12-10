@@ -157,7 +157,7 @@ textarea.field { padding: 14px 16px; min-height: 100px; font-size: 16px; font-fa
 .stop.out i { background: var(--accent); }
 
 /* article */
-.article-head { padding: 64px 0 36px; display: flex; flex-direction: column; gap: 20px; }
+.article-head { padding: 64px 32px 36px; display: flex; flex-direction: column; gap: 20px; }
 .article-head h1 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(38px, 5.5vw, 64px); line-height: 1.06; letter-spacing: -0.02em; max-width: 920px; }
 .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 15px; color: var(--muted2); }
 .article-grid { display: flex; flex-wrap: wrap; gap: 48px; padding-bottom: 56px; }
@@ -418,3 +418,5 @@ a.book:hover { transform: translateY(-4px) rotate(-1deg); }
 .station.books { background: #2A2520; color: #F2EDE3; }
 .station.books .name { color: #D9A27E; }
 .station.books .peek { background: rgba(217,162,126,.2); color: #F2D3BC; }
+.article-col { flex: 1 1 100%; max-width: 760px; min-width: 0; }
+.article-col .prose { max-width: none; }
