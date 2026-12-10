@@ -11,6 +11,7 @@ export default function Footer() {
           <Link href="/health">Health</Link>
           <Link href="/music">Music</Link>
           <Link href="/lens">Lens</Link>
+          <Link href="/books">Books</Link>
           <Link href="/lifestyle">Lifestyle</Link>
           <Link href="/signals">Signals</Link>
           <Link href="/fail-log">Fail log</Link>

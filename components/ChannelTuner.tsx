@@ -13,15 +13,17 @@ export type TunerData = {
   lifestyle: { day: { t: string; what: string }[]; tones: string[] };
   signals: { title: string; stance: string; revisit: string; open: number };
   bgs: { health: string; healthFeature: string; tech: string };
+  books: { title: string; author: string; color: string; ink: string; chapter: number; chapters: number; latest: { title: string; author: string; rating: number; color: string; ink: string }[] };
 };
 
-type Station = { id: Lane; name: string; freq: string; color: string; line: string; peek: string; tone: "cream" | "solid" | "photo" | "ink"; bg?: string };
+type Station = { id: Lane; name: string; freq: string; color: string; line: string; peek: string; tone: "cream" | "solid" | "photo" | "ink" | "books"; bg?: string };
 
 const STATIONS: Omit<Station, "peek">[] = [
   { id: "tech", name: "Tech", freq: "88.1", color: "var(--accent)", line: "Research, builds and the Lab", tone: "cream" },
   { id: "health", name: "Health", freq: "91.4", color: "var(--green)", line: "Training, food, recovery", tone: "solid", bg: "#3F5A4A" },
   { id: "music", name: "Music", freq: "94.7", color: "var(--plum)", line: "Worship guitar, week by week", tone: "cream" },
   { id: "lens", name: "Lens", freq: "97.2", color: "var(--lens)", line: "Nairobi through the R50", tone: "photo" },
+  { id: "books", name: "Books", freq: "99.5", color: "var(--books)", line: "Psychology, reviewed honestly", tone: "books" },
   { id: "lifestyle", name: "Lifestyle", freq: "101.9", color: "var(--ochre)", line: "Places, routines, faith", tone: "cream" },
   { id: "signals", name: "Signals", freq: "104.5", color: "var(--teal)", line: "Takes with a stance", tone: "ink" },
 ];
@@ -56,6 +58,7 @@ export default function ChannelTuner({ data }: { data: TunerData }) {
     health: `${data.posts.health.length} blogs`,
     music: data.music.song,
     lens: "Photo of the week",
+    books: "Now reading",
     lifestyle: data.posts.lifestyle[0]?.title.split(":")[0] ?? "Nairobi",
     signals: data.signals.stance,
   };
@@ -154,6 +157,20 @@ function Feature({ id, data }: { id: Lane; data: TunerData }) {
         <span><span className="serif" style={{ display: "block", fontSize: 28, lineHeight: 1.2 }}>{data.lens.title}</span><span style={{ fontSize: 14, opacity: 0.85 }}>{data.lens.meta}</span></span>
         <span style={{ display: "flex", gap: 6 }}>{data.lens.thumbs.map((t, i) => <span key={i} style={{ width: 56, height: 56, borderRadius: 8, background: t }} />)}</span>
       </span>
+    </Link>
+  );
+  if (id === "books") return (
+    <Link href="/books" className="feature books">
+      <span className="between"><span className="fname" style={{ color: "#D9A27E" }}>Books</span><span style={{ fontSize: 13, color: "#C9C0B0" }}>Now reading</span></span>
+      <span style={{ display: "flex", gap: 20, alignItems: "center" }}>
+        <span className="book-cover lg" style={{ background: data.books.color, color: data.books.ink, width: 104, boxShadow: "inset 6px 0 0 rgba(0,0,0,.25), 0 0 0 1px rgba(242,237,227,.25)" }}><span className="t">{data.books.title}</span><span className="a">{data.books.author}</span></span>
+        <span className="stack" style={{ gap: 8, minWidth: 0 }}>
+          <span className="serif" style={{ fontSize: 24, lineHeight: 1.2 }}>{data.books.title}</span>
+          <span style={{ fontSize: 14, color: "#C9C0B0" }}>Chapter {data.books.chapter} of {data.books.chapters}</span>
+          <span className="progress" style={{ background: "rgba(242,237,227,.15)" }}><span style={{ width: `${Math.round((data.books.chapter / data.books.chapters) * 100)}%`, background: "#D9A27E" }} /></span>
+        </span>
+      </span>
+      <span style={{ marginTop: "auto", display: "flex", gap: 8 }}>{data.books.latest.map((b) => <span key={b.title} className="book-cover sm" style={{ background: b.color, color: b.ink, width: 44 }}><span className="t">{b.title}</span><span className="a" /></span>)}<span style={{ alignSelf: "center", fontSize: 14, color: "#C9C0B0", paddingLeft: 6 }}>Latest reviews →</span></span>
     </Link>
   );
   if (id === "lifestyle") return (

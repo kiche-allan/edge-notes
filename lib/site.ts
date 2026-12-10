@@ -7,7 +7,7 @@ export const SITE = {
   city: "Nairobi",
   tagline: "Notes from the edge of everything I love.",
   description:
-    "Code and research, the gym, the guitar, the camera, how I live and what's changing around us. One person, six channels, written in Nairobi.",
+    "Code and research, the gym, the guitar, the camera, the books I read, how I live and what's changing around us. One person, seven channels, written in Nairobi.",
   ussdCode: "*384*123#",
   smsShortcode: "22384",
   // Paste a Calendly / Cal.com link here to switch on the "Book a slot" button.
@@ -84,7 +84,7 @@ export const ISSUES: { title: string; date: string; href: string }[] = [];
 // The five sections. Copy for each section page lives here.
 export type SectionMeta = { kicker: string; headline: string; lede: string; about: string; feature: string; topics: string[]; photo?: PhotoKey };
 
-export const SECTION_META: Record<"tech" | "health" | "music" | "lens" | "lifestyle" | "signals", SectionMeta> = {
+export const SECTION_META: Record<"tech" | "health" | "music" | "lens" | "books" | "lifestyle" | "signals", SectionMeta> = {
   tech: {
     photo: "tech-servers",
     kicker: "Tech · code and research",
@@ -119,6 +119,14 @@ export const SECTION_META: Record<"tech" | "health" | "music" | "lens" | "lifest
     about: "Photos and short films: nature and Nairobi.",
     feature: "Gallery · Films",
     topics: ["Nature", "Wildlife", "City", "Landscape"],
+  },
+  books: {
+    kicker: "Books · psychology and people",
+    headline: "Books about why people do what they do.",
+    lede: "Psychology, human nature and a bit of self-help. Honest reviews: what stuck, what I'd push back on, and who should read it.",
+    about: "Psychology and self-help, reviewed honestly.",
+    feature: "Shelf · Reviews",
+    topics: ["Psychology", "Habits", "Philosophy"],
   },
   lifestyle: {
     photo: "nbo-skyline",
@@ -250,4 +258,39 @@ export const LENS = {
     { k: "Editing", v: "Lightroom Mobile and DaVinci Resolve" },
   ],
   spots: ["Karura Forest", "Nairobi National Park", "Arboretum", "Ngong Hills", "CBD", "Kilimani"],
+};
+
+// Books: the shelf and reviews. Ratings and takes are placeholders until you write your own.
+// Covers are drawn from title and author in the site's style (no copied artwork).
+export type Book = {
+  id: string; title: string; author: string; tag: "Psychology" | "Habits" | "Philosophy";
+  status: "Reading" | "Finished" | "Up next"; rating?: number; color: string; ink: string;
+  review?: string; // slug of the review post
+  headline?: string; verdict?: string; stuck?: string; pushBack?: string; readIf?: string; read?: string; pages?: number; pairs?: string;
+};
+
+export const BOOKS = {
+  nowReading: { id: "laws-of-human-nature", chapter: 9, chapters: 18, note: "So far: the chapter on envy is uncomfortably accurate. Full review when I finish." },
+  featured: "12-rules",
+  yearCount: 5,
+  shelf: [
+    { id: "laws-of-human-nature", title: "The Laws of Human Nature", author: "Robert Greene", tag: "Psychology", status: "Reading", color: "#2A2520", ink: "#F2EDE3" },
+    { id: "12-rules", title: "12 Rules for Life", author: "Jordan B. Peterson", tag: "Psychology", status: "Finished", rating: 4, color: "#E8DCC4", ink: "#1F1A14",
+      review: "review-12-rules-for-life", headline: "12 Rules for Life: sort out your own room first",
+      verdict: "Worth reading for the idea of taking responsibility before blaming the world. Long-winded in places.",
+      stuck: "Compare yourself with who you were yesterday, not with someone else today. Small, honest improvements add up.",
+      pushBack: "The chapters wander into long stories and mythology. A tighter book would hit harder.",
+      readIf: "You're in your twenties, feel a bit stuck, and want a push towards discipline and meaning.",
+      read: "Oct 2026", pages: 409, pairs: "Man's Search for Meaning" },
+    { id: "mans-search", title: "Man's Search for Meaning", author: "Viktor E. Frankl", tag: "Philosophy", status: "Finished", rating: 5, color: "#3F5A4A", ink: "#F2EDE3",
+      review: "review-mans-search-for-meaning", headline: "Man's Search for Meaning: the shortest book that changed the most" },
+    { id: "atomic-habits", title: "Atomic Habits", author: "James Clear", tag: "Habits", status: "Finished", rating: 5, color: "#C9A46E", ink: "#1F1A14",
+      review: "review-atomic-habits", headline: "Atomic Habits: why my gym streak finally stuck" },
+    { id: "influence", title: "Influence", author: "Robert B. Cialdini", tag: "Psychology", status: "Finished", rating: 4, color: "#8A2E2B", ink: "#F2EDE3",
+      review: "review-influence", headline: "Influence: I now see every sales trick in Nairobi" },
+    { id: "48-laws", title: "The 48 Laws of Power", author: "Robert Greene", tag: "Psychology", status: "Finished", rating: 3, color: "#1F1A14", ink: "#C9A46E",
+      review: "review-48-laws-of-power", headline: "The 48 Laws of Power: useful to recognise, not to live by" },
+    { id: "thinking-fast", title: "Thinking, Fast and Slow", author: "Daniel Kahneman", tag: "Psychology", status: "Up next", color: "#2F5D62", ink: "#F2EDE3" },
+    { id: "mindset", title: "Mindset", author: "Carol S. Dweck", tag: "Habits", status: "Up next", color: "#6B3A5B", ink: "#F2EDE3" },
+  ] as Book[],
 };

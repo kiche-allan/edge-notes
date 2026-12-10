@@ -4,7 +4,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
 
-export type Lane = "tech" | "health" | "music" | "lens" | "lifestyle" | "signals";
+export type Lane = "tech" | "health" | "music" | "lens" | "books" | "lifestyle" | "signals";
 
 /** The five sections of the site. Order here is the order in the nav. */
 export const LANES: { id: Lane; label: string; color: string; sw: string }[] = [
@@ -12,6 +12,7 @@ export const LANES: { id: Lane; label: string; color: string; sw: string }[] = [
   { id: "health", label: "Health", color: "var(--green)", sw: "Afya" },
   { id: "music", label: "Music", color: "var(--plum)", sw: "Muziki" },
   { id: "lens", label: "Lens", color: "var(--lens)", sw: "Picha" },
+  { id: "books", label: "Books", color: "var(--books)", sw: "Vitabu" },
   { id: "lifestyle", label: "Lifestyle", color: "var(--ochre)", sw: "Maisha" },
   { id: "signals", label: "Signals", color: "var(--teal)", sw: "Ishara" },
 ];

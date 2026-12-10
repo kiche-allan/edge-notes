@@ -8,7 +8,7 @@ import { SignalRows } from "@/components/sections/Signals";
 import { photoBg } from "@/lib/photos";
 import ChannelTuner, { type TunerData } from "@/components/ChannelTuner";
 import { getPosts, LANES } from "@/lib/posts";
-import { FAILS, LENS, LIFESTYLE, MUSIC, NOW, PAPERS, SECTION_META, SIGNALS, SITE } from "@/lib/site";
+import { BOOKS, FAILS, LENS, LIFESTYLE, MUSIC, NOW, PAPERS, SECTION_META, SIGNALS, SITE } from "@/lib/site";
 
 export default function Home() {
   const posts = getPosts();
@@ -21,6 +21,7 @@ export default function Home() {
     health: { topics: SECTION_META.health.topics },
     music: { song: MUSIC.song, artist: MUSIC.artist, also: MUSIC.also.song, chords: MUSIC.chords, week: MUSIC.week, streak: MUSIC.streakDays },
     lens: { title: LENS.featured.title, meta: `${LENS.camera} · ${LENS.photos.length} photos, ${LENS.videos.length + 1} films`, tone: LENS.featured.tone, src: LENS.featured.src, thumbs: LENS.photos.slice(1, 4).map((p) => (p.src ? `center/cover url("${p.src}")` : p.tone)) },
+    books: (() => { const b = BOOKS.shelf.find((x) => x.id === BOOKS.nowReading.id)!; return { title: b.title, author: b.author, color: b.color, ink: b.ink, chapter: BOOKS.nowReading.chapter, chapters: BOOKS.nowReading.chapters, latest: BOOKS.shelf.filter((x) => x.review).slice(0, 4).map((x) => ({ title: x.title, author: x.author, rating: x.rating ?? 0, color: x.color, ink: x.ink })) }; })(),
     bgs: { health: photoBg("gym-room", 900, 0.75), healthFeature: photoBg("gym-bench", 1400, 0.7), tech: photoBg("tech-servers", 1400, 0.78) },
     lifestyle: { day: LIFESTYLE.day, tones: LIFESTYLE.essays.map((e) => e.tone) },
     signals: { title: SIGNALS[0].title, stance: SIGNALS[0].stance, revisit: SIGNALS[0].revisit, open: SIGNALS.filter((g) => g.verdict === "open").length },
@@ -61,7 +62,7 @@ export default function Home() {
 
         <section className="stack" style={{ paddingBottom: 72, gap: 24 }}>
           <div className="between">
-            <h2 className="h2">Six channels</h2>
+            <h2 className="h2">Seven channels</h2>
             <span className="dim" style={{ fontSize: 15 }}>Tune in to one, or follow them all.</span>
           </div>
           <ChannelTuner data={tuner} />

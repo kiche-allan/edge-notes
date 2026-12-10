@@ -2,7 +2,7 @@
 import { useState } from "react";
 
 const ALL = [
-  { id: "tech", label: "Tech" }, { id: "health", label: "Health" }, { id: "music", label: "Music" }, { id: "lens", label: "Lens" },
+  { id: "tech", label: "Tech" }, { id: "health", label: "Health" }, { id: "music", label: "Music" }, { id: "lens", label: "Lens" }, { id: "books", label: "Books" },
   { id: "lifestyle", label: "Lifestyle" }, { id: "signals", label: "Signals" },
 ];
 

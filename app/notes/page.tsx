@@ -25,7 +25,7 @@ export default async function NotesPage({ searchParams }: Props) {
           <h1 className="display">Everything</h1>
           <a href="/rss.xml" className="btn sm"><RssIcon />RSS</a>
         </div>
-        <p className="lede">Six sections, one feed. Pick the one you came for.</p>
+        <p className="lede">Seven sections, one feed. Pick the one you came for.</p>
         <nav aria-label="Lanes" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
           <Link href="/notes" className="btn sm" aria-pressed={!lane && !topic}>All</Link>
           {LANES.map((l) => (

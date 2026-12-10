@@ -1037,6 +1037,35 @@
           ]
         },
         {
+          "name": "Section /books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "books"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('shows the shelf', () => pm.expect(pm.response.text()).to.include('The shelf'));",
+                  "pm.test('shows now reading', () => pm.expect(pm.response.text()).to.include('Now reading'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "Section /music",
           "request": {
             "method": "GET",
@@ -1170,6 +1199,35 @@
                   "pm.test('status is 200', () => pm.response.to.have.status(200));",
                   "pm.test('credits the source', () => pm.expect(pm.response.text()).to.include('strongerbyscience.com/how-to-squat'));",
                   "pm.test('has a cover photo', () => pm.expect(pm.response.text()).to.include('post-cover'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Book review post",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notes/review-12-rules-for-life",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notes",
+                "review-12-rules-for-life"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('is in Books', () => pm.expect(pm.response.text()).to.include('Books'));"
                 ]
               }
             }

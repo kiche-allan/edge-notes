@@ -1,6 +1,6 @@
 # Edge Notes
 
-Allan's corner of the internet, in six channels: **Tech** (research and builds), **Health** (blogs on training, food and recovery), **Music** (guitar), **Lens** (photography and video), **Lifestyle** (Nairobi, routines, places) and **Signals** (emerging issues). Written in Nairobi.
+Allan's corner of the internet, in seven channels: **Tech** (research and builds), **Health** (blogs on training, food and recovery), **Music** (guitar), **Lens** (photography and video), **Books** (psychology reads and reviews), **Lifestyle** (Nairobi, routines, places) and **Signals** (emerging issues). Written in Nairobi.
 
 It's a Next.js site with its own Postgres. It runs in two places:
 
@@ -14,7 +14,7 @@ It's a Next.js site with its own Postgres. It runs in two places:
 | Page | What it does |
 | --- | --- |
 | `/` | Home: the six-channel network, a rotating channel tuner (station cards loop, the ON AIR channel changes every 4 seconds and shows its card and latest posts), Ask box, latest from everywhere, now practising, Lens gallery strip, photo grid, signals, Lab |
-| `/tech` `/health` `/music` `/lens` `/lifestyle` `/signals` | One page per section, each with its own feature (Tech hub, health blogs, now practising + songbook + a reader vote on the next song, photo and video gallery with lightbox, photo essays + My Nairobi, signals scorecard) and a subscribe box for that channel only |
+| `/tech` `/health` `/music` `/lens` `/books` `/lifestyle` `/signals` | One page per section, each with its own feature (Tech hub, health blogs, now practising + songbook + a reader vote on the next song, photo and video gallery with lightbox, photo essays + My Nairobi, signals scorecard) and a subscribe box for that channel only |
 | `/notes` | Everything: all posts, filtered by section or topic; series drawn as matatu routes |
 | `/notes/<slug>` | A post: English/Kiswahili switch, save for offline, reader margin notes, packet trace with the reader's own ping |
 | `/ask` | Ask the Notes: answers quoted only from the posts, every passage cited |
@@ -33,7 +33,7 @@ Add a markdown file to `content/posts/`, commit and push. That's it.
 ---
 title: "My post title"
 dek: "One line that sells it."
-section: music        # tech | health | music | lens | lifestyle | signals
+section: music        # tech | health | music | lens | books | lifestyle | signals
 date: 2026-11-20
 topics: [Guitar]
 series: kubernetes-from-zero   # optional: puts it on a matatu route
@@ -47,7 +47,7 @@ Write here. ==Double equals== highlights a line.
 
 For a Kiswahili version, add `my-post.sw.md` next to it with its own `title`, `dek` and body. The post then gets an EN/SW switch.
 
-Everything that isn't a post lives in `lib/site.ts`: photos and films (`LENS`), the song on your stand, chords and recording (`MUSIC`), photo essays, places and your day (`LIFESTYLE`), signals with their stance and verdict (`SIGNALS`), plus Now, Uses, Shelf, papers, fail log, series and the USSD code. All of it is dummy content for now; swap it for your own over time.
+Everything that isn't a post lives in `lib/site.ts`: photos and films (`LENS`), the book shelf and reviews (`BOOKS`), the song on your stand, chords and recording (`MUSIC`), photo essays, places and your day (`LIFESTYLE`), signals with their stance and verdict (`SIGNALS`), plus Now, Uses, Shelf, papers, fail log, series and the USSD code. All of it is dummy content for now; swap it for your own over time.
 
 **Photos:** put the file in `public/photos/` and set `src: "/photos/name.jpg"` on the photo in `LENS`. **Videos:** upload to YouTube and paste the video id into `youtube`; it plays right on the page. Commit, push, and both environments update.
 
