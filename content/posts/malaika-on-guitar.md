@@ -4,6 +4,7 @@ dek: "Fadhili William's classic, with four chords and a capo on 2."
 section: music
 date: 2026-11-28
 topics: [Covers]
+cover: guitar-wall
 ---
 
 Malaika was the first Kenyan song I wanted to learn, and it turns out to be very friendly to beginners.

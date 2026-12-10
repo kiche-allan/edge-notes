@@ -1001,7 +1001,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('200', () => pm.response.to.have.status(200));",
-                  "pm.test('no training log', () => pm.expect(pm.response.text()).to.not.include('Training log'));"
+                  "pm.test('no training log', () => pm.expect(pm.response.text()).to.not.include('Training log'));",
+                  "pm.test('shows gym photos', () => pm.expect(pm.response.text()).to.include('images.unsplash.com'));"
                 ]
               }
             }
@@ -1139,6 +1140,36 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Post with a source (squat guide)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notes/how-to-squat-what-i-took-away",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notes",
+                "how-to-squat-what-i-took-away"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('credits the source', () => pm.expect(pm.response.text()).to.include('strongerbyscience.com/how-to-squat'));",
+                  "pm.test('has a cover photo', () => pm.expect(pm.response.text()).to.include('post-cover'));"
                 ]
               }
             }

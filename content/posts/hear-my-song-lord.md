@@ -4,6 +4,7 @@ dek: "Why an old Gaither song is teaching me more than the new ones."
 section: music
 date: 2026-12-02
 topics: [Worship]
+cover: guitar-play
 ---
 
 I grew up hearing Gaither songs in church, so learning one on guitar felt overdue. Hear My Song, Lord is slow and gentle, and that is exactly why it's hard.

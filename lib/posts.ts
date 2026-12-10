@@ -1,3 +1,4 @@
+import { isPhotoKey, type PhotoKey } from "@/lib/photos";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -35,6 +36,8 @@ export type Post = {
   html: string;
   text: string;
   readMinutes: number;
+  cover?: PhotoKey;
+  source?: { title: string; author: string; url: string };
   sw?: { title: string; dek: string; html: string };
 };
 
@@ -83,6 +86,8 @@ function load(): Post[] {
       html: render(content),
       text,
       readMinutes: Math.max(1, Math.round(text.split(/\s+/).length / 220)),
+      cover: isPhotoKey(data.cover) ? data.cover : undefined,
+      source: data.source && typeof data.source === "object" ? (data.source as Post["source"]) : undefined,
       sw,
     };
   });

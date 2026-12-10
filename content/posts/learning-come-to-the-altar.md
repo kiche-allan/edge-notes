@@ -4,6 +4,7 @@ dek: "Elevation Worship, four chords and a lot of dynamics."
 section: music
 date: 2026-12-06
 topics: [Worship, Learning]
+cover: guitar-worship
 ---
 
 Come to the Altar is the song I'm working on now. The chords are friendly; the hard part is playing it the way a congregation sings it.

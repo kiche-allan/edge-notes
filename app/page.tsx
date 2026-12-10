@@ -5,6 +5,7 @@ import SubscribeForm from "@/components/SubscribeForm";
 import { NowPractising } from "@/components/sections/Music";
 import { PhotoGrid } from "@/components/sections/Lifestyle";
 import { SignalRows } from "@/components/sections/Signals";
+import { photoBg } from "@/lib/photos";
 import ChannelTuner, { type TunerData } from "@/components/ChannelTuner";
 import { getPosts, LANES } from "@/lib/posts";
 import { FAILS, LENS, LIFESTYLE, MUSIC, NOW, PAPERS, SECTION_META, SIGNALS, SITE } from "@/lib/site";
@@ -19,7 +20,8 @@ export default function Home() {
     tech: { papers: PAPERS.length, fails: FAILS.length },
     health: { topics: SECTION_META.health.topics },
     music: { song: MUSIC.song, artist: MUSIC.artist, also: MUSIC.also.song, chords: MUSIC.chords, week: MUSIC.week, streak: MUSIC.streakDays },
-    lens: { title: LENS.featured.title, meta: `${LENS.camera} · ${LENS.photos.length} photos, ${LENS.videos.length + 1} films`, tone: LENS.featured.tone, src: LENS.featured.src, thumbs: LENS.photos.slice(1, 4).map((p) => p.tone) },
+    lens: { title: LENS.featured.title, meta: `${LENS.camera} · ${LENS.photos.length} photos, ${LENS.videos.length + 1} films`, tone: LENS.featured.tone, src: LENS.featured.src, thumbs: LENS.photos.slice(1, 4).map((p) => (p.src ? `center/cover url("${p.src}")` : p.tone)) },
+    bgs: { health: photoBg("gym-room", 900, 0.75), healthFeature: photoBg("gym-bench", 1400, 0.7), tech: photoBg("tech-servers", 1400, 0.78) },
     lifestyle: { day: LIFESTYLE.day, tones: LIFESTYLE.essays.map((e) => e.tone) },
     signals: { title: SIGNALS[0].title, stance: SIGNALS[0].stance, revisit: SIGNALS[0].revisit, open: SIGNALS.filter((g) => g.verdict === "open").length },
   };

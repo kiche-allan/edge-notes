@@ -4,6 +4,7 @@ dek: "Notes from the experiment loop: what gets measured, and what turned out no
 section: tech
 date: 2026-09-20
 topics: [Research, Distributed systems]
+cover: tech-rack
 ---
 
 Cozaik takes one program and splits it across many machines. Most of the work is not the splitting; it is measuring the result honestly, and spotting when the pieces start fighting over the same resources.

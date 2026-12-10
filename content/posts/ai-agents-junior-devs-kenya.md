@@ -4,6 +4,7 @@ dek: "Entry-level coding work will shrink. The people who can check and steer ag
 section: signals
 date: 2026-11-26
 topics: [AI, Work]
+cover: tech-night
 ---
 
 **The signal:** AI coding agents now write, test and ship whole features. Teams in Nairobi are hiring fewer interns and asking seniors to supervise agents instead.

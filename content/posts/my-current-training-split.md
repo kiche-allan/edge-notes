@@ -4,6 +4,7 @@ dek: "Push, pull, legs, five days a week, built around a desk job."
 section: health
 date: 2026-11-24
 topics: [Strength]
+cover: gym-bench
 ---
 
 I sit at a desk most of the day, so the gym has two jobs: build muscle, and undo some of what the chair does to my back and hips.

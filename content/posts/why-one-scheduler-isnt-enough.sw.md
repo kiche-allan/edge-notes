@@ -1,6 +1,7 @@
 ---
 title: "Kwa nini mpangaji mmoja hatoshi: kuweka kazi za IoT katika mitandao ya pembeni ya magari"
 dek: "Maelezo kuhusu ujifunzaji wa kuimarisha wenye waratibu wengi, na pale ambapo sera moja inashindwa."
+cover: tech-servers
 ---
 
 Fikiria jiji lililojaa magari yaliyounganishwa, kila moja likizalisha kazi inayopaswa kuendeshwa mahali fulani: ndani ya gari, kwenye kituo cha barabarani, kwenye mnara wa mawasiliano au kwenye wingu. Kuamua kila kazi itaendeshwa wapi ndilo tatizo la upangaji, na mtandao unaendelea kubadilika wakati unalitatua.

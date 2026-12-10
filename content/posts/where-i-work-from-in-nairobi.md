@@ -4,6 +4,7 @@ dek: "Cafés, coworking and the home desk: what each is good for."
 section: lifestyle
 date: 2026-10-20
 topics: [Nairobi, Routines]
+cover: tech-desk
 ---
 
 Research and writing need different rooms.

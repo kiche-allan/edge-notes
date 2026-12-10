@@ -4,6 +4,7 @@ dek: "A short routine that fits around research, the gym and everything else."
 section: music
 date: 2026-11-06
 topics: [Technique]
+cover: guitar-frets
 ---
 
 Twenty minutes, every evening after dinner.

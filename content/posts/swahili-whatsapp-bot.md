@@ -6,6 +6,7 @@ date: 2026-10-06
 series: building-sauti-ya-sheria
 part: 2
 topics: [Build log, Swahili NLP, RAG, Kenyan law]
+cover: phone
 ---
 
 Sauti ya Sheria answers questions about Kenya's Data Protection Act 2019, in Swahili, by voice. Someone sends a WhatsApp voice note; Whisper transcribes it, multilingual retrieval finds the clause, and the answer goes back as audio.

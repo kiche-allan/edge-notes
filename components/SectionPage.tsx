@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { credit, PHOTOS, photoUrl, UNSPLASH } from "@/lib/photos";
 import { PostRow } from "./PostCard";
 import SubscribeForm from "./SubscribeForm";
 import { getPosts, laneOf, type Lane } from "@/lib/posts";
@@ -13,7 +14,8 @@ export default function SectionPage({ lane, topic, children }: { lane: Lane; top
   return (
     <div style={style}>
       <section className="sec-hero">
-        <div className="wrap stack" style={{ padding: "64px 32px 48px" }}>
+        <div className="wrap sec-hero-grid" style={{ padding: "56px 32px 48px" }}>
+          <div className="stack">
           <div className="kicker" style={{ color: "var(--sec)", display: "inline-flex", alignItems: "center", gap: 10 }}><span className="dot" style={{ background: "var(--sec)", width: 10, height: 10 }} />{meta.kicker}</div>
           <h1 className="display" style={{ maxWidth: 900 }}>{meta.headline}</h1>
           <p className="lede" style={{ maxWidth: 620 }}>{meta.lede}</p>
@@ -23,6 +25,13 @@ export default function SectionPage({ lane, topic, children }: { lane: Lane; top
               <Link key={t} href={`/${lane}?topic=${encodeURIComponent(t)}`} className="sec-chip" aria-pressed={topic === t}>{t}</Link>
             ))}
           </nav>
+          </div>
+          {meta.photo && (
+            <figure style={{ margin: 0 }}>
+              <img className="sec-hero-img" src={photoUrl(meta.photo, 1000)} alt={PHOTOS[meta.photo].alt} />
+              <figcaption className="photo-credit"><a href={UNSPLASH} target="_blank" rel="noreferrer">{credit(meta.photo)}</a></figcaption>
+            </figure>
+          )}
         </div>
       </section>
 

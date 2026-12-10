@@ -80,7 +80,7 @@ export default function LensGallery(props: Props) {
                 <Frame p={featured} label="Photo of the week" />
                 <span className="between" style={{ paddingTop: 14 }}>
                   <span><span className="serif" style={{ fontSize: 28, display: "block" }}>{featured.title}</span><span className="lens-dim">{featured.place} · {featured.date}</span></span>
-                  <span className="lens-dim" style={{ fontSize: 13, alignSelf: "flex-end" }}>{featured.exif}</span>
+                  <span className="lens-dim" style={{ fontSize: 13, alignSelf: "flex-end", textAlign: "right" }}>{featured.credit ?? featured.exif}</span>
                 </span>
               </button>
             </section>
@@ -186,7 +186,7 @@ export default function LensGallery(props: Props) {
           </div>
           <div className="between" style={{ width: "min(1000px, 100%)" }}>
             <span><span className="serif" style={{ fontSize: 26, display: "block" }}>{current.title}</span><span className="lens-dim">{current.place} · {current.date}</span></span>
-            <span className="lens-dim" style={{ fontSize: 13, alignSelf: "flex-end" }}>{current.exif}</span>
+            <span className="lens-dim" style={{ fontSize: 13, alignSelf: "flex-end", textAlign: "right" }}>{current.exif}{current.credit && <><br /><a href="https://unsplash.com/?utm_source=edge_notes&utm_medium=referral" target="_blank" rel="noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>{current.credit}</a></>}</span>
           </div>
         </div>
       )}

@@ -4,6 +4,7 @@ dek: "Two days, one boat ride, and far too many hippos to count."
 section: lifestyle
 date: 2026-11-16
 topics: [Travel]
+cover: naivasha-sunset
 ---
 
 Naivasha is close enough for a weekend and far enough to feel away. Two hours from Nairobi, if the Mai Mahiu road is kind.

@@ -4,6 +4,7 @@ dek: "Eggs, beans, omena and ugali: what a week of food looks like when you're t
 section: health
 date: 2026-11-10
 topics: [Food]
+cover: food-prep
 ---
 
 Building muscle means eating more than feels natural, and doing it without spending a fortune. Here's what works for me from the local market.

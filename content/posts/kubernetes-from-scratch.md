@@ -6,6 +6,7 @@ date: 2026-10-01
 series: kubernetes-from-zero
 part: 1
 topics: [Build log, Kubernetes]
+cover: tech-cables
 ---
 
 Three months, one cluster, and every mistake written down. This is the plan.

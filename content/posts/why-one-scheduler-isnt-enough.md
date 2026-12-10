@@ -11,6 +11,7 @@ hops:
   - { place: "Nairobi", what: "Drafted" }
   - { place: "Pittsburgh", what: "Reviewed" }
   - { place: "Nairobi", what: "Published · Oct 2026" }
+cover: tech-servers
 ---
 
 Picture a city full of connected cars, each one producing work that has to run somewhere: on the car, on a roadside unit, at a base station or back in the cloud. Deciding where each task runs is the scheduling problem, and the network keeps changing under you while you solve it.

@@ -4,6 +4,7 @@ dek: "The next wave is credit and savings built on M-Pesa data, not more ways to
 section: signals
 date: 2026-10-14
 topics: [Money, Kenya]
+cover: nbo-towers
 ---
 
 **The signal:** Sending money is solved. Banks and fintechs are now competing to lend, save and insure using the transaction history mobile money already holds.

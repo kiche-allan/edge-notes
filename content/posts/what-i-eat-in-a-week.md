@@ -4,6 +4,7 @@ dek: "A normal week of meals, from Sunday cooking to Friday chips."
 section: lifestyle
 date: 2026-11-02
 topics: [Food]
+cover: food-prep
 ---
 
 Nothing fancy, mostly cooked at home.

@@ -16,7 +16,7 @@ export default function Footer() {
           <Link href="/fail-log">Fail log</Link>
           <Link href="/ussd">USSD</Link>
           <Link href="/now#uses">Uses</Link>
-          <a href="/rss.xml">RSS</a>
+          <a href="/rss.xml">RSS</a><a href="https://unsplash.com/?utm_source=edge_notes&utm_medium=referral" target="_blank" rel="noreferrer">Photos: Unsplash</a>
         </nav>
       </div>
     </footer>

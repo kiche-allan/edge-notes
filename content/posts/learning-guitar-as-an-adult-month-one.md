@@ -4,6 +4,7 @@ dek: "Sore fingers, four chords and the first song I could actually play."
 section: music
 date: 2026-11-20
 topics: [Learning]
+cover: guitar-hands
 ---
 
 I bought a Yamaha F310 and decided to learn properly instead of just strumming. One month in, here's the honest picture.

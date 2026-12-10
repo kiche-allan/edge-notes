@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import PostReader from "@/components/PostReader";
+import { credit, PHOTOS, photoUrl } from "@/lib/photos";
 import { getPost, getPosts, laneOf, formatDate } from "@/lib/posts";
 import { SERIES } from "@/lib/site";
 
@@ -39,6 +40,8 @@ export default async function PostPage({ params, searchParams }: Props) {
         sw={post.sw}
         startLang={lang === "sw" && post.sw ? "sw" : "en"}
         hops={post.hops}
+        cover={post.cover ? { src: photoUrl(post.cover, 1600), alt: PHOTOS[post.cover].alt, credit: credit(post.cover) } : undefined}
+        source={post.source}
       />
       {(prev || next || series) && (
         <section className="top-rule">

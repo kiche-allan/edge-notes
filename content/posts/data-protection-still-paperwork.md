@@ -4,6 +4,7 @@ dek: "Most Kenyan firms register with the ODPC and stop there."
 section: signals
 date: 2026-09-18
 topics: [Kenya]
+cover: law-books
 ---
 
 **The signal:** Registrations with the Office of the Data Protection Commissioner keep rising. Day-to-day practice, from CCTV to customer databases, has barely changed.

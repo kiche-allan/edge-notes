@@ -4,6 +4,7 @@ dek: "Small habits for people who code, study or write for a living."
 section: health
 date: 2026-10-27
 topics: [Recovery]
+cover: desk-night
 ---
 
 Long days of research and code left my lower back stiff by evening. None of the fixes were dramatic.

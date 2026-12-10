@@ -12,6 +12,7 @@ export type TunerData = {
   lens: { title: string; meta: string; tone: string; src?: string; thumbs: string[] };
   lifestyle: { day: { t: string; what: string }[]; tones: string[] };
   signals: { title: string; stance: string; revisit: string; open: number };
+  bgs: { health: string; healthFeature: string; tech: string };
 };
 
 type Station = { id: Lane; name: string; freq: string; color: string; line: string; peek: string; tone: "cream" | "solid" | "photo" | "ink"; bg?: string };
@@ -83,7 +84,7 @@ export default function ChannelTuner({ data }: { data: TunerData }) {
                 tabIndex={copy ? -1 : 0}
                 onClick={() => tune(i)}
                 className={`station ${s.tone}${i === on ? " on" : ""}`}
-                style={{ "--sec": s.color } as React.CSSProperties}
+                style={{ "--sec": s.color, ...(s.id === "health" ? { background: data.bgs.health } : {}) } as React.CSSProperties}
               >
                 <span className="freq">{s.freq} FM</span>
                 <span className="name">{s.name}</span>
@@ -119,9 +120,9 @@ export default function ChannelTuner({ data }: { data: TunerData }) {
 
 function Feature({ id, data }: { id: Lane; data: TunerData }) {
   if (id === "tech") return (
-    <Link href="/tech" className="feature cream" style={{ "--sec": "var(--accent)" } as React.CSSProperties}>
-      <span className="between"><span className="fname">Tech</span><span className="dim" style={{ fontSize: 13 }}>{data.posts.tech.length} posts</span></span>
-      <span className="muted" style={{ fontSize: 17 }}>Research and builds: edge computing, RL, RAG and Kubernetes. With a Lab to play in and a fail log.</span>
+    <Link href="/tech" className="feature ink tech" style={{ background: data.bgs.tech }}>
+      <span className="between"><span className="fname" style={{ color: "#F2EDE3" }}>Tech</span><span style={{ fontSize: 13, color: "#C9C0B0" }}>{data.posts.tech.length} posts</span></span>
+      <span style={{ fontSize: 17, color: "#E8E1D4" }}>Research and builds: edge computing, RL, RAG and Kubernetes. With a Lab to play in and a fail log.</span>
       <span className="feature-tiles">
         <span><b>Lab</b><small>3 games</small></span>
         <span><b>Papers</b><small>{data.tech.papers} write-ups</small></span>
@@ -130,7 +131,7 @@ function Feature({ id, data }: { id: Lane; data: TunerData }) {
     </Link>
   );
   if (id === "health") return (
-    <Link href="/health" className="feature solid" style={{ background: "#3F5A4A" }}>
+    <Link href="/health" className="feature solid" style={{ background: data.bgs.healthFeature }}>
       <span className="fname">Health</span>
       <span style={{ fontSize: 17, opacity: 0.85 }}>Training, food and recovery, from someone with a desk job.</span>
       <span style={{ marginTop: "auto", display: "flex", flexWrap: "wrap", gap: 8 }}>

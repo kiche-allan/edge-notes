@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { formatDate, laneOf, type Post } from "@/lib/posts";
+import { PHOTOS, photoUrl } from "@/lib/photos";
 
 export function LaneLabel({ lane }: { lane: string }) {
   const l = laneOf(lane);
@@ -9,6 +10,7 @@ export function LaneLabel({ lane }: { lane: string }) {
 export function PostCard({ post }: { post: Post }) {
   return (
     <article className="post-card" style={{ borderTopColor: laneOf(post.lane).color }}>
+      {post.cover && <img className="post-card-img" src={photoUrl(post.cover, 640)} alt={PHOTOS[post.cover].alt} loading="lazy" />}
       <LaneLabel lane={post.lane} />
       <h3 className="h3"><Link href={`/notes/${post.slug}`}>{post.title}</Link></h3>
       <p className="muted" style={{ margin: 0 }}>{post.dek}</p>
@@ -28,6 +30,7 @@ export function PostRow({ post, showTopic = false }: { post: Post; showTopic?: b
         <h3 className="h3" style={{ fontSize: 26 }}><Link href={`/notes/${post.slug}`}>{post.title}</Link></h3>
         <p className="muted" style={{ margin: 0 }}>{post.dek}</p>
       </div>
+      {post.cover && <img className="post-row-img" src={photoUrl(post.cover, 360)} alt="" loading="lazy" />}
     </article>
   );
 }

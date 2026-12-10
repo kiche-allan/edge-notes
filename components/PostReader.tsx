@@ -14,6 +14,8 @@ type Props = {
   sw?: Body;
   startLang: "en" | "sw";
   hops: { place: string; what: string }[];
+  cover?: { src: string; alt: string; credit: string };
+  source?: { title: string; author: string; url: string };
 };
 
 const T = {
@@ -21,7 +23,7 @@ const T = {
   sw: { read: "dakika za kusoma", save: "Hifadhi kwa nje ya mtandao", saved: "Imehifadhiwa nje ya mtandao", ask: "Uliza kuhusu makala hii", show: "Onyesha maoni", hide: "Ficha maoni", trace: "Njia ya pakiti ya makala hii", you: "Wewe", from: "ms kutoka Nairobi", readers: "Imesomwa" },
 };
 
-export default function PostReader({ slug, kicker, date, readMinutes, en, sw, startLang, hops }: Props) {
+export default function PostReader({ slug, kicker, date, readMinutes, en, sw, startLang, hops, cover, source }: Props) {
   const [lang, setLang] = useState<"en" | "sw">(startLang);
   const [saved, setSaved] = useState(false);
   const [showNotes, setShowNotes] = useState(true);
@@ -72,6 +74,19 @@ export default function PostReader({ slug, kicker, date, readMinutes, en, sw, st
       </section>
 
       <section className="wrap article-grid">
+        {cover && (
+          <figure className="post-cover">
+            <img src={cover.src} alt={cover.alt} />
+            <figcaption><a href="https://unsplash.com/?utm_source=edge_notes&utm_medium=referral" target="_blank" rel="noreferrer">{cover.credit}</a></figcaption>
+          </figure>
+        )}
+        {source && (
+          <aside className="source-box">
+            <span className="kicker sm">Based on</span>
+            <a href={source.url} target="_blank" rel="noreferrer" className="serif">{source.title}</a>
+            <span className="dim">{source.author}. My summary in my own words; read the original for the full detail.</span>
+          </aside>
+        )}
         <div ref={articleRef} className="prose" lang={lang} onMouseUp={captureSelection} onTouchEnd={captureSelection} dangerouslySetInnerHTML={{ __html: body.html }} />
         {showNotes && <MarginNotes slug={slug} quote={quote} onClearQuote={() => setQuote("")} />}
       </section>

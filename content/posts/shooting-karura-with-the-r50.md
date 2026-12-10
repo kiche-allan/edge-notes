@@ -4,6 +4,7 @@ dek: "Mist, low light and what I've learned about getting up early for a photo."
 section: lens
 date: 2026-11-30
 topics: [Nature]
+cover: camera-hand
 ---
 
 The best light in Karura lasts about forty minutes after sunrise. After that it's harsh and flat.
