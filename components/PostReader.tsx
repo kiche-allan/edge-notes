@@ -6,6 +6,8 @@ import { DownloadIcon, MicIcon } from "./Icons";
 type Body = { title: string; dek: string; html: string };
 type Props = {
   slug: string;
+  channelHref: string;
+  path: string;
   kicker: string;
   date: string;
   readMinutes: number;
@@ -22,7 +24,7 @@ const T = {
   sw: { read: "dakika za kusoma", save: "Hifadhi kwa nje ya mtandao", saved: "Imehifadhiwa nje ya mtandao", ask: "Uliza kuhusu makala hii", show: "Onyesha maoni", hide: "Ficha maoni", trace: "Njia ya pakiti ya makala hii", you: "Wewe", from: "ms kutoka Nairobi", readers: "Imesomwa" },
 };
 
-export default function PostReader({ slug, kicker, date, readMinutes, en, sw, startLang, hops, cover, source }: Props) {
+export default function PostReader({ slug, channelHref, path, kicker, date, readMinutes, en, sw, startLang, hops, cover, source }: Props) {
   const [lang, setLang] = useState<"en" | "sw">(startLang);
   const [saved, setSaved] = useState(false);
   const [ping, setPing] = useState<number | null>(null);
@@ -48,7 +50,7 @@ export default function PostReader({ slug, kicker, date, readMinutes, en, sw, st
     <>
       <section className="wrap article-head">
         <div className="between">
-          <Link href="/notes" className="kicker">{kicker}</Link>
+          <Link href={channelHref} className="kicker">{kicker}</Link>
           {sw && (
             <div role="group" aria-label="Language" style={{ display: "inline-flex", gap: 4, border: "1.5px solid var(--rule)", borderRadius: 999, padding: 3 }}>
               <button type="button" className="btn sm" style={{ border: 0, minHeight: 38 }} aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
@@ -87,7 +89,7 @@ export default function PostReader({ slug, kicker, date, readMinutes, en, sw, st
         <div className="trace">
           <div className="between">
             <div className="kicker sm">{t.trace}</div>
-            <div className="dim" style={{ fontSize: 13 }}>traceroute edge-notes/{slug}</div>
+            <div className="dim" style={{ fontSize: 13 }}>traceroute edge-notes{path}</div>
           </div>
           <ol className="hops">
             {[...hops, { place: t.you, what: ping === null ? "…" : `${ping} ${t.from}`, you: true }].map((h, i) => (

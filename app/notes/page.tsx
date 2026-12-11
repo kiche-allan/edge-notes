@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PostRow, LaneLabel } from "@/components/PostCard";
 import SubscribeBand from "@/components/SubscribeBand";
 import { RssIcon } from "@/components/Icons";
-import { formatDate, getPosts, LANES } from "@/lib/posts";
+import { formatDate, getPosts, LANES, postUrl } from "@/lib/posts";
 import { ISSUES, SERIES } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Everything" };
@@ -43,9 +43,9 @@ export default async function NotesPage({ searchParams }: Props) {
               <div className="dim" style={{ fontSize: 14 }}>{formatDate(featured.date)}</div>
             </div>
             <div style={{ flex: "3 1 480px", minWidth: 0, display: "flex", flexDirection: "column", gap: 16 }}>
-              <h2 className="h2" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}><Link href={`/notes/${featured.slug}`}>{featured.title}</Link></h2>
+              <h2 className="h2" style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}><Link href={postUrl(featured)}>{featured.title}</Link></h2>
               <p className="serif" style={{ margin: 0, fontSize: 22, color: "var(--muted)" }}>{featured.dek}</p>
-              <Link href={`/notes/${featured.slug}`} className="link" style={{ alignSelf: "flex-start" }}>Read the note</Link>
+              <Link href={postUrl(featured)} className="link" style={{ alignSelf: "flex-start" }}>Read the note</Link>
             </div>
           </article>
         </section>
@@ -73,7 +73,7 @@ export default async function NotesPage({ searchParams }: Props) {
                       <li key={i} className={post ? "stop out" : "stop"}>
                         <i />
                         <span className="dim" style={{ fontSize: 12 }}>Stop {i + 1}</span>
-                        {post ? <Link href={`/notes/${post.slug}`}>{post.title.split(":")[0]}</Link> : <span>{label}</span>}
+                        {post ? <Link href={postUrl(post)}>{post.title.split(":")[0]}</Link> : <span>{label}</span>}
                       </li>
                     );
                   })}

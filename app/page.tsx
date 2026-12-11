@@ -58,7 +58,7 @@ export default function Home() {
             <div className="alt-ways">
               <Link href="/notes" className="link">Read everything</Link>
               <Link href="/ussd">No data? Dial <strong>{SITE.ussdCode}</strong></Link>
-              <Link href="/notes/why-one-scheduler-isnt-enough?lang=sw">Soma kwa Kiswahili</Link>
+              <Link href="/tech/why-one-scheduler-isnt-enough?lang=sw">Soma kwa Kiswahili</Link>
             </div>
           </div>
           <NetworkFigure />

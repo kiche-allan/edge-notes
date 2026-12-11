@@ -11,7 +11,7 @@ Most Terraform tutorials list commands alphabetically. That's not how you use th
 
 This post walks through that loop with the real code from my 30-day Terraform challenge, [terraform-infra](https://github.com/kiche-allan/terraform-infra). It has S3 buckets, a web cluster module, an EKS cluster and some Kubernetes workloads, plus a GitHub Actions pipeline that runs these same commands on every pull request.
 
-If you're new, read [What is a Terraform provider?](/notes/what-is-a-terraform-provider) first. Half of what `init` does is about providers.
+If you're new, read [What is a Terraform provider?](/tech/what-is-a-terraform-provider) first. Half of what `init` does is about providers.
 
 ## The everyday loop
 

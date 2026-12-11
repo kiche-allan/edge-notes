@@ -1,7 +1,7 @@
 // USSD menu in Africa's Talking format: the gateway sends the whole path so far as "1*2",
 // and we answer "CON ..." (keep the session open) or "END ..." (close it). Max ~182 characters.
 
-export type UssdPost = { slug: string; title: string; dek: string };
+export type UssdPost = { slug: string; lane: string; title: string; dek: string };
 export type UssdResult = { reply: string; subscribe?: boolean };
 
 const MAX = 182;
@@ -41,7 +41,7 @@ export function ussd(text: string, posts: UssdPost[], opts: { siteUrl: string; s
     const post = latest[Number(second) - 1];
     if (!post) return { reply: `END ${t.bad}` };
     // The link must survive intact, so the title and summary share whatever space is left.
-    const link = `\n${t.read}: ${opts.siteUrl}/notes/${post.slug}`;
+    const link = `\n${t.read}: ${opts.siteUrl}/${post.lane}/${post.slug}`;
     const room = Math.max(0, MAX - "END ".length - link.length);
     const titleText = short(post.title, Math.min(60, room));
     const dekRoom = room - titleText.length - 1;

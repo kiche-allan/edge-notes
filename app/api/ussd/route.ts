@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   }
 
   const siteUrl = process.env.SITE_URL ?? req.nextUrl.origin;
-  const posts = getPosts().map((p) => ({ slug: p.slug, title: p.title, dek: p.dek }));
+  const posts = getPosts().map((p) => ({ slug: p.slug, lane: p.lane, title: p.title, dek: p.dek }));
   const result = ussd(String(body.text ?? ""), posts, { siteUrl, shortcode: SITE.smsShortcode });
 
   const phone = String(body.phoneNumber ?? "").trim();

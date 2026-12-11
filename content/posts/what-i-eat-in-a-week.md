@@ -14,4 +14,4 @@ Nothing fancy, mostly cooked at home.
 - **Dinner:** ugali with chicken, omena or beef stew.
 - **Friday:** chips and a soda, guilt-free.
 
-==Cooking on Sunday is the whole trick.== For the training side of food, see the [health post](/notes/eating-to-build-on-a-nairobi-budget).
+==Cooking on Sunday is the whole trick.== For the training side of food, see the [health post](/health/eating-to-build-on-a-nairobi-budget).

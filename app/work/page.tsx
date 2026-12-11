@@ -46,7 +46,7 @@ export default function WorkPage() {
               <p className="muted" style={{ margin: 0 }}>Ask about Kenya&apos;s Data Protection Act 2019 in Swahili, by voice. Whisper transcribes, multilingual retrieval finds the clause, and the answer comes back as audio. It&apos;s being packaged as a WhatsApp voice-note bot.</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
                 <span className="btn" style={{ background: "var(--green)", borderColor: "var(--green)", color: "#F6F0E4", cursor: "default" }}><MicIcon />WhatsApp demo coming</span>
-                <Link href="/notes/swahili-whatsapp-bot" className="btn">Read the build log</Link>
+                <Link href="/tech/swahili-whatsapp-bot" className="btn">Read the build log</Link>
               </div>
             </div>
             <div id="compliance" className="grow card stack" style={{ flexBasis: 460, background: "var(--bg)", borderRadius: 14 }}>
@@ -54,7 +54,7 @@ export default function WorkPage() {
               <h3 className="h3" style={{ fontSize: 32 }}>Compliance RAG</h3>
               <p className="muted" style={{ margin: 0 }}>Questions on the Data Protection Act and AML/CFT rules for fintechs. Every answer shows the clause it came from, side by side.</p>
               <div className="dim" style={{ fontSize: 13 }}>FastAPI · FAISS · Ollama · Next.js · PostgreSQL</div>
-              <Link href="/notes/rag-over-kenyan-law" className="btn ink" style={{ alignSelf: "flex-start" }}>Read how it works</Link>
+              <Link href="/tech/rag-over-kenyan-law" className="btn ink" style={{ alignSelf: "flex-start" }}>Read how it works</Link>
             </div>
           </div>
         </div>

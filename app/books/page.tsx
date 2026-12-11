@@ -30,7 +30,7 @@ export default function BooksPage() {
               <span className="dim" style={{ fontSize: 14 }}>{now.author} · chapter {BOOKS.nowReading.chapter} of {BOOKS.nowReading.chapters}</span>
               <span className="progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Reading progress"><span style={{ width: `${pct}%` }} /></span>
               <span className="muted" style={{ fontSize: 14 }}>{BOOKS.nowReading.note}</span>
-              {BOOKS.nowReading.notes && <Link href={`/notes/${BOOKS.nowReading.notes}`} className="link" style={{ fontSize: 14, color: "var(--books)" }}>Read my chapter 4 notes</Link>}
+              {BOOKS.nowReading.notes && <Link href={`/books/${BOOKS.nowReading.notes}`} className="link" style={{ fontSize: 14, color: "var(--books)" }}>Read my chapter 4 notes</Link>}
             </div>
           </div>
         </div>
@@ -58,7 +58,7 @@ export default function BooksPage() {
               <div><strong style={{ color: "var(--teal)" }}>Read it if</strong><span>{fb.readIf}</span></div>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
-              <Link href={`/notes/${fb.review}`} className="tuner-go">Read the full review</Link>
+              <Link href={`/books/${fb.review}`} className="tuner-go">Read the full review</Link>
               {fb.pairs && <span className="dim" style={{ fontSize: 14 }}>Pairs well with: {fb.pairs}</span>}
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function BooksPage() {
         <div className="wrap" style={{ padding: "56px 32px 72px" }}>
           <h2 className="h2" style={{ fontSize: 36, marginBottom: 12 }}>Recent reviews</h2>
           {reviews.map((b) => (
-            <Link key={b.id} href={`/notes/${b.review}`} className="review-row">
+            <Link key={b.id} href={`/books/${b.review}`} className="review-row">
               <Cover b={b} size="sm" />
               <span style={{ minWidth: 0 }}><span className="serif" style={{ display: "block", fontSize: 23, lineHeight: 1.25 }}>{b.headline}</span><span className="dim" style={{ fontSize: 14 }}>{b.title} · {b.author}</span></span>
               <span className="book-stars" aria-label={`${b.rating} out of 5`}>{stars(b.rating)}</span>

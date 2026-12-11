@@ -51,6 +51,27 @@ Everything that isn't a post lives in `lib/site.ts`: photos and films (`LENS`), 
 
 **Photos:** put the file in `public/photos/` and set `src: "/photos/name.jpg"` on the photo in `LENS`. **Videos:** upload to YouTube and paste the video id into `youtube`; it plays right on the page. Commit, push, and both environments update.
 
+
+### Where posts live
+
+Every post lives under its channel, and only there:
+
+| `section:` in the post | Address |
+|---|---|
+| `tech` | `/tech/<file-name>` |
+| `health` | `/health/<file-name>` |
+| `music` | `/music/<file-name>` |
+| `lens` | `/lens/<file-name>` |
+| `books` | `/books/<file-name>` |
+| `lifestyle` | `/lifestyle/<file-name>` |
+| `signals` | `/signals/<file-name>` |
+
+- The file name is the address: `content/posts/how-to-squat-what-i-took-away.md` with `section: health` becomes `/health/how-to-squat-what-i-took-away`. Use lowercase words joined by hyphens.
+- A post can't appear under the wrong channel: `/tech/<a-health-post>` is a 404.
+- `section:` is required. If it's missing or misspelt, the build fails and tells you which file to fix, so nothing gets published in the wrong place.
+- Old `/notes/<file-name>` links still work: they redirect permanently (308) to the channel address.
+- `/notes` stays as the "everything" page across all seven channels.
+
 ## Running it on your computer
 
 ```bash

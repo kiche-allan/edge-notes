@@ -1180,12 +1180,12 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/notes/how-to-squat-what-i-took-away",
+              "raw": "{{baseUrl}}/health/how-to-squat-what-i-took-away",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "notes",
+                "health",
                 "how-to-squat-what-i-took-away"
               ]
             }
@@ -1210,12 +1210,12 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/notes/review-12-rules-for-life",
+              "raw": "{{baseUrl}}/books/review-12-rules-for-life",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "notes",
+                "books",
                 "review-12-rules-for-life"
               ]
             }
@@ -1228,6 +1228,95 @@
                 "exec": [
                   "pm.test('status is 200', () => pm.response.to.have.status(200));",
                   "pm.test('is in Books', () => pm.expect(pm.response.text()).to.include('Books'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Old /notes link redirects to its channel",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notes/how-to-squat-what-i-took-away",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notes",
+                "how-to-squat-what-i-took-away"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('permanent redirect', () => pm.expect([301, 308]).to.include(pm.response.code));",
+                  "pm.test('goes to /health/...', () => pm.expect(pm.response.headers.get('Location')).to.include('/health/how-to-squat-what-i-took-away'));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "A post under the wrong channel is a 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tech/how-to-squat-what-i-took-away",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tech",
+                "how-to-squat-what-i-took-away"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tech post lives under /tech",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tech/what-is-a-terraform-provider",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tech",
+                "what-is-a-terraform-provider"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('kicker links back to Tech', () => pm.expect(pm.response.text()).to.include('class=\"kicker\" href=\"/tech\"'));"
                 ]
               }
             }

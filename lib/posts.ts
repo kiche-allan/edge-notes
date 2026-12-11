@@ -72,11 +72,16 @@ function load(): Post[] {
     }
     const text = plain(content);
     const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date ?? "");
+    // Every post must say which channel it belongs to. No guessing, no default.
+    const section = String(data.section ?? data.lane ?? "");
+    if (!isLane(section)) {
+      throw new Error(`content/posts/${slug}.md: "section: ${section}" is not a channel. Use one of: ${LANES.map((l) => l.id).join(", ")}.`);
+    }
     return {
       slug,
       title: String(data.title ?? slug),
       dek: String(data.dek ?? ""),
-      lane: (isLane(String(data.section ?? data.lane)) ? String(data.section ?? data.lane) : "tech") as Lane,
+      lane: section,
       date,
       series: data.series ? String(data.series) : undefined,
       part: data.part ? Number(data.part) : undefined,
@@ -110,4 +115,15 @@ export function formatDate(iso: string): string {
   const d = new Date(iso + "T00:00:00Z");
   if (Number.isNaN(d.getTime())) return iso;
   return d.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/** Every post lives under its channel: /health/<slug>, /tech/<slug>, /books/<slug> ... */
+export function postUrl(p: { lane: Lane; slug: string }): string {
+  return `/${p.lane}/${p.slug}`;
+}
+
+/** Link to a post when you only know its slug (falls back to the all-posts page). */
+export function hrefFor(slug: string): string {
+  const p = getPost(slug);
+  return p ? postUrl(p) : "/notes";
 }

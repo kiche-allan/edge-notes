@@ -1,4 +1,4 @@
-import { getPosts } from "./posts";
+import { getPosts, postUrl } from "./posts";
 import { PAPERS } from "./site";
 
 // "Ask the Notes": extractive answers from the site's own writing, every sentence cited.
@@ -20,7 +20,7 @@ function chunks(): Chunk[] {
       if (!b) continue;
       if (/^[A-Z][^.!?]{0,80}$/.test(b) && !b.includes("\n")) { section = b; continue; } // heading line
       if (b.startsWith("[") || b.length < 40) continue; // placeholder or fragment
-      out.push({ source: p.title, href: `/notes/${p.slug}`, section, text: b });
+      out.push({ source: p.title, href: postUrl(p), section, text: b });
     }
   }
   for (const paper of PAPERS) {

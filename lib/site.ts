@@ -184,9 +184,9 @@ export const MUSIC = {
 // Lifestyle
 export const LIFESTYLE = {
   essays: [
-    { kind: "Photo essay", title: "A weekend in Naivasha", dek: "Two days, one boat ride, and far too many hippos to count.", href: "/notes/a-weekend-in-naivasha", tone: photoBg("naivasha-sunset", 1000, 0.55) },
-    { kind: "Food", title: "What I eat in a week", dek: "", href: "/notes/what-i-eat-in-a-week", tone: photoBg("food-prep", 600, 0.55) },
-    { kind: "Nairobi", title: "Where I work from in Nairobi", dek: "", href: "/notes/where-i-work-from-in-nairobi", tone: photoBg("tech-desk", 600, 0.55) },
+    { kind: "Photo essay", title: "A weekend in Naivasha", dek: "Two days, one boat ride, and far too many hippos to count.", href: "/lifestyle/a-weekend-in-naivasha", tone: photoBg("naivasha-sunset", 1000, 0.55) },
+    { kind: "Food", title: "What I eat in a week", dek: "", href: "/lifestyle/what-i-eat-in-a-week", tone: photoBg("food-prep", 600, 0.55) },
+    { kind: "Nairobi", title: "Where I work from in Nairobi", dek: "", href: "/lifestyle/where-i-work-from-in-nairobi", tone: photoBg("tech-desk", 600, 0.55) },
   ],
   places: [
     { kind: "Coffee", name: "Spring Valley Coffee", why: "Quiet mornings and a proper flat white" },

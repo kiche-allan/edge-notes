@@ -30,7 +30,7 @@ export function Shelf({ books }: { books: Book[] }) {
             </>
           );
           return b.review
-            ? <Link key={b.id} href={`/notes/${b.review}`} className="book" aria-label={`${b.title} by ${b.author}: read the review`}>{inner}</Link>
+            ? <Link key={b.id} href={`/books/${b.review}`} className="book" aria-label={`${b.title} by ${b.author}: read the review`}>{inner}</Link>
             : <div key={b.id} className="book" aria-label={`${b.title} by ${b.author}, ${b.status.toLowerCase()}`}>{inner}</div>;
         })}
       </div>

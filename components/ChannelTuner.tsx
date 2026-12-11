@@ -106,7 +106,7 @@ export default function ChannelTuner({ data }: { data: TunerData }) {
         <div className="tuner-posts" style={{ "--sec": cur.color } as React.CSSProperties}>
           <span className="kicker sm" style={{ color: cur.color }}>Now tuned to {cur.freq} · latest</span>
           {data.posts[cur.id].slice(0, 3).map((p) => (
-            <Link key={p.slug} href={`/notes/${p.slug}`} className="tuner-post">
+            <Link key={p.slug} href={`/${cur.id}/${p.slug}`} className="tuner-post">
               <span className="serif" style={{ fontSize: 21, lineHeight: 1.25 }}>{p.title}</span>
               <span className="dim" style={{ flex: "none", fontSize: 13 }}>{fmt(p.date)}</span>
             </Link>
