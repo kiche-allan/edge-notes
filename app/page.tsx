@@ -5,7 +5,10 @@ import SubscribeForm from "@/components/SubscribeForm";
 import { NowPractising } from "@/components/sections/Music";
 import { PhotoGrid } from "@/components/sections/Lifestyle";
 import { SignalRows } from "@/components/sections/Signals";
-import { photoBg } from "@/lib/photos";
+import { photoBg, photoUrl, type PhotoKey } from "@/lib/photos";
+
+// Station cards: an even dark shade so the name stays readable over any photo.
+const card = (k: PhotoKey) => `linear-gradient(180deg, rgba(18,17,15,.62), rgba(18,17,15,.82)), center/cover no-repeat url("${photoUrl(k, 700)}")`;
 import ChannelTuner, { type TunerData } from "@/components/ChannelTuner";
 import { getPosts, LANES } from "@/lib/posts";
 import { BOOKS, FAILS, LENS, LIFESTYLE, MUSIC, NOW, PAPERS, SECTION_META, SIGNALS, SITE } from "@/lib/site";
@@ -22,6 +25,7 @@ export default function Home() {
     music: { song: MUSIC.song, artist: MUSIC.artist, also: MUSIC.also.song, chords: MUSIC.chords, week: MUSIC.week, streak: MUSIC.streakDays },
     lens: { title: LENS.featured.title, meta: `${LENS.camera} · ${LENS.photos.length} photos, ${LENS.videos.length + 1} films`, tone: LENS.featured.tone, src: LENS.featured.src, thumbs: LENS.photos.slice(1, 4).map((p) => (p.src ? `center/cover url("${p.src}")` : p.tone)) },
     books: (() => { const b = BOOKS.shelf.find((x) => x.id === BOOKS.nowReading.id)!; return { title: b.title, author: b.author, color: b.color, ink: b.ink, chapter: BOOKS.nowReading.chapter, chapters: BOOKS.nowReading.chapters, latest: BOOKS.shelf.filter((x) => x.review).slice(0, 4).map((x) => ({ title: x.title, author: x.author, rating: x.rating ?? 0, color: x.color, ink: x.ink })) }; })(),
+    stations: { tech: card("tech-code"), health: card("gym-room"), music: card("guitar-worship"), lens: card("giraffe-city"), books: card("law-books"), lifestyle: card("nbo-skyline"), signals: card("tech-night") },
     bgs: { health: photoBg("gym-room", 900, 0.75), healthFeature: photoBg("gym-bench", 1400, 0.7), tech: photoBg("tech-servers", 1400, 0.78) },
     lifestyle: { day: LIFESTYLE.day, tones: LIFESTYLE.essays.map((e) => e.tone) },
     signals: { title: SIGNALS[0].title, stance: SIGNALS[0].stance, revisit: SIGNALS[0].revisit, open: SIGNALS.filter((g) => g.verdict === "open").length },

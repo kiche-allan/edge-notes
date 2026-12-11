@@ -12,6 +12,7 @@ export type TunerData = {
   lens: { title: string; meta: string; tone: string; src?: string; thumbs: string[] };
   lifestyle: { day: { t: string; what: string }[]; tones: string[] };
   signals: { title: string; stance: string; revisit: string; open: number };
+  stations: Record<Lane, string>;
   bgs: { health: string; healthFeature: string; tech: string };
   books: { title: string; author: string; color: string; ink: string; chapter: number; chapters: number; latest: { title: string; author: string; rating: number; color: string; ink: string }[] };
 };
@@ -86,8 +87,8 @@ export default function ChannelTuner({ data }: { data: TunerData }) {
                 aria-hidden={copy ? true : undefined}
                 tabIndex={copy ? -1 : 0}
                 onClick={() => tune(i)}
-                className={`station ${s.tone}${i === on ? " on" : ""}`}
-                style={{ "--sec": s.color, ...(s.id === "health" ? { background: data.bgs.health } : {}) } as React.CSSProperties}
+                className={`station ${s.tone} has-photo${i === on ? " on" : ""}`}
+                style={{ "--sec": s.color, background: data.stations[s.id] } as React.CSSProperties}
               >
                 <span className="freq">{s.freq} FM</span>
                 <span className="name">{s.name}</span>

@@ -421,3 +421,9 @@ a.book:hover { transform: translateY(-4px) rotate(-1deg); }
 .station.books .peek { background: rgba(217,162,126,.2); color: #F2D3BC; }
 .article-col { flex: 1 1 100%; max-width: 760px; min-width: 0; }
 .article-col .prose { max-width: none; }
+
+/* Every station card carries a photo; text goes light on top of the shade */
+.station.has-photo { color: #F2EDE3; border-color: transparent; }
+.station.has-photo .line { opacity: .92; }
+.station.has-photo .peek { background: rgba(18,17,15,.55); color: #F2EDE3; backdrop-filter: blur(4px); }
+.station.has-photo .name { color: color-mix(in srgb, var(--sec) 35%, #FFF8EE); }
