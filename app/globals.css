@@ -427,3 +427,7 @@ a.book:hover { transform: translateY(-4px) rotate(-1deg); }
 .station.has-photo .line { opacity: .92; }
 .station.has-photo .peek { background: rgba(18,17,15,.55); color: #F2EDE3; backdrop-filter: blur(4px); }
 .station.has-photo .name { color: color-mix(in srgb, var(--sec) 35%, #FFF8EE); }
+.prose table { width: 100%; border-collapse: collapse; margin: 0 0 28px; font-family: var(--sans, inherit); font-size: 16px; display: block; overflow-x: auto; }
+.prose th, .prose td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.prose th { font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted2); }
+.prose pre { overflow-x: auto; }
