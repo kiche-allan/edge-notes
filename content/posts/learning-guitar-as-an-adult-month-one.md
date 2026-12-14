@@ -7,7 +7,7 @@ topics: [Learning]
 cover: guitar-hands
 ---
 
-I bought a Yamaha F310 and decided to learn properly instead of just strumming. One month in, here's the honest picture.
+I play a six-string Fender semi-acoustic, and I decided to learn properly instead of just strumming. One month in, here's the honest picture.
 
 ## Week by week
 

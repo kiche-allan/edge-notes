@@ -1087,7 +1087,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('200', () => pm.response.to.have.status(200));",
-                  "pm.test('shows the song vote', () => pm.expect(pm.response.text()).to.include('Up next: you choose'));"
+                  "pm.test('shows the song vote', () => pm.expect(pm.response.text()).to.include('Up next: you choose'));",
+                  "pm.test('gear lists the Fender', () => { const t = pm.response.text(); pm.expect(t).to.include('Fender semi-acoustic'); pm.expect(t).to.not.include('Yamaha'); });"
                 ]
               }
             }

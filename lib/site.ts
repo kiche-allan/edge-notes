@@ -36,7 +36,7 @@ export const NOW = {
 };
 
 export const USES = [
-  { group: "Hardware", items: [{ name: "Windows PC", note: "Main development machine" }, { name: "Canon EOS R50", note: "Photos and video for Lens" }, { name: "Yamaha F310", note: "First acoustic guitar" }] },
+  { group: "Hardware", items: [{ name: "Windows PC", note: "Main development machine" }, { name: "Canon EOS R50", note: "Photos and video for Lens" }, { name: "Fender semi-acoustic (6-string)", note: "My guitar for worship songs" }] },
   { group: "Editor & terminal", items: [{ name: "VS Code", note: "With the Claude Code extension" }, { name: "Windows Terminal + WSL", note: "Ubuntu for everything server-side" }] },
   { group: "Research stack", items: [{ name: "SUMO", note: "Vehicular traffic simulation" }, { name: "Lightning AI", note: "Experiment runs" }] },
   { group: "Build stack", items: [{ name: "FastAPI · FAISS · Ollama", note: "RAG services" }, { name: "Next.js · PostgreSQL", note: "Web apps, including this one" }, { name: "Docker · Kubernetes · Terraform", note: "Infrastructure" }] },
@@ -175,7 +175,7 @@ export const MUSIC = {
     { id: "he-touched-me", title: "He Touched Me", artist: "Bill Gaither", why: "Slow and simple, for learning to sing and play at once." },
   ],
   gear: [
-    { k: "Guitar", v: "Yamaha F310" },
+    { k: "Guitar", v: "Fender semi-acoustic, 6-string" },
     { k: "Strings", v: "Elixir Nanoweb, 12–53" },
     { k: "Learning from", v: "Justin Guitar, chord charts and Sunday practice with the worship team" },
   ],
