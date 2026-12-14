@@ -1324,6 +1324,64 @@
               }
             }
           ]
+        },
+        {
+          "name": "Books review: Mere Christianity",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books/mere-christianity-ten-arguments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "books",
+                "mere-christianity-ten-arguments"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('has all ten arguments', () => { const t = pm.response.text(); for (let i = 1; i <= 10; i++) pm.expect(t).to.match(new RegExp('<h2[^>]*>' + i + '\\\\. ')); });",
+                  "pm.test('credits C.S. Lewis', () => pm.expect(pm.response.text()).to.include('C.S. Lewis'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Books shelf lists Mere Christianity",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "books"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('shelf has Mere Christianity', () => pm.expect(pm.response.text()).to.include('Mere Christianity'));"
+                ]
+              }
+            }
+          ]
         }
       ]
     }

@@ -72,7 +72,7 @@ export default function BooksPage() {
             <Link key={b.id} href={`/books/${b.review}`} className="review-row">
               <Cover b={b} size="sm" />
               <span style={{ minWidth: 0 }}><span className="serif" style={{ display: "block", fontSize: 23, lineHeight: 1.25 }}>{b.headline}</span><span className="dim" style={{ fontSize: 14 }}>{b.title} · {b.author}</span></span>
-              <span className="book-stars" aria-label={`${b.rating} out of 5`}>{stars(b.rating)}</span>
+              <span className="book-stars" aria-label={b.rating ? `${b.rating} out of 5` : undefined}>{stars(b.rating)}</span>
             </Link>
           ))}
         </div>

@@ -272,9 +272,11 @@ export type Book = {
 export const BOOKS = {
   nowReading: { id: "laws-of-human-nature", chapter: 9, chapters: 18, note: "So far: chapter 4 on character changed how I choose who to work with. Notes as I go.", notes: "people-never-do-something-just-once" },
   featured: "12-rules",
-  yearCount: 5,
+  yearCount: 6,
   shelf: [
     { id: "laws-of-human-nature", title: "The Laws of Human Nature", author: "Robert Greene", tag: "Psychology", status: "Reading", color: "#2A2520", ink: "#F2EDE3" },
+    { id: "mere-christianity", title: "Mere Christianity", author: "C.S. Lewis", tag: "Philosophy", status: "Finished", color: "#1E2B45", ink: "#E9D9A8",
+      review: "mere-christianity-ten-arguments", headline: "Mere Christianity: the ten arguments C.S. Lewis makes for the faith" },
     { id: "12-rules", title: "12 Rules for Life", author: "Jordan B. Peterson", tag: "Psychology", status: "Finished", rating: 4, color: "#E8DCC4", ink: "#1F1A14",
       review: "review-12-rules-for-life", headline: "12 Rules for Life: sort out your own room first",
       verdict: "Worth reading for the idea of taking responsibility before blaming the world. Long-winded in places.",
