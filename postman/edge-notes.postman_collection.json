@@ -973,7 +973,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('status is 200', () => pm.expect([200]).to.include(pm.response.code));",
-                  "pm.test('shows the channel tuner', () => pm.expect(pm.response.text()).to.include('ON AIR'));"
+                  "pm.test('shows the channel tuner', () => pm.expect(pm.response.text()).to.include('ON AIR'));",
+                  "pm.test('home shows the Lens film belt', () => { const t = pm.response.text(); pm.expect(t).to.include('belt-tile'); pm.expect(t).to.include('latest-grid'); });"
                 ]
               }
             }

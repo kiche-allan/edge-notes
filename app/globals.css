@@ -455,3 +455,11 @@ a.book:hover { transform: translateY(-4px) rotate(-1deg); }
   .belt > [aria-hidden="true"] { display: none; }
   .belt-dot { animation: none; }
 }
+
+/* Home: latest posts sit in even columns, so a fourth card never stretches full width */
+.latest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px; }
+.latest-grid .post-card { flex: none; }
+.lens-strip .belt-wrap { margin-bottom: 0; padding-top: 0; background: transparent; }
+.lens-strip .belt-meta { display: none; }
+a.belt-tile { display: block; cursor: pointer; }
+.lens-strip > .wrap.section { padding-bottom: 28px; }

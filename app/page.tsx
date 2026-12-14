@@ -1,6 +1,7 @@
 import Link from "next/link";
 import NetworkFigure from "@/components/NetworkFigure";
 import { PostCard } from "@/components/PostCard";
+import FilmBelt from "@/components/FilmBelt";
 import SubscribeForm from "@/components/SubscribeForm";
 import { NowPractising } from "@/components/sections/Music";
 import { PhotoGrid } from "@/components/sections/Lifestyle";
@@ -90,7 +91,7 @@ export default function Home() {
             <h2 className="h2">Latest, from everywhere</h2>
             <Link href="/notes" className="link">Everything</Link>
           </div>
-          <div className="row" style={{ gap: 32 }}>{latest.map((p) => <PostCard key={p.slug} post={p} />)}</div>
+          <div className="latest-grid">{latest.map((p) => <PostCard key={p.slug} post={p} />)}</div>
         </div>
       </section>
 
@@ -110,23 +111,8 @@ export default function Home() {
             </div>
             <Link href="/lens" className="link" style={{ color: "#F2EDE3" }}>Full gallery</Link>
           </div>
-          <div className="row" style={{ gap: 12 }}>
-            <Link href="/lens" className="photo" style={{ flex: "2 1 420px", minHeight: 340, background: LENS.featured.src ? `center/cover url(${LENS.featured.src})` : LENS.featured.tone, color: "#F2EDE3", borderRadius: 4 }}>
-              <span className="kicker sm" style={{ color: "#F2EDE3", fontSize: 11 }}>Photo of the week</span>
-              <span className="serif" style={{ fontSize: 26 }}>{LENS.featured.title}</span>
-              <span style={{ fontSize: 13, opacity: 0.85 }}>{LENS.featured.place}</span>
-            </Link>
-            <div style={{ flex: "1 1 280px", minWidth: 0, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-              {LENS.photos.slice(1, 4).map((p) => (
-                <Link key={p.title} href="/lens" aria-label={`${p.title}, ${p.place}`} style={{ borderRadius: 4, minHeight: 160, background: p.src ? `center/cover url(${p.src})` : p.tone }} />
-              ))}
-              <Link href="/lens" style={{ position: "relative", borderRadius: 4, minHeight: 160, background: LENS.film.tone, display: "flex", alignItems: "center", justifyContent: "center", color: "#12110F" }}>
-                <span className="lens-playbtn" style={{ width: 48, height: 48 }} aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span>
-                <span style={{ position: "absolute", left: 10, bottom: 8, fontSize: 12, fontWeight: 600, color: "#F2EDE3" }}>Latest film</span>
-              </Link>
-            </div>
-          </div>
         </div>
+        <FilmBelt featured={LENS.featured} photos={LENS.photos} videos={[LENS.film, ...LENS.videos, ...LENS.shorts]} href="/lens" />
       </section>
 
       <section className="top-rule">
