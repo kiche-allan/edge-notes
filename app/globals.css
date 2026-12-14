@@ -431,3 +431,27 @@ a.book:hover { transform: translateY(-4px) rotate(-1deg); }
 .prose th, .prose td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .prose th { font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted2); }
 .prose pre { overflow-x: auto; }
+
+/* Lens: the endless film belt */
+.belt-wrap { background: #0C0B0A; padding: 26px 0 30px; margin-bottom: 48px; overflow: hidden; }
+.belt-meta { padding: 0 32px 16px; font-family: var(--mono, ui-monospace, monospace); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #8C8375; }
+.belt-perf { height: 6px; background: repeating-linear-gradient(90deg, #2A2620 0 10px, transparent 10px 22px); margin: 12px 0; }
+.belt-view { overflow: hidden; }
+.belt { display: flex; gap: 14px; width: max-content; animation: belt-drift 90s linear infinite; }
+.belt-view:hover .belt, .belt-view:focus-within .belt { animation-play-state: paused; }
+@keyframes belt-drift { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 7px)); } }
+.belt-tile { position: relative; flex: none; height: 300px; border: 0; padding: 0; border-radius: 6px; overflow: hidden; background: #1A1814 center/cover no-repeat; color: #F2EDE3; cursor: zoom-in; font: inherit; }
+.belt-tile img, .belt-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); transition: transform .8s ease, filter .8s ease; }
+.belt-tile:hover img, .belt-tile:hover video, .belt-tile:focus-visible img { transform: scale(1.06); filter: saturate(1.1); }
+.belt-tile:focus-visible { outline: 2px solid var(--lens-glow); outline-offset: 3px; }
+.belt-cap { position: absolute; inset: auto 0 0 0; padding: 32px 14px 12px; text-align: left; font-size: 13px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.78)); }
+.belt-rec { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; align-items: center; font-family: var(--mono, ui-monospace, monospace); font-size: 11px; background: rgba(0,0,0,.6); border-radius: 4px; padding: 3px 8px; }
+.belt-dot { width: 7px; height: 7px; border-radius: 9px; background: #E5484D; animation: belt-rec 1.4s infinite; }
+@keyframes belt-rec { 50% { opacity: .25; } }
+@media (max-width: 640px) { .belt-tile { height: 210px; } .belt-meta span:last-child { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .belt { animation: none; }
+  .belt-view { overflow-x: auto; padding: 0 32px; }
+  .belt > [aria-hidden="true"] { display: none; }
+  .belt-dot { animation: none; }
+}

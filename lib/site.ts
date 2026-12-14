@@ -216,7 +216,7 @@ export const SIGNALS: { topic: string; date: string; stance: Stance; revisit: st
 // Photos: put the file in public/photos/ and set src: "/photos/karura-mist.jpg". Until then the tone gradient stands in.
 // Videos: upload to YouTube and paste the video id (the part after watch?v=) into youtube.
 export type Photo = { title: string; place: string; tag: "Nature" | "Wildlife" | "City" | "Landscape" | "Everyday"; ratio: string; tone: string; src?: string; credit?: string; exif: string; date: string };
-export type Video = { title: string; place: string; date: string; length: string; tone: string; youtube?: string };
+export type Video = { title: string; place: string; date: string; length: string; tone: string; youtube?: string; clip?: string }; // clip: a short MP4 that loops muted in the reel
 
 const R50 = "Canon EOS R50 · RF-S 18–45mm";
 

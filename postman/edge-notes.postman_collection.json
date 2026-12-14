@@ -1029,6 +1029,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "pm.test('shows the film belt with photos and clips', () => { const t = pm.response.text(); pm.expect(t).to.include('The reel'); pm.expect(t).to.include('belt-rec'); pm.expect(t).to.include('Photo of the week'); });",
                   "pm.test('200', () => pm.response.to.have.status(200));",
                   "pm.test('shows the gallery', () => pm.expect(pm.response.text()).to.include('Photo of the week'));"
                 ]

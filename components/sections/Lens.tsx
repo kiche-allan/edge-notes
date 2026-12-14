@@ -39,11 +39,61 @@ function VideoTile({ v, big = false, vertical = false }: { v: Video; big?: boole
   );
 }
 
+type BeltItem =
+  | { kind: "photo"; key: string; p: Photo; index: number; badge?: string }
+  | { kind: "video"; key: string; v: Video };
+
+// The endless film belt: photos and clips drift sideways in a loop.
+// Hover or keyboard focus pauses it; "reduce motion" turns it into a plain scroller.
+function FilmBelt({ featured, photos, videos, onPhoto, onVideo }: { featured: Photo; photos: Photo[]; videos: Video[]; onPhoto: (i: number) => void; onVideo: (v: Video) => void }) {
+  const stills: BeltItem[] = [{ kind: "photo", key: "featured", p: featured, index: -1, badge: "Photo of the week" }, ...photos.map((p, i) => ({ kind: "photo" as const, key: `p${i}`, p, index: i }))];
+  const clips: BeltItem[] = videos.map((v, i) => ({ kind: "video" as const, key: `v${i}`, v }));
+  // One clip after every two photos, so the belt reads as a mix.
+  const items: BeltItem[] = [];
+  stills.forEach((s, i) => { items.push(s); if (i % 2 === 1 && clips.length) items.push(clips.shift()!); });
+  items.push(...clips);
+
+  const tile = (it: BeltItem, copy: boolean) => {
+    const common = { tabIndex: copy ? -1 : 0, "aria-hidden": copy || undefined } as const;
+    if (it.kind === "photo") {
+      return (
+        <button key={(copy ? "c" : "") + it.key} type="button" className="belt-tile" style={{ aspectRatio: it.p.ratio }} onClick={() => onPhoto(it.index)} aria-label={copy ? undefined : `Open ${it.p.title}`} {...common}>
+          {it.p.src && <img src={it.p.src} alt="" loading="lazy" />}
+          {it.badge && <span className="lens-badge" style={{ top: 12, bottom: "auto" }}>{it.badge}</span>}
+          <span className="belt-cap">{it.p.title}</span>
+        </button>
+      );
+    }
+    return (
+      <button key={(copy ? "c" : "") + it.key} type="button" className="belt-tile" style={{ aspectRatio: "16 / 9", background: it.v.tone }} onClick={() => onVideo(it.v)} aria-label={copy ? undefined : `Play ${it.v.title}`} {...common}>
+        {it.v.clip && <video src={it.v.clip} muted loop autoPlay playsInline preload="metadata" />}
+        <span className="belt-rec"><span className="belt-dot" />{it.v.length}</span>
+        <span className="belt-cap">{it.v.title}</span>
+      </button>
+    );
+  };
+
+  return (
+    <section className="belt-wrap" aria-label="The reel: photos and clips">
+      <div className="wrap between belt-meta"><span>The reel · {items.length} frames</span><span>Hover to pause · tap to open</span></div>
+      <div className="belt-perf" aria-hidden="true" />
+      <div className="belt-view">
+        <div className="belt">
+          {items.map((it) => tile(it, false))}
+          {items.map((it) => tile(it, true))}
+        </div>
+      </div>
+      <div className="belt-perf" aria-hidden="true" />
+    </section>
+  );
+}
+
 export default function LensGallery(props: Props) {
   const { featured, photos, collections, film, videos, shorts, gear, spots } = props;
   const [show, setShow] = useState<"all" | "photos" | "videos">("all");
   const [tag, setTag] = useState<string | null>(null);
   const [open, setOpen] = useState<number | null>(null); // -1 = featured
+  const [vid, setVid] = useState<Video | null>(null);
   const list = tag ? photos.filter((p) => p.tag === tag) : photos;
   const current = open === -1 ? featured : open !== null ? list[open] : null;
 
@@ -60,6 +110,14 @@ export default function LensGallery(props: Props) {
     return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
   }, [open, step]);
 
+  useEffect(() => {
+    if (!vid) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setVid(null); };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  }, [vid]);
+
   return (
     <>
       <section className="wrap" style={{ padding: "8px 32px 32px", display: "flex", flexWrap: "wrap", gap: 8 }} role="group" aria-label="Show">
@@ -72,19 +130,12 @@ export default function LensGallery(props: Props) {
         ))}
       </section>
 
+      {show === "all" && !tag && (
+        <FilmBelt featured={featured} photos={photos} videos={[film, ...videos, ...shorts]} onPhoto={setOpen} onVideo={setVid} />
+      )}
+
       {show !== "videos" && (
         <>
-          {!tag && (
-            <section className="wrap" style={{ paddingBottom: 48 }}>
-              <button type="button" className="lens-open" onClick={() => setOpen(-1)}>
-                <Frame p={featured} label="Photo of the week" />
-                <span className="between" style={{ paddingTop: 14 }}>
-                  <span><span className="serif" style={{ fontSize: 28, display: "block" }}>{featured.title}</span><span className="lens-dim">{featured.place} · {featured.date}</span></span>
-                  <span className="lens-dim" style={{ fontSize: 13, alignSelf: "flex-end", textAlign: "right" }}>{featured.credit ?? featured.exif}</span>
-                </span>
-              </button>
-            </section>
-          )}
           <section className="wrap stack" style={{ paddingBottom: 64 }}>
             <div className="between">
               <h2 className="h2" style={{ fontSize: 40 }}>{tag ?? "Photos"}</h2>
@@ -168,6 +219,28 @@ export default function LensGallery(props: Props) {
           </div>
         </div>
       </section>
+
+      {vid && (
+        <div className="lens-lightbox" role="dialog" aria-modal="true" aria-label={vid.title} onClick={(e) => e.target === e.currentTarget && setVid(null)}>
+          <div className="between" style={{ width: "min(1000px, 100%)" }}>
+            <span className="lens-dim" style={{ fontSize: 13 }}>Video · {vid.length}</span>
+            <button type="button" className="lens-round" onClick={() => setVid(null)} aria-label="Close">✕</button>
+          </div>
+          <span className="lens-frame" style={{ width: "min(1000px, 100%)", aspectRatio: "16 / 9", background: vid.tone }}>
+            {vid.youtube ? (
+              <iframe src={`https://www.youtube-nocookie.com/embed/${vid.youtube}?autoplay=1`} title={vid.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+            ) : vid.clip ? (
+              <video src={vid.clip} autoPlay controls playsInline />
+            ) : (
+              <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15 }}>Film coming soon</span>
+            )}
+          </span>
+          <div style={{ width: "min(1000px, 100%)" }}>
+            <span className="serif" style={{ fontSize: 26, display: "block" }}>{vid.title}</span>
+            <span className="lens-dim">{vid.place} · {vid.date}</span>
+          </div>
+        </div>
+      )}
 
       {current && (
         <div className="lens-lightbox" role="dialog" aria-modal="true" aria-label={current.title} onClick={(e) => e.target === e.currentTarget && setOpen(null)}>
