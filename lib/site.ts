@@ -70,6 +70,16 @@ export const PAPERS = [
     pdf: "/papers/cozaik-kiche-nanjekye-2026.pdf",
     post: "/tech/cozaik-explained",
   },
+  {
+    tag: "Research · Empirical software engineering",
+    title: "More than a decade in transition: the Python 2 to Python 3 migration",
+    meta: "Allan Kiche · 2026 · 5,597 GitHub projects, a 40-pattern data-flow scanner",
+    lab: { label: "Ask the notes about it", href: "/ask?q=Python%202%20to%203%20migration" },
+    plain: "Python 3 broke old Python 2 code, and the switch took more than a decade. I studied 5,597 open-source projects to see who moved, how, and what is still broken. Most moved, slowly, and some 'finished' projects still hide bugs that only show up on the wrong input.",
+    why: "About 87% migrated and activity peaked at the 2020 deadline, yet a scanner found 16 real defects in 10 projects that had already finished, including a silent latin-1 fallback in numpy, pandas and Django REST Framework.",
+    pdf: "/papers/python-2-to-3-migration-kiche-2026.pdf",
+    post: "/tech/python-2-to-3-what-is-still-broken",
+  },
 ];
 
 export type FailStatus = "post" | "stuck" | "abandoned";
