@@ -20,6 +20,7 @@ export const SERIES: Series[] = [
   { id: "scheduling-at-the-edge", num: "01", title: "Scheduling at the edge", dek: "From one scheduler to many: the ideas behind PRISM.", stops: ["Why one scheduler isn't enough", "How the coordinators talk", "Training on a moving map", "What PRISM got wrong"] },
   { id: "kubernetes-from-zero", num: "02", title: "Kubernetes from zero", dek: "Three months, one cluster, every mistake written down.", stops: ["The plan", "Pods, by hand", "Networking without tears", "Storage that survives", "Helm and GitOps", "What month three taught me"] },
   { id: "building-sauti-ya-sheria", num: "03", title: "Building Sauti ya Sheria", dek: "A Swahili voice assistant for Kenyan data law, end to end.", stops: ["Chunking the Data Protection Act", "Answering out loud on WhatsApp", "Testing with real voice notes"] },
+  { id: "building-cozaik", num: "04", title: "Building Cozaik", dek: "A compiler that places one program across many devices, from first experiments to the published paper.", stops: ["How I am evaluating it", "Cozaik, explained", "What broke, and how I fixed it"] },
 ];
 
 export const NOW = {

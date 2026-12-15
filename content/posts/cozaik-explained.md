@@ -2,6 +2,8 @@
 title: "Cozaik, explained: where should each piece of a program run?"
 dek: "The plain-English version of our Carnegie Mellon paper on placing programs across many devices, and moving them when a device drops off."
 section: tech
+series: building-cozaik
+part: 2
 date: 2026-12-15
 topics: [Research, Distributed systems]
 cover: tech-rack

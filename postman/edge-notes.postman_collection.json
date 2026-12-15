@@ -1471,6 +1471,37 @@
           }
         }
       ]
+    },
+    {
+      "name": "Tech post: What broke while building Cozaik",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tech/cozaik-what-broke",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tech",
+            "cozaik-what-broke"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('is part 3 of Building Cozaik', () => pm.expect(pm.response.text()).to.include('Building Cozaik, part 3 of 3'));",
+              "pm.test('has all four problems', () => { const t = pm.response.text(); ['A paper with no source files','Contention that was not contention','The model and the live cluster disagreed','Failure detection that never fired'].forEach(h => pm.expect(t).to.include(h)); });",
+              "pm.test('links back to part 2', () => pm.expect(pm.response.text()).to.include('/tech/cozaik-explained'));"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

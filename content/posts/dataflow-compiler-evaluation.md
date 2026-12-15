@@ -2,6 +2,8 @@
 title: "A distributed dataflow compiler, and how I am evaluating it"
 dek: "Notes from the experiment loop: what gets measured, and what turned out not to matter."
 section: tech
+series: building-cozaik
+part: 1
 date: 2026-09-20
 topics: [Research, Distributed systems]
 cover: tech-rack
