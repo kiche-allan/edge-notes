@@ -30,7 +30,7 @@ export const NOW = {
   items: [
     { kind: "Learning", text: "Kubernetes from scratch: a three-month plan, written up as I go." },
     { kind: "Building", text: "Sauti ya Sheria, a Swahili voice-note bot on WhatsApp for questions about Kenyan data law." },
-    { kind: "Researching", text: "Multi-coordinator RL for task placement at the vehicular edge." },
+    { kind: "Researching", text: "Compiler-based approaches for optimising distributed systems: Cozaik and PRISM." },
     { kind: "Studying", text: "MSc in Data Science." },
     { kind: "Playing", text: "Come to the Altar by Elevation Worship, and Hear My Song, Lord by the Gaithers." },
     { kind: "Training", text: "Building muscle on a push-pull-legs split, five days a week." },
@@ -102,7 +102,7 @@ export const SECTION_META: Record<"tech" | "health" | "music" | "lens" | "books"
     photo: "tech-servers",
     kicker: "Tech · code and research",
     headline: "Notes from the edge of the network.",
-    lede: "Distributed systems, reinforcement learning, RAG and the builds in between. Research you can read, and some you can play with.",
+    lede: "Research on compiler-based approaches for optimising distributed systems, plus fintech, DevOps/SRE and the builds in between. Research you can read, and some you can play with.",
     about: "Research, builds, the Lab and the fail log.",
     feature: "Lab · Papers · Fail log",
     topics: ["Research", "Build log", "Kubernetes", "RAG"],

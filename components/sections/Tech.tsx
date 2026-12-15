@@ -4,7 +4,7 @@ import { getPosts } from "@/lib/posts";
 
 const HUB = [
   { href: "/lab", k: "The Lab", t: "Place the Task, Break the Network, Watch it learn" },
-  { href: "/work", k: "Papers & demos", t: "PRISM, Cozaik, Sauti ya Sheria, Compliance RAG" },
+  { href: "/work", k: "Papers & demos", t: "Cozaik, PRISM, the Python 2 to 3 study, Sauti ya Sheria" },
   { href: "/fail-log", k: "Fail log", t: "Packets that dropped" },
   { href: "/ussd", k: "USSD mode", t: "Read from a kabambe" },
 ];

@@ -151,7 +151,7 @@ export default function Home() {
           </div>
           <div className="grid-auto" style={{ gap: 16 }}>
             <Link href="/lab" className="lab-card" style={{ padding: 22, gap: 6 }}><span className="serif" style={{ fontSize: 26 }}>Place the Task</span><span className="muted" style={{ fontSize: 15 }}>Beat the scheduler on this week&apos;s round.</span></Link>
-            <Link href="/work" className="lab-card" style={{ padding: 22, gap: 6 }}><span className="serif" style={{ fontSize: 26 }}>Papers, explained</span><span className="muted" style={{ fontSize: 15 }}>PRISM and Cozaik in plain words.</span></Link>
+            <Link href="/work" className="lab-card" style={{ padding: 22, gap: 6 }}><span className="serif" style={{ fontSize: 26 }}>Papers, explained</span><span className="muted" style={{ fontSize: 15 }}>Cozaik and PRISM: recent research on compiler-based approaches for optimising distributed systems.</span></Link>
             <Link href="/fail-log" className="lab-card" style={{ padding: 22, gap: 6 }}><span className="serif" style={{ fontSize: 26 }}>Fail log</span><span className="muted" style={{ fontSize: 15 }}>Packets that dropped, and what I learned.</span></Link>
           </div>
         </div>
@@ -162,7 +162,7 @@ export default function Home() {
           <h2 className="h2 grow" style={{ flexBasis: 280, fontSize: 36 }}>Who is writing this</h2>
           <div className="stack" style={{ flex: "2 1 460px", gap: 16 }}>
             <p className="serif" style={{ margin: 0, fontSize: 24, lineHeight: 1.5 }}>
-              I&apos;m Allan, and tech is where most of my time goes. I research distributed systems and reinforcement learning, and I work in fintech and DevOps/SRE, building and running the systems people rely on. Away from the screen I&apos;m in the gym, learning songs on the guitar, out with the camera around Nairobi and paying attention to what&apos;s changing. I make content online whenever I can, and this is where all of it gets written down.
+              I&apos;m Allan, and tech is where most of my time goes. I research compiler-based approaches for optimising distributed systems, and I work in fintech and DevOps/SRE, building and running the systems people rely on. Away from the screen I&apos;m in the gym, learning songs on the guitar, out with the camera around Nairobi and paying attention to what&apos;s changing. I make content online whenever I can, and this is where all of it gets written down.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
               <Link href="/now" className="link">Now</Link>

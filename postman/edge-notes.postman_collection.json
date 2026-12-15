@@ -975,7 +975,8 @@
                   "pm.test('status is 200', () => pm.expect([200]).to.include(pm.response.code));",
                   "pm.test('shows the channel tuner', () => pm.expect(pm.response.text()).to.include('ON AIR'));",
                   "pm.test('home shows the Lens film belt', () => { const t = pm.response.text(); pm.expect(t).to.include('belt-tile'); pm.expect(t).to.include('latest-grid'); });",
-                  "pm.test('intro mentions fintech and DevOps/SRE', () => { const t = pm.response.text(); pm.expect(t).to.include('fintech and DevOps/SRE'); pm.expect(t).to.include('tech is where most of my time goes'); });"
+                  "pm.test('intro mentions fintech and DevOps/SRE', () => { const t = pm.response.text(); pm.expect(t).to.include('fintech and DevOps/SRE'); pm.expect(t).to.include('tech is where most of my time goes'); });",
+                  "pm.test('home describes the research focus', () => { const t = pm.response.text(); pm.expect(t).to.include('I research compiler-based approaches for optimising distributed systems'); pm.expect(t).to.not.include('reinforcement learning, and I work'); });"
                 ]
               }
             }
@@ -1614,6 +1615,34 @@
               "pm.test('status is 200', () => pm.response.to.have.status(200));",
               "pm.test('part 2 of the study series', () => pm.expect(pm.response.text()).to.include('The Python 2 to 3 study, part 2 of 2'));",
               "pm.test('keeps the 97 to 6 story', () => { const t = pm.response.text(); pm.expect(t).to.include('The 97 dropped to 6'); pm.expect(t).to.include('16 real bugs in 10 of 31 projects'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Research focus across the site",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/work",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "work"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Work shows the research subtitle and focus areas', () => { const t = pm.response.text(); pm.expect(t).to.include('Cozaik and PRISM: recent research on compiler-based approaches for optimising distributed systems'); pm.expect(t).to.include('Where I focus'); pm.expect(t).to.include('Fintech'); pm.expect(t).to.include('DevOps / SRE'); });"
             ]
           }
         }

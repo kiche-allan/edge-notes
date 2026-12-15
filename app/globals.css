@@ -463,3 +463,6 @@ a.book:hover { transform: translateY(-4px) rotate(-1deg); }
 .lens-strip .belt-meta { display: none; }
 a.belt-tile { display: block; cursor: pointer; }
 .lens-strip > .wrap.section { padding-bottom: 28px; }
+
+/* Work: focus areas under the heading */
+.work-focus { gap: 10px; align-items: center; flex-wrap: wrap; padding-top: 6px; }

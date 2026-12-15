@@ -11,6 +11,13 @@ export default function WorkPage() {
       <section className="wrap stack" style={{ padding: "72px 32px 40px" }}>
         <div className="kicker">Work</div>
         <h1 className="display">Papers, explained. Demos you can touch.</h1>
+        <p className="lede" style={{ margin: 0 }}>Cozaik and PRISM: recent research on compiler-based approaches for optimising distributed systems.</p>
+        <div className="row work-focus" aria-label="Where I focus">
+          <span className="kicker sm" style={{ color: "var(--muted2)" }}>Where I focus</span>
+          <span className="chip">Compilers for distributed systems</span>
+          <span className="chip">Fintech</span>
+          <span className="chip">DevOps / SRE</span>
+        </div>
       </section>
 
       <section className="wrap" style={{ paddingBottom: 72 }}>
