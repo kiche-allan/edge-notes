@@ -2,6 +2,8 @@
 title: "Python 2 to 3: the migration that took a decade, and what is still broken"
 dek: "The plain-English version of my study of 5,597 open-source projects: who moved, how they did it, and the quiet bugs left behind."
 section: tech
+series: python-migration-study
+part: 1
 date: 2026-12-15
 topics: [Research, Python]
 cover: tech-code

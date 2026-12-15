@@ -1588,6 +1588,36 @@
           }
         }
       ]
+    },
+    {
+      "name": "Tech post: scanner said 97 bugs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tech/scanner-said-97-bugs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tech",
+            "scanner-said-97-bugs"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('part 2 of the study series', () => pm.expect(pm.response.text()).to.include('The Python 2 to 3 study, part 2 of 2'));",
+              "pm.test('keeps the 97 to 6 story', () => { const t = pm.response.text(); pm.expect(t).to.include('The 97 dropped to 6'); pm.expect(t).to.include('16 real bugs in 10 of 31 projects'); });"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

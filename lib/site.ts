@@ -21,6 +21,7 @@ export const SERIES: Series[] = [
   { id: "kubernetes-from-zero", num: "02", title: "Kubernetes from zero", dek: "Three months, one cluster, every mistake written down.", stops: ["The plan", "Pods, by hand", "Networking without tears", "Storage that survives", "Helm and GitOps", "What month three taught me"] },
   { id: "building-sauti-ya-sheria", num: "03", title: "Building Sauti ya Sheria", dek: "A Swahili voice assistant for Kenyan data law, end to end.", stops: ["Chunking the Data Protection Act", "Answering out loud on WhatsApp", "Testing with real voice notes"] },
   { id: "building-cozaik", num: "04", title: "Building Cozaik", dek: "A compiler that places one program across many devices, from first experiments to the published paper.", stops: ["How I am evaluating it", "Cozaik, explained", "What broke, and how I fixed it"] },
+  { id: "python-migration-study", num: "05", title: "The Python 2 to 3 study", dek: "What 5,597 projects tell us about a decade-long migration, and how I checked my own scanner.", stops: ["The study, explained", "My scanner said 97 bugs. It had 6."] },
 ];
 
 export const NOW = {
