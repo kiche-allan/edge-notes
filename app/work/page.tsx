@@ -23,6 +23,7 @@ export default function WorkPage() {
               <div className="dim" style={{ fontSize: 14 }}>{p.meta}</div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                 {p.pdf ? <a href={p.pdf} className="btn sm"><DownloadIcon />PDF</a> : <span className="chip">PDF coming</span>}
+                {p.post && <Link href={p.post} className="btn sm soft">Read the explainer</Link>}
                 <Link href={p.lab.href} className="btn sm soft">{p.lab.label}</Link>
               </div>
             </div>

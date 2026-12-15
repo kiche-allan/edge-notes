@@ -61,12 +61,13 @@ export const PAPERS = [
   },
   {
     tag: "Research · Carnegie Mellon",
-    title: "Cozaik: a distributed dataflow compiler",
-    meta: "CMU research team · 2026 · QPF evaluation, contention detection",
+    title: "Cozaik: a compiler for optimised distributed placement",
+    meta: "Allan Kiche and Joannah Nanjekye · Carnegie Mellon University · 2026 · camera-ready",
     lab: { label: "Play Break the Network", href: "/lab#break-the-network" },
-    plain: "A compiler that takes one program and splits it across many machines. The work here is measuring it honestly, and spotting when the pieces start fighting over the same resources.",
-    why: "Distributed programs that are easier to write and easier to trust.",
-    pdf: "",
+    plain: "You write several apps as ordinary Python, say which kind of device each part needs, and Cozaik decides where every piece runs across phones, edge boxes and cloud servers. When a device drops off, it moves the stranded pieces in about a millisecond.",
+    why: "6–27% faster than constraint-only placement on small clusters and 34–71% faster on a 9-node cloud cluster, with zero constraint violations after failures.",
+    pdf: "/papers/cozaik-kiche-nanjekye-2026.pdf",
+    post: "/tech/cozaik-explained",
   },
 ];
 
