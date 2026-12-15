@@ -162,7 +162,7 @@ export default function Home() {
           <h2 className="h2 grow" style={{ flexBasis: 280, fontSize: 36 }}>Who is writing this</h2>
           <div className="stack" style={{ flex: "2 1 460px", gap: 16 }}>
             <p className="serif" style={{ margin: 0, fontSize: 24, lineHeight: 1.5 }}>
-              I&apos;m Allan. By day I research distributed systems and reinforcement learning. The rest of the time I&apos;m in the gym, learning songs on the guitar, out with the camera around Nairobi and paying attention to what&apos;s changing. This is where all of it gets written down.
+              I&apos;m Allan, and tech is where most of my time goes. I research distributed systems and reinforcement learning, and I work in fintech and DevOps/SRE, building and running the systems people rely on. Away from the screen I&apos;m in the gym, learning songs on the guitar, out with the camera around Nairobi and paying attention to what&apos;s changing. I make content online whenever I can, and this is where all of it gets written down.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
               <Link href="/now" className="link">Now</Link>
