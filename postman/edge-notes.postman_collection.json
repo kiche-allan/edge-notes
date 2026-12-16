@@ -1731,6 +1731,97 @@
           }
         }
       ]
+    },
+    {
+      "name": "Perf: fonts are self-hosted",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": ""
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('no Google Fonts request', () => pm.expect(pm.response.text()).to.not.include('fonts.googleapis.com'));",
+              "pm.test('fonts preloaded from our own origin', () => pm.expect(pm.response.text()).to.match(/rel=\"preload\"[^>]+\\/_next\\/static\\/media\\/[^\"]+\\.woff2/));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Perf: channel topic links still work (filtered in the browser)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tech?topic=Research",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tech"
+          ],
+          "query": [
+            {
+              "key": "topic",
+              "value": "Research"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('rows carry topics for the client filter', () => pm.expect(pm.response.text()).to.include('data-topics'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Perf: post pages are prerendered",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tech/cozaik-explained",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tech",
+            "cozaik-explained"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('served from the static cache', () => pm.expect(pm.response.headers.get('x-nextjs-prerender') || pm.response.headers.get('x-vercel-cache') || '').to.not.equal(''));",
+              "pm.test('cover has a responsive srcset', () => pm.expect(pm.response.text()).to.match(/srcSet=\"[^\"]+ 640w/i));"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -5,12 +5,10 @@ import { SECTION_META } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Signals", description: SECTION_META.signals.lede };
 
-type Props = { searchParams: Promise<{ topic?: string }> };
 
-export default async function SignalsPage({ searchParams }: Props) {
-  const { topic } = await searchParams;
+export default function SignalsPage() {
   return (
-    <SectionPage lane="signals" topic={topic}>
+    <SectionPage lane="signals">
       <SignalsModule />
     </SectionPage>
   );

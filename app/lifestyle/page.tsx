@@ -5,12 +5,10 @@ import { SECTION_META } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Lifestyle", description: SECTION_META.lifestyle.lede };
 
-type Props = { searchParams: Promise<{ topic?: string }> };
 
-export default async function LifestylePage({ searchParams }: Props) {
-  const { topic } = await searchParams;
+export default function LifestylePage() {
   return (
-    <SectionPage lane="lifestyle" topic={topic}>
+    <SectionPage lane="lifestyle">
       <LifestyleModule />
     </SectionPage>
   );

@@ -13,9 +13,8 @@ type Props = {
   readMinutes: number;
   en: Body;
   sw?: Body;
-  startLang: "en" | "sw";
   hops: { place: string; what: string }[];
-  cover?: { src: string; alt: string; credit: string };
+  cover?: { src: string; srcSet?: string; alt: string; credit: string };
   source?: { title: string; author: string; url: string };
 };
 
@@ -24,8 +23,8 @@ const T = {
   sw: { read: "dakika za kusoma", save: "Hifadhi kwa nje ya mtandao", saved: "Imehifadhiwa nje ya mtandao", ask: "Uliza kuhusu makala hii", show: "Onyesha maoni", hide: "Ficha maoni", trace: "Njia ya pakiti ya makala hii", you: "Wewe", from: "ms kutoka Nairobi", readers: "Imesomwa" },
 };
 
-export default function PostReader({ slug, channelHref, path, kicker, date, readMinutes, en, sw, startLang, hops, cover, source }: Props) {
-  const [lang, setLang] = useState<"en" | "sw">(startLang);
+export default function PostReader({ slug, channelHref, path, kicker, date, readMinutes, en, sw, hops, cover, source }: Props) {
+  const [lang, setLang] = useState<"en" | "sw">("en");
   const [saved, setSaved] = useState(false);
   const [ping, setPing] = useState<number | null>(null);
   const articleRef = useRef<HTMLDivElement>(null);
@@ -33,6 +32,8 @@ export default function PostReader({ slug, channelHref, path, kicker, date, read
   const body = lang === "sw" && sw ? sw : en;
 
   useEffect(() => {
+    // ?lang=sw is read here, in the browser, so the page itself can stay static.
+    if (sw && new URLSearchParams(location.search).get("lang") === "sw") setLang("sw");
     // Round trip to the server in Nairobi-time: the reader's own "hop".
     const start = performance.now();
     fetch("/api/health", { cache: "no-store" }).then(() => setPing(Math.round(performance.now() - start))).catch(() => {});
@@ -70,7 +71,7 @@ export default function PostReader({ slug, channelHref, path, kicker, date, read
         <div className="article-col">
         {cover && (
           <figure className="post-cover">
-            <img src={cover.src} alt={cover.alt} />
+            <img src={cover.src} srcSet={cover.srcSet} sizes="(max-width: 760px) 100vw, 720px" alt={cover.alt} fetchPriority="high" decoding="async" width={1600} height={900} />
             <figcaption><a href="https://unsplash.com/?utm_source=edge_notes&utm_medium=referral" target="_blank" rel="noreferrer">{cover.credit}</a></figcaption>
           </figure>
         )}

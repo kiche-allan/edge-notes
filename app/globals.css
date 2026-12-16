@@ -26,8 +26,8 @@
   --night-muted: #D9CFBC;
   --night-dim: #BFB5A2;
   --glow: #E58A6C;
-  --serif: "Newsreader", Georgia, serif;
-  --sans: "Hanken Grotesk", system-ui, sans-serif;
+  --serif: var(--font-serif), Georgia, serif;
+  --sans: var(--font-sans), system-ui, sans-serif;
   color-scheme: light;
 }
 
@@ -130,7 +130,7 @@ button, input, textarea { font: inherit; }
 .hero > div { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 26px; }
 .hero figure { flex: 1 1 400px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .hero .alt-ways { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); }
-.caption { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--muted2); }
+.caption { font-family: var(--font-serif-italic), Georgia, serif; font-style: italic; font-size: 15px; color: var(--muted2); }
 .net-node { cursor: pointer; }
 .net-node:hover text:first-of-type { fill: var(--accent); }
 
@@ -219,7 +219,7 @@ textarea.field { padding: 14px 16px; min-height: 100px; font-size: 16px; font-fa
 
 /* ussd phone */
 .phone { flex: 0 1 340px; min-width: 0; margin: 0 auto; background: #1F1A14; border-radius: 44px 44px 56px 56px; padding: 28px 26px 34px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 30px 60px -30px rgba(31, 26, 20, 0.6); }
-.screen { background: #B9C79A; border: 6px solid #2A241C; border-radius: 8px; height: 260px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; color: #1C2410; font-family: "VT323", ui-monospace, monospace; }
+.screen { background: #B9C79A; border: 6px solid #2A241C; border-radius: 8px; height: 260px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; color: #1C2410; font-family: var(--font-pixel), ui-monospace, monospace; }
 .screen pre { margin: 0; font: inherit; font-size: 22px; line-height: 1.18; white-space: pre-wrap; }
 .screen input { background: transparent; border: 0; border-bottom: 1px dashed #5B6B3E; color: #1C2410; font: inherit; font-size: 22px; width: 100%; outline: none; }
 .keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -320,7 +320,7 @@ textarea.field { padding: 14px 16px; min-height: 100px; font-size: 16px; font-fa
 .station:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(31,26,20,.12); }
 .station.on { outline-color: var(--sec); }
 .station .freq { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; opacity: .75; }
-.station .name { font-family: 'Newsreader', serif; font-size: 40px; line-height: 1; }
+.station .name { font-family: var(--serif); font-size: 40px; line-height: 1; }
 .station .line { font-size: 14px; opacity: .85; line-height: 1.4; }
 .station .peek { margin-top: auto; align-self: flex-start; font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 999px; }
 .station .onair { position: absolute; top: 18px; right: 18px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; padding: 3px 8px; border-radius: 999px; background: var(--accent); color: #FBF7EE; }
@@ -336,7 +336,7 @@ textarea.field { padding: 14px 16px; min-height: 100px; font-size: 16px; font-fa
 .station.ink .peek { background: #D3E2E0; color: #2F5D62; }
 .tuner-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
 .feature { border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 340px; box-sizing: border-box; }
-.feature .fname { font-family: 'Newsreader', serif; font-size: 52px; line-height: 1; }
+.feature .fname { font-family: var(--serif); font-size: 52px; line-height: 1; }
 .feature.cream { background: var(--card); border: 1px solid var(--rule); color: var(--ink); }
 .feature.cream .fname { color: var(--sec); }
 .feature.solid, .feature.photo, .feature.ink { color: #F2EDE3; }
@@ -344,10 +344,10 @@ textarea.field { padding: 14px 16px; min-height: 100px; font-size: 16px; font-fa
 .feature.ink { background: #1F1A14; }
 .feature-tiles { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .feature-tiles > span { background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; }
-.feature-tiles b { font-family: 'Newsreader', serif; font-weight: 500; font-size: 22px; color: var(--accent); }
+.feature-tiles b { font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--accent); }
 .feature-tiles small { font-size: 13px; color: var(--muted2); }
 .fchip { font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(242,237,227,.4); }
-.fchord { flex: 1; text-align: center; font-family: 'Newsreader', serif; font-size: 26px; padding: 12px 0; border-radius: 10px; background: color-mix(in srgb, var(--plum) 14%, transparent); color: var(--plum); }
+.fchord { flex: 1; text-align: center; font-family: var(--serif); font-size: 26px; padding: 12px 0; border-radius: 10px; background: color-mix(in srgb, var(--plum) 14%, transparent); color: var(--plum); }
 .fday { font-size: 14px; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--ochre) 14%, transparent); }
 .fbadge { font-size: 13px; background: rgba(18,17,15,.55); padding: 4px 10px; border-radius: 999px; }
 .tuner-posts { background: color-mix(in srgb, var(--sec) 10%, var(--bg)); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; min-width: 0; }
@@ -371,7 +371,7 @@ textarea.field { padding: 14px 16px; min-height: 100px; font-size: 16px; font-fa
 @media (max-width: 640px) { .post-row-img { flex-basis: 100%; width: 100%; aspect-ratio: 16 / 9; order: -1; } }
 .post-card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; background: var(--panel); }
 .post-cover { margin: 8px 0 28px; }
-.post-cover img { width: 100%; aspect-ratio: 16 / 9; max-height: 520px; object-fit: cover; border-radius: 8px; display: block; background: var(--panel); }
+.post-cover img { width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 520px; object-fit: cover; border-radius: 8px; display: block; background: var(--panel); }
 .post-cover figcaption, .photo-credit { font-size: 12px; color: var(--muted2); padding-top: 6px; }
 .post-cover figcaption a, .photo-credit a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); }
 .source-box { border-left: 3px solid var(--accent); background: var(--card); padding: 14px 18px; border-radius: 0 8px 8px 0; display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
@@ -404,7 +404,7 @@ a.book:hover { transform: translateY(-4px) rotate(-1deg); }
 .book-chip { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--books); background: transparent; color: var(--books); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .book-chip[aria-pressed="true"] { background: var(--books); color: var(--bg); }
 .review-card { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 40px; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; }
-.verdict { margin: 0; border-left: 3px solid var(--books); padding: 6px 0 6px 18px; font-family: var(--serif); font-size: 22px; line-height: 1.4; font-style: italic; }
+.verdict { margin: 0; border-left: 3px solid var(--books); padding: 6px 0 6px 18px; font-family: var(--serif); font-size: 22px; line-height: 1.4; font-style: italic; font-family: var(--font-serif-italic), Georgia, serif; }
 .review-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .review-trio > div { background: var(--panel); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
 .review-trio strong { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
@@ -466,3 +466,7 @@ a.belt-tile { display: block; cursor: pointer; }
 
 /* Work: focus areas under the heading */
 .work-focus { gap: 10px; align-items: center; flex-wrap: wrap; padding-top: 6px; }
+
+/* Italic serif lives in its own lazily loaded face (see app/fonts.ts) */
+:where(.serif, .display, .h2, .h3, h1, h2, h3, blockquote) :where(em, i) { font-family: var(--font-serif-italic), Georgia, serif; }
+.serif[style*="italic"] { font-family: var(--font-serif-italic), Georgia, serif; }

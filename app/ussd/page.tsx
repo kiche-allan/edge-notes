@@ -13,7 +13,7 @@ export default function UssdPage() {
         <p className="lede" style={{ fontSize: 19 }}>No smartphone, no data bundle. Dial the code, pick a number, and get the note. The same way you check M-Pesa.</p>
         <div className="card" style={{ border: "2px solid var(--ink)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 20px" }}>
           <span className="kicker sm" style={{ color: "var(--muted2)" }}>Dial</span>
-          <span style={{ fontFamily: "VT323, monospace", fontSize: 40, lineHeight: 1 }}>{SITE.ussdCode}</span>
+          <span style={{ fontFamily: "var(--font-pixel), monospace", fontSize: 40, lineHeight: 1 }}>{SITE.ussdCode}</span>
           <span className="dim" style={{ fontSize: 14 }}>Safaricom · Airtel · Telkom</span>
         </div>
         <ol style={{ margin: 0, padding: 0, listStyle: "none" }}>

@@ -66,6 +66,12 @@ export function photoUrl(key: PhotoKey, w = 1200): string {
   return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
 }
 
+/** Responsive srcset so phones download a small file and big screens a sharp one. */
+export function photoSrcSet(key: PhotoKey, widths: number[]): string | undefined {
+  if (PHOTOS[key].id.startsWith("/")) return undefined;
+  return widths.map((w) => `${photoUrl(key, w)} ${w}w`).join(", ");
+}
+
 /** CSS background with an optional dark shade so text on top stays readable. */
 export function photoBg(key: PhotoKey, w = 1200, shade = 0): string {
   const img = `center/cover no-repeat url("${photoUrl(key, w)}")`;

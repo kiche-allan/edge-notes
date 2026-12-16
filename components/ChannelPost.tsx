@@ -2,11 +2,12 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import PostReader from "@/components/PostReader";
-import { credit, PHOTOS, photoUrl } from "@/lib/photos";
+import { credit, PHOTOS, photoSrcSet, photoUrl } from "@/lib/photos";
 import { getPost, getPosts, laneOf, formatDate, postUrl, type Lane } from "@/lib/posts";
 import { SERIES } from "@/lib/site";
 
-export type PostRouteProps = { params: Promise<{ slug: string }>; searchParams: Promise<{ lang?: string }> };
+// No searchParams here: reading them would make every post render on demand instead of being static.
+export type PostRouteProps = { params: Promise<{ slug: string }> };
 
 /** Static params for one channel: only that channel's posts get a page under it. */
 export function paramsFor(lane: Lane) {
@@ -19,9 +20,8 @@ export async function metadataFor(lane: Lane, { params }: PostRouteProps): Promi
 }
 
 /** Renders a post, but only under its own channel. /health/<tech-post> is a 404. */
-export async function ChannelPost({ lane, params, searchParams }: PostRouteProps & { lane: Lane }) {
+export async function ChannelPost({ lane, params }: PostRouteProps & { lane: Lane }) {
   const { slug } = await params;
-  const { lang } = await searchParams;
   const post = getPost(slug);
   if (!post || post.lane !== lane) notFound();
 
@@ -46,9 +46,8 @@ export async function ChannelPost({ lane, params, searchParams }: PostRouteProps
         readMinutes={post.readMinutes}
         en={{ title: post.title, dek: post.dek, html: post.html }}
         sw={post.sw}
-        startLang={lang === "sw" && post.sw ? "sw" : "en"}
         hops={post.hops}
-        cover={post.cover ? { src: photoUrl(post.cover, 1600), alt: PHOTOS[post.cover].alt, credit: credit(post.cover) } : undefined}
+        cover={post.cover ? { src: photoUrl(post.cover, 1600), srcSet: photoSrcSet(post.cover, [640, 960, 1280, 1600]), alt: PHOTOS[post.cover].alt, credit: credit(post.cover) } : undefined}
         source={post.source}
       />
       {(prev || next) && (
