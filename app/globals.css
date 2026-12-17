@@ -505,3 +505,22 @@ a.belt-tile { display: block; cursor: pointer; }
   .prose ol, .prose ul { padding-left: 1.2em; }
   .meta-row { flex-wrap: wrap; row-gap: 8px; }
 }
+
+/* Bar charts inside posts (HTML, so text stays readable on phones) */
+.prose .chart { margin: 28px 0; padding: 18px 20px 14px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; }
+.prose .chart figcaption { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; }
+.prose .chart figcaption strong { font: 600 19px/1.25 var(--serif); }
+.prose .chart figcaption span, .prose .chart small { font: 13px/1.4 var(--sans); color: var(--muted2); }
+.prose .chart small { display: block; margin-top: 12px; }
+.prose .bars { display: flex; flex-direction: column; gap: 10px; }
+.prose .bar-row { display: grid; grid-template-columns: 150px 1fr 120px; align-items: center; gap: 12px; font: 14px/1.2 var(--sans); }
+.prose .bar-track { position: relative; height: 18px; border-radius: 3px; background: color-mix(in srgb, var(--rule) 55%, transparent); overflow: hidden; }
+.prose .bar-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 3px; }
+.prose .bar-track.diverge { background: transparent; }
+.prose .bar-track.diverge::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted2); }
+.prose .bar-val { font-weight: 600; font-size: 13px; }
+@media (max-width: 640px) {
+  .prose .chart { padding: 14px 14px 12px; }
+  .prose .bar-row { grid-template-columns: 1fr auto; grid-template-areas: "name val" "track track"; row-gap: 4px; }
+  .prose .bar-name { grid-area: name; } .prose .bar-val { grid-area: val; } .prose .bar-track { grid-area: track; }
+}

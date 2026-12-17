@@ -1884,6 +1884,64 @@
           }
         }
       ]
+    },
+    {
+      "name": "Fintech post: bank staff productivity",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tech/kenya-banks-staff-productivity-2025",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tech",
+            "kenya-banks-staff-productivity-2025"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('three bar charts render', () => pm.expect((pm.response.text().match(/<figure class=\"chart\"/g)||[]).length).to.equal(3));",
+              "pm.test('key verified figures', () => { const t = pm.response.text(); ['KES 41.8 million','14,757','942','13,370'].forEach(x => pm.expect(t).to.include(x)); });",
+              "pm.test('sources listed', () => pm.expect(pm.response.text()).to.include('centralbank.go.ke'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tech has a Fintech topic",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tech",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tech"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Fintech chip', () => pm.expect(pm.response.text()).to.include('topic=Fintech'));"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

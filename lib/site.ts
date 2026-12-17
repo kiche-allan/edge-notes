@@ -105,7 +105,7 @@ export const SECTION_META: Record<"tech" | "health" | "music" | "lens" | "books"
     lede: "Research on compiler-based approaches for optimising distributed systems, plus fintech, DevOps/SRE and the builds in between. Research you can read, and some you can play with.",
     about: "Research, builds, the Lab and the fail log.",
     feature: "Lab · Papers · Fail log",
-    topics: ["Research", "Build log", "Kubernetes", "RAG"],
+    topics: ["Research", "Fintech", "Build log", "Kubernetes", "RAG"],
   },
   health: {
     photo: "gym-bench",
