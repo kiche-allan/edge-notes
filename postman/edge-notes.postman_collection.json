@@ -1847,7 +1847,8 @@
             "exec": [
               "pm.test('status is 200', () => pm.response.to.have.status(200));",
               "pm.test('all 20 ideas present', () => { const t = pm.response.text(); for (let i = 1; i <= 20; i++) pm.expect(t).to.match(new RegExp('<h3[^>]*>' + i + '\\\\. ')); });",
-              "pm.test('in the Lifestyle channel', () => pm.expect(pm.response.text()).to.include('class=\"kicker\" href=\"/lifestyle\"'));"
+              "pm.test('in the Lifestyle channel', () => pm.expect(pm.response.text()).to.include('class=\"kicker\" href=\"/lifestyle\"'));",
+              "pm.test('card format: The idea + What it teaches, no In practice', () => { const t = pm.response.text(); pm.expect((t.match(/What it teaches/g)||[]).length).to.be.at.least(20); pm.expect(t).to.not.include('In practice'); pm.expect(t).to.include('Practise gratitude.'); });"
             ]
           }
         }

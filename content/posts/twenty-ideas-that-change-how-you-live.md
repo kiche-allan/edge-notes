@@ -1,148 +1,246 @@
 ---
 title: "20 ideas that quietly change how you live"
-dek: "From neuroplasticity to opportunity cost: the research behind better habits, better decisions and a calmer life, and how I use each one in Nairobi."
+dek: "Twenty ideas from psychology, economics and brain science, each with what it teaches and the research behind it."
 section: lifestyle
 date: 2026-12-16
-topics: [Routines, Nairobi]
+topics: [Routines]
 cover: mist-sun
 ---
 
-Most of what changes a life isn't dramatic. It's a handful of ideas that, once you understand them, make you see your days differently. Here are twenty I keep coming back to, grouped by what they help with, each with the research behind it and what it looks like in practice.
-
-## Part 1: How you grow
+Twenty ideas I keep coming back to. Each one has the idea itself, three things it teaches, and the research behind it.
 
 ### 1. Neuroplasticity
 
-Your brain keeps rewiring itself for as long as you live. Whatever you repeat gets easier and stronger. The classic study is of London taxi drivers: years of memorising the city's streets measurably grew the part of the brain that handles navigation (Maguire et al., 2000).
+**The idea.** Your brain keeps changing your whole life. Whatever you do again and again gets easier and stronger, so your daily habits shape who you become.
 
-**In practice:** practise little and often. Twenty minutes of guitar every evening beats three hours once a week. And watch what you repeat without thinking, because bad habits get wired in the same way good ones do. It gets slower with age, but it never stops.
+**What it teaches**
 
-### 2. Deliberate practice
+1. **Repeat what you want to get good at.** Your brain builds skills through repetition, so practise often, even in small amounts.
+2. **Choose your habits on purpose.** Bad habits get stronger the same way good ones do, so pay attention to what you repeat without thinking.
+3. **Keep learning at any age.** Learning gets slower as you get older, but it doesn't stop. You can still build new skills.
 
-Hours alone don't make you good. Experts practise on purpose: they work on their weak spots, at a level slightly too hard for them, with fast feedback (Ericsson et al., 1993).
+*Study: Maguire et al. (2000), London taxi drivers.*
 
-**In practice:** don't keep playing the songs you already know. Pick the bar you keep fumbling, slow it down, and record yourself so you hear the mistake straight away.
+### 2. Game theory
 
-### 3. The science of habits
+**The idea.** Your results often depend on what other people decide, not only on you. Game theory teaches you to think about their choices before you make yours.
 
-A habit is something your brain runs automatically after a cue, so it stops needing willpower. New habits take around two months to feel automatic, not the famous 21 days. Missing a single day barely matters.
+**What it teaches**
 
-**In practice:** attach the new habit to something you already do every day. For example, stretch straight after brushing your teeth. If you miss a day, just carry on the next.
+1. **Think about how others will react.** Before you decide, ask what the other side will do in response, and plan for it.
+2. **Start friendly, but stand up for yourself.** Cooperate first, answer kindness with kindness, and react quickly when someone takes advantage of you.
+3. **Think long term.** With people you'll deal with again and again, being honest and reliable brings more than a quick win.
 
-### 4. Compound interest
+### 3. Behavioural economics
 
-Growth that builds on earlier growth looks slow at first, then speeds up sharply. It works for skills, health and relationships as much as for money.
+**The idea.** People don't always make logical choices. Defaults, wording and small details push our decisions, often without us noticing.
 
-**In practice:** start early, value small gains, and don't quit in the flat part of the curve. A little put into a SACCO every month looks like nothing in year one and like a lot in year ten. Learning is the same.
+**What it teaches**
 
-### 5. How exercise changes your brain
+1. **Make the good choice the easy one.** People usually go with whatever is easiest or already set, so set up your life so the right choice takes the least effort.
+2. **Check your defaults.** Look at what you keep doing just because it's already set, and ask if you'd still choose it today.
+3. **Look past the wording.** The same facts can sound good or bad depending on how they're said, so rephrase a choice before you decide.
 
-Exercise isn't only for your body. Regular aerobic exercise can grow the hippocampus, the part of the brain that handles memory, even later in life (Erickson et al., 2011). A single workout lifts mood and focus for a while afterwards.
+*Studies: Johnson & Goldstein (2003), McNeil et al. (1982).*
 
-**In practice:** train before demanding work, not after. And pick something you enjoy, because the exercise that works is the one you keep doing.
+### 4. Cognitive biases
 
-## Part 2: How your mind tricks you
+**The idea.** Your brain uses mental shortcuts to decide quickly. They save time, but they also lead to predictable mistakes in how you think and choose.
 
-### 6. Cognitive biases
+**What it teaches**
 
-Your brain takes shortcuts to decide quickly. They save time, but they produce predictable mistakes. The biggest is noticing what agrees with you and ignoring the rest. And everyone sees bias in others more easily than in themselves (Pronin et al., 2002).
+1. **Look for the other side.** You notice information that agrees with you and ignore the rest, so search for the best reasons you might be wrong.
+2. **Assume you're biased too.** Everyone sees biases in others more easily than in themselves, so don't think you're the exception.
+3. **Slow down on big decisions.** Shortcuts take over when you're rushed, tired or emotional, so make important choices when you're calm.
 
-**In practice:** before a big decision, look for the best case against your view. Make important choices when you're calm, not rushed, tired or angry.
+*Studies: Pronin et al. (2002), Kahneman, Thinking, Fast and Slow (2011).*
 
-### 7. Behavioural economics
+### 5. The science of habits
 
-People don't always choose logically. Defaults, wording and small details push decisions, often without us noticing. Countries where organ donation is the default have far higher sign-up rates than countries where you have to opt in (Johnson & Goldstein, 2003).
+**The idea.** A habit is an action your brain runs automatically after a cue. Once something becomes a habit, it stops needing willpower.
 
-**In practice:** make the good choice the easy one. Keep fruit on the table, not biscuits. Look at what you do only because it was already set up, like that subscription you forgot you pay for, and ask whether you'd still choose it today.
+**What it teaches**
 
-### 8. Loss aversion
+1. **Be patient.** New habits usually take around two months to feel automatic, not 21 days, so don't give up early.
+2. **Don't let one missed day stop you.** Missing a day barely affects a habit. What matters is getting back to it the next day.
+3. **Attach it to something you already do.** A habit forms faster when it follows the same cue every time, like a fixed part of your day.
 
-Losing something feels about twice as bad as gaining the same thing feels good (Kahneman & Tversky, 1979). So we avoid risks worth taking, and we stay put when we should move.
+### 6. The science of sleep
 
-**In practice:** when you're avoiding something only because you might lose, ask what you could gain. Remember that staying the same has a cost too. And be wary of "offer ends today": sellers use fear of missing out to rush you.
+**The idea.** Sleep is when your brain stores what you learned and recovers. Without enough of it, your memory, focus and decisions all get worse.
+
+**What it teaches**
+
+1. **Protect your sleep when you're learning.** Your brain stores new skills and information while you sleep, so cutting sleep wastes part of your effort.
+2. **Don't make big decisions exhausted.** Being very tired affects your judgement in a similar way to being a little drunk.
+3. **Keep a regular schedule.** Sleeping in at weekends doesn't make up for short nights during the week. A steady bedtime works better.
+
+*Studies: Williamson & Feyer (2000), Depner et al. (2019).*
+
+### 7. How exercise changes your brain
+
+**The idea.** Exercise changes your brain as well as your body. It helps your memory, mood and focus, and it protects your brain as you age.
+
+**What it teaches**
+
+1. **Move regularly.** Regular exercise can grow the part of your brain that handles memory, even later in life.
+2. **Exercise before important work.** Even one workout can improve your mood and focus for a while afterwards.
+3. **Pick something you enjoy.** The benefits come from doing it often, so the best exercise is the one you'll keep doing.
+
+*Studies: Erickson et al. (2011), Basso & Suzuki (2017).*
+
+### 8. Compound interest
+
+**The idea.** Compounding means growth builds on top of earlier growth. Progress looks slow at first, then speeds up a lot, and it works for skills and habits as well as money.
+
+**What it teaches**
+
+1. **Value small improvements.** Small gains repeated over a long time add up to far more than they seem to at the start.
+2. **Start as early as you can.** Time is what makes compounding powerful, so the earlier you start, the bigger the result.
+3. **Don't quit too soon.** Most of the reward comes near the end, so people who stop early miss the part where growth speeds up.
+
+*Based on the maths of compound growth and the rule of 72.*
 
 ### 9. The spotlight effect
 
-You feel as if everyone notices your looks and your mistakes. In reality people notice far less, because they're busy thinking about themselves. In one study, students made to wear an embarrassing T-shirt guessed that half the room noticed. About a quarter actually did (Gilovich et al., 2000).
+**The idea.** You feel like people notice your looks and mistakes all the time. In reality they notice much less, because they're busy thinking about themselves.
 
-**In practice:** worry less about being judged, and try the thing anyway. Ask the question in the meeting. Sing at the open mic.
+**What it teaches**
 
-### 10. The hedonic treadmill
+1. **Worry less about being judged.** People pay far less attention to you than you think. Most of the attention you imagine isn't really there.
+2. **Remember everyone is focused on themselves.** Other people are thinking about their own looks, words and mistakes, not yours.
+3. **Try things anyway.** People judge your mistakes less harshly than you expect, so the fear of looking bad shouldn't stop you.
 
-People get used to good and bad changes surprisingly fast. The new phone, the promotion, the bigger house: the happiness fades and you're back where you started.
+*Studies: Gilovich et al. (2000), Savitsky et al. (2001), Cornell.*
 
-**In practice:** don't expect one thing to make you happy forever. Experiences and time with people keep paying out longer than possessions. Regular gratitude helps you notice what you already have.
+### 10. Loss aversion
 
-## Part 3: How you decide
+**The idea.** Losing something feels about twice as bad as gaining the same thing feels good. Because of this, people often avoid risks that are worth taking.
 
-### 11. Game theory
+**What it teaches**
 
-Your results often depend on what others decide, not just on you. The strategy that does well again and again in experiments is simple: start friendly, return kindness with kindness, and react quickly when someone takes advantage.
+1. **Notice when fear of losing decides for you.** If you're avoiding something only because you might lose, ask what you could gain too.
+2. **Count the cost of staying the same.** Not changing has a cost too, even when it feels safer.
+3. **Be careful with urgency.** Sellers use the fear of missing out to rush you, so ask if you'd still want it without the pressure.
 
-**In practice:** before you decide, ask how the other side will respond. With people you'll deal with for years (colleagues, landlords, clients), honesty and reliability beat a quick win.
+*Studies: Kahneman & Tversky (1979, 1992).*
 
-### 12. Probability
+### 11. The hedonic treadmill
 
-Few things are certain; most are only more or less likely. Thinking in odds helps you choose better and judge yourself more fairly (Annie Duke, *Thinking in Bets*).
+**The idea.** People get used to good and bad changes surprisingly fast. After a while, a new thing stops feeling special and your happiness goes back to where it was.
 
-**In practice:** a small chance of success becomes likely if you try many times, so send the tenth job application. Judge a decision by what you knew when you made it, not only by how it turned out. And start from how things usually go for most people, then adjust for your situation.
+**What it teaches**
 
-### 13. Systems thinking
+1. **Don't expect one thing to make you happy forever.** The happiness from a new purchase or achievement fades as it becomes normal.
+2. **Spend on experiences and time with people.** Experiences and relationships tend to keep making you happy longer than things do.
+3. **Practise gratitude.** Regularly noticing what you already have helps it feel new and valuable again.
 
-Everything is connected. Changing one part affects others, often later (Donella Meadows, *Thinking in Systems*).
+*Studies: Brickman et al. (1978), Van Boven & Gilovich (2003), Seligman et al. (2005).*
 
-**In practice:** look for loops, where results feed back into their causes, and strengthen the ones that help you. Fix the cause, not the symptom. And expect delays: give a change time before deciding it doesn't work.
+### 12. The psychology of regret
 
-### 14. Opportunity cost
+**The idea.** Regret is the pain of thinking about what could have been. Over a lifetime, people regret the things they didn't do more than the things they did.
 
-The real cost of anything is what you give up to get it. Every yes is a no to something else.
+**What it teaches**
 
-**In practice:** before saying yes, ask what else you could do with the same time or money. You can earn money back; you can't earn time back.
+1. **Take the chance.** Failing usually hurts less in the long run than wondering what would have happened if you had tried.
+2. **Learn from your regrets.** Your regrets show what you care about most, so use them to guide your next steps, not to punish yourself.
+3. **Think long term.** Before a big decision, imagine looking back on it years from now and pick the choice you'd be proud of.
 
-### 15. The psychology of regret
+*Studies: Gilovich & Medvec (1995), Daniel Pink's World Regret Survey (2022).*
 
-Over a lifetime, people regret what they didn't do more than what they did (Gilovich & Medvec, 1995). Failing usually hurts less in the long run than wondering.
+### 13. The Harvard happiness study
 
-**In practice:** take the chance. Use regrets as a guide to what you care about, not a stick to beat yourself with. Before a big decision, imagine looking back at it in ten years and pick the choice you'd be proud of.
+**The idea.** Harvard has followed the same people for over 85 years to learn what makes a good life. The clearest answer was close relationships, more than money or fame.
 
-## Part 4: How you live with people
+**What it teaches**
 
-### 16. The Harvard happiness study
+1. **Make time for your people.** Good relationships make people happier and healthier, and loneliness does the opposite.
+2. **Look after relationships early.** People with good relationships in middle age tend to be healthier when they're old.
+3. **Focus on quality, not quantity.** A few people you can rely on matter more than having lots of friends.
 
-Harvard has followed the same people for more than 85 years to find out what makes a good life. The clearest answer is close relationships, more than money or fame (Robert Waldinger, Harvard Study of Adult Development).
+*Study: Harvard Study of Adult Development (1938–today), Robert Waldinger.*
 
-**In practice:** make time for people, and look after relationships early. A few friends you can call at 2 am matter more than many contacts.
+### 14. Deliberate practice
 
-### 17. The psychology of influence
+**The idea.** Experts don't get great just by putting in hours. They practise on purpose: working on their weak spots, with clear goals and quick feedback.
 
-People say yes for predictable reasons: returning favours, following what others do, trusting authority, liking the person who asks, wanting what's scarce, staying consistent, and feeling part of a group (Robert Cialdini, *Influence*).
+**What it teaches**
 
-**In practice:** give before you ask, and show proof instead of promising. Use these principles honestly, and learn to spot when someone uses them on you, like the "only two left" sign.
+1. **Don't just repeat what you already know.** Doing the same thing over and over keeps you at the same level.
+2. **Practise just above your current level.** Work on things that feel a bit too hard. That's where real improvement happens.
+3. **Get feedback fast.** Find a way to see your mistakes quickly, so you fix them instead of repeating them.
 
-### 18. The science of motivation
+*Studies: Ericsson et al. (1993), Ericsson & Pool, Peak (2016).*
 
-Motivation isn't something you wait for. It grows when you see progress, have some control over your work, and feel connected to others (Deci & Ryan's self-determination theory). Small wins are one of the strongest things that keep people going (Amabile & Kramer, 2011).
+### 15. Probability
 
-**In practice:** track your progress, however small. Start before you feel ready, because motivation often comes after you begin.
+**The idea.** Most things in life aren't certain; they're only more or less likely. Thinking in odds helps you make better choices and judge yourself more fairly.
 
-## Part 5: How you recover
+**What it teaches**
 
-### 19. The science of sleep
+1. **Take more chances.** Even a small chance of success becomes likely when you try many times.
+2. **Judge the decision, not the result.** A good decision can still end badly because of luck, so ask if it made sense with what you knew at the time.
+3. **Start from what usually happens.** Before guessing your chances, look at how things usually turn out for others, then adjust for your situation.
 
-Sleep is when your brain stores what you learned and recovers. Staying awake for 17 to 19 hours slows you down about as much as being slightly over the drink-driving limit (Williamson & Feyer, 2000). And sleeping in at the weekend doesn't make up for short nights during the week (Depner et al., 2019).
+*Book: Annie Duke, Thinking in Bets (2018).*
 
-**In practice:** protect your sleep when you're learning something hard. Don't make big decisions exhausted. Keep a steady bedtime, even on weekends.
+### 16. Systems thinking
+
+**The idea.** Everything is connected, so changing one part affects other parts, often later. Systems thinking means looking at the whole picture instead of one piece.
+
+**What it teaches**
+
+1. **Look for loops.** Results often feed back into what caused them and make it grow or shrink over time, so strengthen the loops that help you.
+2. **Fix the cause, not the symptom.** Quick fixes can create new problems later, so find what keeps causing the issue.
+3. **Expect delays.** Results often show up long after the effort, so give a change time before deciding it doesn't work.
+
+*Book: Donella Meadows, Thinking in Systems (2008).*
+
+### 17. The science of motivation
+
+**The idea.** Motivation isn't something you wait for. It grows when you see progress, have control over your work and feel connected to others.
+
+**What it teaches**
+
+1. **Notice your progress.** Seeing yourself move forward, even a little, is one of the strongest things that keeps people going.
+2. **Get the three basics right.** People stay motivated when they have a say in what they do, feel themselves improving and have people around them.
+3. **Start before you feel ready.** Motivation often comes after you begin, so start small instead of waiting to feel like it.
+
+*Studies: Amabile & Kramer (2011), Deci & Ryan's self-determination theory.*
+
+### 18. The psychology of influence
+
+**The idea.** People say yes for predictable reasons, like wanting to return a favour or doing what others do. Knowing them helps you persuade honestly and notice when they're used on you.
+
+**What it teaches**
+
+1. **Give before you ask.** People feel they should return favours, so help others first.
+2. **Show proof.** When people are unsure, they copy others like them, so real results convince more than promises.
+3. **Learn the seven principles.** Reciprocity, commitment, social proof, authority, liking, scarcity and unity. Use them honestly and spot them when they're used on you.
+
+*Studies: Cialdini, Influence (1984, 2021), Strohmetz et al. (2002).*
+
+### 19. Opportunity cost
+
+**The idea.** The real cost of anything is what you give up to get it. Every time you spend time or money on one thing, you can't use it on something else.
+
+**What it teaches**
+
+1. **Every yes is a no to something else.** Saying yes to one thing leaves less time and energy for everything else, so protect what matters most.
+2. **Always compare.** Before deciding, ask what else you could do with the same money or time.
+3. **Value your time.** You can earn money back, but you can't get time back, so spend it carefully.
+
+*Study: Frederick et al. (2009), Opportunity Cost Neglect.*
 
 ### 20. The science of stress
 
-Stress isn't always bad. Short bursts help you focus and perform. Stress that never switches off is what harms your health (McEwen, 1998). People who see stress as helpful tend to perform better under pressure (Jamieson et al., 2010).
+**The idea.** Stress isn't always bad. Short bursts can help you focus and perform, but stress that never stops harms your health.
 
-**In practice:** treat nerves before a presentation as your body getting ready. Then recover properly afterwards: rest is part of the work.
+**What it teaches**
 
-## If you only keep five
+1. **Use stress as energy.** Nerves before something important are your body getting ready to perform.
+2. **Recover after stress.** Stress is most harmful when it never switches off, so build in rest after hard periods.
+3. **Change how you see it.** People who see stress as helpful tend to perform better under pressure than people who fear it.
 
-1. **Repeat what you want to become.** Your brain and your habits follow repetition.
-2. **Make the good choice the easy one.** Defaults beat willpower.
-3. **Judge decisions, not outcomes.** Luck is real; process is yours.
-4. **Invest in people.** It's the clearest finding in 85 years of research.
-5. **Sleep and recover.** Everything else gets worse without it.
+*Studies: McEwen (1998), Jamieson et al. (2010).*
