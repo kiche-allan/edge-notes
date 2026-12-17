@@ -1853,6 +1853,37 @@
           }
         }
       ]
+    },
+    {
+      "name": "Post reading guide (desktop rail + mobile related)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lifestyle/twenty-ideas-that-change-how-you-live",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lifestyle",
+            "twenty-ideas-that-change-how-you-live"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('headings have ids for the guide', () => pm.expect(pm.response.text()).to.include('id=\"11-the-hedonic-treadmill\"'));",
+              "pm.test('On this page links to them', () => pm.expect(pm.response.text()).to.include('href=\"#11-the-hedonic-treadmill\"'));",
+              "pm.test('rail and mobile related list are both rendered', () => { const t = pm.response.text(); pm.expect(t).to.include('class=\"post-rail\"'); pm.expect(t).to.include('class=\"related-mobile\"'); pm.expect(t).to.include('Read next'); });"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
